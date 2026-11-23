@@ -3730,7 +3730,7 @@ function renderCover() {
 // ist (Inhalt = dessen Template, Optik auf unsere Panels umgestellt). Im Click-Dummy per ?planner in der URL zu sehen,
 // mit festen Demo-Schritten. Geplant wird im Modul per Shift-Klick auf „+“/„−“ im Bearbeiten-Modus (der Planer).
 const SHOW_PLANNER = new URLSearchParams(location.search).has("planner");
-if (SHOW_PLANNER) TABS.push({ id: "steigerungsplaner", label: "Steigerungsplaner", icon: A.career, title: "Steigerungsplaner", hint: "" });
+if (SHOW_PLANNER) TABS.push({ id: "steigerungsplaner", label: "Steigerungsplaner", icon: A.tabPlanner, title: "Steigerungsplaner", hint: "" });
 const step = (from, to, cost) => ({ from, to, cost });
 const PLANNER_DEMO = [
   { label: "Eigenschaften", groups: [{ label: "Mut", icon: ICONS + "/dice/d20mu.svg", steps: [step(13, 14, 15)] }] },

@@ -1,4 +1,5 @@
 import { initSkillSuggestions } from './skill-suggestions/tracking.js';
+import { initDetachedRail } from './sheets/detached-rail.js';
 import { Dsa5HelpersCharacterSheet as ImportedCharacterSheet, createCharacterSheet } from './sheets/dsa5-helpers-character-sheet.js';
 import { Dsa5HelpersCreatureSheet as ImportedCreatureSheet, createCreatureSheet } from './sheets/dsa5-helpers-creature-sheet.js';
 import { Dsa5HelpersNpcSheet as ImportedNpcSheet, createNpcSheet } from './sheets/dsa5-helpers-npc-sheet.js';
@@ -90,6 +91,8 @@ Hooks.once('init', async () => {
   // Bogen-Umschalter in der Titelleiste aller Heldenbögen, auch des Systembogens.
   initSheetSwitcher();
   initMerchantReturn();
+  // Reiterleiste bleibt im herausgelösten Bogenfenster sichtbar (#105).
+  initDetachedRail();
   initBagDrag();
   initSkillSuggestions();
   // Anfragen der Spieler an die SL aus dem Gruppenbogen (#55): Chatkarte mit Ausführen/Ablehnen.

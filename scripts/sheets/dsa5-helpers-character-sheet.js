@@ -166,7 +166,7 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
       { id: QUESTS_TAB, label: "Aufträge", icon: "systems/dsa5/icons/categories/Career.webp", hint: "" },
       { id: PERSONAE_TAB, label: "Personen", icon: "systems/dsa5/icons/categories/Weltliche.webp", hint: "" },
       // Nur mit aktivem „Lyynix: DSA5 - Steigerungsplaner“ und nur für Owner, wie dessen eigener Reiter (Issue #17).
-      { id: PLANNER_TAB_ID, label: "Steigerungsplaner", icon: "systems/dsa5/icons/categories/Career.webp", hint: "" },
+      { id: PLANNER_TAB_ID, label: "Steigerungsplaner", icon: "systems/dsa5/icons/categories/ability_general.webp", hint: "" },
     ];
   _currentTab = 'cover';
   // Reiter im Kasten der Titelblatt-Leiste: 'conditions' | 'details' (Variante G, Issues #27/#31).
