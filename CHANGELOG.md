@@ -7,6 +7,13 @@ Kennzeichnung: **[v13/v14]** gilt für Foundry v13 und v14, **[nur v14]** bzw. *
 Ab 7.0.0/8.0.0 gibt es getrennte Linien: **8.x für Foundry v14**, **7.x für Foundry v13**. Das installierte Modul zeigt
 nur die Abschnitte seiner eigenen Linie und die gemeinsamen 0.x-Versionen.
 
+## [8.0.3] — unveröffentlicht
+
+### Behoben
+
+- **[nur v14]** Bogen im eigenen Fenster ([#105](https://github.com/vt-tom/dsa5-helpers/issues/105)): Wird ein Bogen aus dem Foundry-Fenster herausgelöst und das Browserfenster in der Größe geändert, bleibt die Reiterleiste am rechten Rand jetzt sichtbar. Bisher füllte der Bogen nach dem Ändern die ganze Fensterbreite und schob die Leiste aus dem Bild; erst Schließen und Neuöffnen im Hauptfenster half. Gilt für Helden-, NSC-, Kreatur-, Gruppen-, Fahrzeug-, Händler- und Schatzbogen.
+- **[v13/v14]** Reiterleiste des Heldenbogens ([#106](https://github.com/vt-tom/dsa5-helpers/issues/106)): Der Steigerungsplaner hat ein eigenes Symbol (Hammer). Bisher teilte er sich das Symbol mit den Aufträgen und war nur über den Tooltip zu unterscheiden.
+
 ## [8.0.2] — 2026-11-19
 
 ### Behoben
