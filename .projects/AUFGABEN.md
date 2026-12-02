@@ -6,11 +6,11 @@ Redaktioneller Kurzstand für die Projektübersicht. Bestehende Aufgaben, Entsch
 
 ## Nächster Einstieg
 
-8.0.3 (v14) am 02.12.2026 veröffentlicht, 8.1.0 Beta am 19.11.2026. Nächstes Ziel: 8.1.1 als Beta von `release/8.1.0` (Plan unter „4. Fertig für Release“), danach das Video.
+8.0.3 (v14, stabil) und 8.1.1 Beta (v14) am 02.12.2026 veröffentlicht. Jetzt: Video zu 8.1.1, Beta-Rückmeldungen sammeln; danach 8.2.0 (#69, #70, #104, #107).
 
 ## Bei dir offen
 
-Du: Händler-Präsentationsmodus testen (danach veröffentlicht die KI die 8.1.1-Beta), Austausch zum Probendialog (#96), Video zu 8.1.1.
+Du: Händler-Präsentationsmodus in der Beta testen, Video zu 8.1.1, Discord-Ankündigung 8.1.1, Austausch zum Probendialog (#96).
 
 ## Wartet auf
 
@@ -22,7 +22,7 @@ Quellengrundlage: AUFGABEN.md: 1. Ausdefinieren, 3. Umgesetzt – testen, Späte
 
 <!-- PROJECT-COORDINATION:END -->
 
-Zwei Branches aus dem Tag `v8.0.0` (Nutzerentscheidung 12.11.2026): `release/8.1.0` für die neuen Bögen (nur Foundry v14), `release/8.0.1` für Fehlerkorrekturen; jeder Bugfix wird nach `release/8.1.0` übernommen, `v13` bekommt nur Bugfixes (7.0.x). Ablauf in [RELEASE.md](../docs/RELEASE.md). Zuletzt veröffentlicht: [8.0.3](https://github.com/vt-tom/dsa5-helpers/releases/tag/v8.0.3) (02.12.2026) und Beta [8.1.0](https://github.com/vt-tom/dsa5-helpers/releases/tag/v8.1.0) (19.11.2026). Stand: 02.12.2026
+Zwei Branches aus dem Tag `v8.0.0` (Nutzerentscheidung 12.11.2026): `release/8.1.0` für die neuen Bögen (nur Foundry v14), `release/8.0.1` für Fehlerkorrekturen; jeder Bugfix wird nach `release/8.1.0` übernommen, `v13` bekommt nur Bugfixes (7.0.x). Ablauf in [RELEASE.md](../docs/RELEASE.md). Zuletzt veröffentlicht: [8.0.3](https://github.com/vt-tom/dsa5-helpers/releases/tag/v8.0.3) (02.12.2026) und Beta [8.1.1](https://github.com/vt-tom/dsa5-helpers/releases/tag/v8.1.1) (02.12.2026). Stand: 02.12.2026
 
 **Vorgehen je Bogentyp** (Desktop, Tablet, Smartphone; Nutzerentscheidung 12.11.2026): Click-Dummy bauen → deine Rückmeldung einarbeiten → erst wenn der Dummy passt, in Foundry umsetzen.
 
@@ -47,15 +47,9 @@ Zwei Branches aus dem Tag `v8.0.0` (Nutzerentscheidung 12.11.2026): `release/8.1
 
 ## 4. Fertig für Release
 
-Nächstes Release: **8.1.1 als Beta** (Pre-release `v8.1.1`, nur v14, nur nach Auftrag; Ablauf in [RELEASE.md](../docs/RELEASE.md)).
-Plan (02.12.2026):
-
-1. Du: Präsentationsmodus testen (letzter offener Test). Auftrag zur Beta erteilt (02.12.2026): Schritte 2–4 folgen direkt nach „passt“.
-2. KI: 8.1.1-Stand auf `release/8.1.0` committen, `release/8.0.3` hineinmergen (Version bleibt 8.1.x), Version 8.1.1, CHANGELOG-Datum, Tests.
-3. KI: Branch und Tag `v8.1.1` pushen, Pre-release anlegen; Beta-Kanäle zeigen 8.1.1, `foundry-v14` bleibt 8.0.3 (prüft der Job jetzt selbst).
-4. KI: Issues der Meilensteine 8.1.0 und 8.1.1 mit Link zum Release schließen, Meilensteine schließen; Discord-Text.
-5. Du: Video zu 8.1.1, danach Beta-Rückmeldungen sammeln; 8.1.x erst später zum normalen Release erklären.
-
+[8.1.1](https://github.com/vt-tom/dsa5-helpers/releases/tag/v8.1.1) am 02.12.2026 als Beta veröffentlicht (Pre-release, nur Beta-Kanäle; stabil bleibt 8.0.3).
+Issues der Beta geschlossen; #93 und #103 bleiben im Meilenstein 8.1.0 offen (warten auf Rückmeldung). Später, nach Rückmeldung
+und nur nach Auftrag: 8.1.x zum normalen Release erklären, dann `main` nachziehen (RELEASE.md).
 
 - **NSC-Bogen in Foundry** · #53
 - **Gruppenbogen in Foundry** · #55
@@ -82,7 +76,7 @@ Plan (02.12.2026):
 - **Sprachen nur I–III** · #95
 - **Reiternamen im herausgelösten Fenster** · #105
 - **Foundry 14.371 / DSA5 8.2.3 geprüft** (auch Rüstkammer-Zonen, 02.12.2026)
-- Du: **Video zu 8.1.1** — erst mit dem Release der 8.1.1-Beta (Nutzerentscheidung 02.12.2026); Inhalte aus CHANGELOG `[8.1.1]`, `[8.1.0]`
+- Du: **Video zu 8.1.1** — jetzt dran, Beta ist draußen (Nutzerentscheidung 02.12.2026); Inhalte aus CHANGELOG `[8.1.1]`, `[8.1.0]`
   und allen 8.0.x-Abschnitten, planen mit `/vttom-video-workflow`. Szenen, Testdaten und Beispielhelden dabei festlegen.
 
 ## Bugfixes 8.0.x
@@ -91,7 +85,7 @@ Plan (02.12.2026):
 Issues und Meilenstein 8.0.3 geschlossen. Die Reiternamen im herausgelösten Fenster (#105) kommen erst mit 8.1.1.
 Neuer Bugfix-Branch `release/8.0.4` erst bei Bedarf.
 
-- KI: **8.0.3 in `release/8.1.0` übernehmen** — `git merge --no-ff release/8.0.3`, sobald der 8.1.1-Stand committet ist (Schritt 2 oben).
+- **8.0.3 in `release/8.1.0` übernommen** (02.12.2026, mit 8.1.1 veröffentlicht).
 
 ## Später
 
