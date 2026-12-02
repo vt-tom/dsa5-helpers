@@ -9,6 +9,10 @@ nur die Abschnitte seiner eigenen Linie und die gemeinsamen 0.x-Versionen.
 
 ## [8.0.3] — unveröffentlicht
 
+### Geändert
+
+- **[nur v14]** Mit Foundry 14.371 und DSA5 8.2.3 geprüft.
+
 ### Behoben
 
 - **[nur v14]** Bogen im eigenen Fenster ([#105](https://github.com/vt-tom/dsa5-helpers/issues/105)): Wird ein Bogen aus dem Foundry-Fenster herausgelöst und das Browserfenster in der Größe geändert, bleibt die Reiterleiste am rechten Rand jetzt sichtbar. Bisher füllte der Bogen nach dem Ändern die ganze Fensterbreite und schob die Leiste aus dem Bild; erst Schließen und Neuöffnen im Hauptfenster half. Gilt für Helden-, NSC-, Kreatur-, Gruppen-, Fahrzeug-, Händler- und Schatzbogen.

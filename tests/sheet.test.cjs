@@ -1209,6 +1209,8 @@ test('#47: real armory display data, capability gate, independent edit controls 
  const keys=['head','value','rightarm','leftarm','rightleg','leftleg'];
  actor.system.status.energyZones=Object.fromEntries(keys.map(key=>[key,{value:2,max:4,failed:key==='rightarm',resistPenalty:key==='rightarm'?2:0}]));
  let enabled=true;
+ // Rüstkammer II ab 8.2.3 nutzt das globale _loc (in Foundry vom Kompendium bereitgestellt).
+ const savedLoc=globalThis._loc;globalThis._loc=key=>key;
  try {
   global.game={...saved,modules:{get:id=>id==='dsa5-compendium'?{active:true}:id==='dsa5-armory2'?{active:true,api:{isEnergyZonesActive:()=>enabled}}:undefined},settings:{get:(m,k)=>['enableHitzones','enableArmorZones'].includes(k)?true:'light'}};
   let ctx=await sheet._prepareContext({});
@@ -1237,7 +1239,7 @@ test('#47: real armory display data, capability gate, independent edit controls 
   assert.equal(ctx.dsa5h.body.zones[2].energy.value,0,'an empty zone stays empty after first initialization');
   enabled=false;ctx=await sheet._prepareContext({});assert(ctx.dsa5h.body.zones.every(zone=>zone.energy===null));
   assert(!render(ctx).includes('class="dsa5h-zone-energy'));
- } finally {global.game=saved;global.foundry=savedFoundry;}
+ } finally {global.game=saved;global.foundry=savedFoundry;globalThis._loc=savedLoc;}
 });
 
 
