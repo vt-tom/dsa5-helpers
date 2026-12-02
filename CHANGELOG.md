@@ -7,7 +7,7 @@ Kennzeichnung: **[v13/v14]** gilt für Foundry v13 und v14, **[nur v14]** bzw. *
 Ab 7.0.0/8.0.0 gibt es getrennte Linien: **8.x für Foundry v14**, **7.x für Foundry v13**. Das installierte Modul zeigt
 nur die Abschnitte seiner eigenen Linie und die gemeinsamen 0.x-Versionen.
 
-## [8.1.1] — unveröffentlicht (Beta)
+## [8.1.1] — 2026-12-02 (Beta)
 
 ### Behoben
 
@@ -388,6 +388,7 @@ Erste Version, installierbar über die Manifest-URL.
 - **[v13/v14]** Magie/Religion nur bei passender Fähigkeit sichtbar.
 - **[v13/v14]** Deutsch und Englisch.
 
+[8.1.1]: https://github.com/vt-tom/dsa5-helpers/compare/v8.1.0...v8.1.1
 [8.0.3]: https://github.com/vt-tom/dsa5-helpers/compare/v8.0.2...v8.0.3
 [8.1.0]: https://github.com/vt-tom/dsa5-helpers/compare/v8.0.2...v8.1.0
 [8.0.2]: https://github.com/vt-tom/dsa5-helpers/compare/v8.0.1...v8.0.2
