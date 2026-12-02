@@ -49,6 +49,7 @@ const A = {
   tabCompanion: ICONS + "/categories/ability_animal.webp",
   // Issue #39: Aufträge und Personen (Dramatis Personae · Bestiarium) aus dem Almanach des Systems.
   tabQuests: ICONS + "/categories/Career.webp",
+  tabPlanner: ICONS + "/categories/ability_general.webp",
   tabPersonae: ICONS + "/categories/Weltliche.webp",
   questPlaceholder: ICONS + "/backgrounds/library.webp",
   // Spezies/Kultur/Profession-Verweise auf dem Titelblatt (IDENTITY in data.js): thematisch passende, bereits

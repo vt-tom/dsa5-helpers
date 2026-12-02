@@ -1,4 +1,5 @@
 import { initSkillSuggestions } from './skill-suggestions/tracking.js';
+import { initDetachedRail } from './sheets/detached-rail.js';
 import { Dsa5HelpersCharacterSheet as ImportedCharacterSheet, createCharacterSheet } from './sheets/dsa5-helpers-character-sheet.js';
 import { clearCharacterBuilderFlag } from './compat/runtime.js';
 import { getChangelogApp, showChangelogIfUpdated } from './apps/changelog.js';
@@ -72,6 +73,8 @@ Hooks.once('init', async () => {
   initRollDialogs(mobileMode);
   // Bogen-Umschalter in der Titelleiste aller Heldenbögen, auch des Systembogens.
   initSheetSwitcher();
+  // Reiterleiste bleibt im herausgelösten Bogenfenster sichtbar (#105).
+  initDetachedRail();
   initBagDrag();
   initSkillSuggestions();
   if (!Dsa5HelpersCharacterSheet) { console.error('DSA5 Helpers | DSA5 character sheet unavailable.'); return; }
