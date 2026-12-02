@@ -3337,6 +3337,14 @@ button.fav-chip-roll {
   text-overflow: ellipsis;
 }
 
+/* Sprachen und Schriften (#99): umbrechen statt abschneiden. Modul: .dsa5h-side-wrap. */
+.side-details .side-wrap dd {
+  overflow: visible;
+  white-space: normal;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
 .side-empty {
   margin: 8px 10px;
   font-size: var(--fs-small);
@@ -6575,6 +6583,46 @@ button.fav-chip-roll {
   color: var(--muted);
 }
 
+/* Titel des Geld-Panels mit Knopf „Geldbörse“ (#104): Münzen der Zahlungsmittel bleiben in einer Zeile, weitere Währungen
+   und Verwalten liegen im Fenster. */
+.panel-title.wallet-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wallet-open {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  min-height: var(--hit-sm, 24px);
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--field);
+  color: inherit;
+  font-family: 'GentiumBasic',Georgia,serif;
+  font-size: var(--fs-small, 14px);
+  cursor: pointer;
+}
+
+.wallet-open small {
+  font-size: var(--fs-meta);
+  color: var(--muted);
+}
+
+.wallet-open:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+@media (hover: hover) {
+  .wallet-open:hover {
+    border-color: var(--accent);
+  }
+}
+
 /* --- Behältnisse --- */
 
 /* Taschen/Rucksäcke als Kacheln oben im Ausrüstung-Tab (renderInventory) — Klick öffnet den Inhalt im Modal
@@ -7941,8 +7989,60 @@ button.fav-chip-roll {
 
 /* ==========================================================================
    17. Eingeschränkte Ansicht
-   Im Click-Dummy nicht nachgebildet.
+   Berechtigungsstufen (#107): Beobachter = voller Bogen ohne Bearbeiten, Eingeschränkt = Bild, Name, Notizfeld.
    ========================================================================== */
+
+/* --- Beobachter: Modusschloss ist gesperrt, Bearbeitungselemente sind weg --- */
+
+.sheet.perm-observer #modeLockBtn {
+  opacity: .45;
+  pointer-events: none;
+}
+
+.sheet.perm-observer .edit-only,
+.sheet.perm-observer .adv-only {
+  display: none;
+}
+
+/* --- Eingeschränkt: nur Titelleiste und Inhalt --- */
+
+.sheet.perm-limited .head,
+.sheet.perm-limited .cover-sidebar,
+.sheet.perm-limited .attr-overlay,
+.sheet.perm-limited .tab-title,
+.sheet.perm-limited #modeLockBtn {
+  display: none;
+}
+
+.sheet.perm-limited ~ .rail,
+.sheet-wrap:has(.sheet.perm-limited) > .rail {
+  display: none;
+}
+
+.limited-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+}
+
+.limited-view > .panel {
+  align-self: stretch;
+}
+
+.limited-img {
+  width: 220px;
+  height: 260px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background-repeat: no-repeat;
+}
+
+.limited-view h1 {
+  margin: 0;
+  font-size: var(--fs-panel-title);
+}
 
 /* ==========================================================================
    18. Schmale Fenster
@@ -8203,6 +8303,24 @@ button.fav-chip-roll {
   .armor-zones:not(.free-left):not(.free-right) .armor-zone-cross > .armor-zone strong {
     grid-area: rs;
     font-size: 18px;
+  }
+}
+
+/* Geldbörse (#104): Kacheln der Zahlungsmittel 2 × 2, Zeilen mit Entfernen umbrechen. */
+@media (max-width: 560px) {
+  .dsa5h-wallet .dsa5h-wallet-tiles {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .dsa5h-wallet .dsa5h-wallet-row {
+    grid-template-columns: 32px minmax(0,1fr) 84px;
+  }
+
+  .dsa5h-wallet .dsa5h-wallet-row .dsa5h-wallet-remove,
+  .dsa5h-wallet .dsa5h-wallet-row .dsa5h-wallet-confirm,
+  .dsa5h-wallet .dsa5h-wallet-row .dsa5h-wallet-fixed {
+    grid-column: 2 / -1;
+    justify-self: end;
   }
 }
 
@@ -10763,5 +10881,209 @@ button.fav-chip-roll {
 
   .vehicle-bar-step:hover {
     background: rgba(224, 192, 128, .2);
+  }
+}
+
+/* Geldbörse (#104) als nachgebautes Foundry-Fenster (wallet.js): zwei Entwürfe, Variante A „Zwei Bereiche“ und B „Eine
+   Liste“. Wandert beim Umsetzen in den Modul-CSS (neuer Abschnitt für Fenster), die Rahmenregeln bleiben im Click-Dummy. */
+.ds-window.dsa5h-wallet-window {
+  width: min(560px,calc(100vw - 32px));
+}
+
+.dsa5h-wallet-window .window-content {
+  overflow-y: auto;
+}
+
+.dsa5h-wallet {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px 14px 16px;
+  font-size: var(--fs-data);
+}
+
+.dsa5h-wallet h3 {
+  margin: 0 0 6px;
+  font-family: 'Andalus',serif;
+  font-size: 18px;
+  font-weight: normal;
+}
+
+.dsa5h-wallet-section {
+  padding: 10px 12px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+}
+
+.dsa5h-wallet-hint,
+.dsa5h-wallet-empty {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.dsa5h-wallet-tiles {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 8px;
+}
+
+.dsa5h-wallet-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--field);
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+.dsa5h-wallet-img {
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+
+.dsa5h-wallet-img.extra {
+  filter: grayscale(.6);
+}
+
+.dsa5h-wallet .money-change {
+  width: 84px;
+  min-height: var(--hit-md, 26px);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--field);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: var(--fs-big);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.dsa5h-wallet .money-change:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.dsa5h-wallet-sum {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.dsa5h-wallet-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dsa5h-wallet-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0,1fr) 84px auto;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  border-top: 1px solid var(--line);
+}
+
+.dsa5h-wallet-row:first-child {
+  border-top: 0;
+}
+
+.dsa5h-wallet-divider {
+  margin-top: 6px;
+  padding: 4px 8px;
+  background: var(--title);
+  font-family: 'Andalus',serif;
+  font-size: 16px;
+}
+
+.dsa5h-wallet-divider:first-child {
+  margin-top: 0;
+}
+
+.dsa5h-wallet-fixed {
+  min-width: 96px;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  text-align: right;
+}
+
+.dsa5h-wallet-remove,
+.dsa5h-wallet-confirm button {
+  min-height: var(--hit-md, 26px);
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--field);
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+
+.dsa5h-wallet-confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-small);
+}
+
+.dsa5h-wallet-confirm .dsa5h-wallet-yes {
+  border-color: #a33;
+  color: #a33;
+  font-weight: 700;
+}
+
+.ds-window[data-theme='dark'] .dsa5h-wallet-confirm .dsa5h-wallet-yes {
+  border-color: #e88;
+  color: #e88;
+}
+
+/* Umschalter der beiden Entwürfe (nur Click-Dummy). */
+.dsa5h-wallet .hr-demo-bar button {
+  min-height: var(--hit-md, 26px);
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  background: var(--field);
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+
+.dsa5h-wallet .hr-demo-bar button[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1b1714;
+  font-weight: 700;
+}
+
+.dsa5h-wallet .hr-demo-bar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dsa5h-wallet button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+@media (hover: hover) {
+  .dsa5h-wallet-remove:hover,
+  .dsa5h-wallet-confirm button:hover {
+    border-color: var(--accent);
   }
 }

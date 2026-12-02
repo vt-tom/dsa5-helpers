@@ -7,12 +7,31 @@ Kennzeichnung: **[v13/v14]** gilt für Foundry v13 und v14, **[nur v14]** bzw. *
 Ab 7.0.0/8.0.0 gibt es getrennte Linien: **8.x für Foundry v14**, **7.x für Foundry v13**. Das installierte Modul zeigt
 nur die Abschnitte seiner eigenen Linie und die gemeinsamen 0.x-Versionen.
 
-## [8.0.3] — unveröffentlicht
+## [8.1.1] — unveröffentlicht (Beta)
+
+### Behoben
+
+- **[nur v14]** Dunkles Foundry-Design ([#77](https://github.com/vt-tom/dsa5-helpers/issues/77), [#78](https://github.com/vt-tom/dsa5-helpers/issues/78), [#93](https://github.com/vt-tom/dsa5-helpers/issues/93), [#101](https://github.com/vt-tom/dsa5-helpers/issues/101)): Mit dunklem Foundry-Design und den DSA5-Designs „Aventurisch“ oder „Drachenleder“ waren die Kästen aus dem System in hellen Helfer-Bögen dunkel und ihre Schrift kaum lesbar – etwa „Zugang“ im Händler- und Schatzbogen, „Seekampf“ im Fahrzeugbogen sowie Inventar und Reise im Gruppenbogen. Sie folgen jetzt dem hellen Bogen; mit dunklem Modul-Design bleiben sie dunkel.
+- **[nur v14]** Fahrzeugbogen ([#93](https://github.com/vt-tom/dsa5-helpers/issues/93)): Der Knopf „Bogen wechseln“ steht jetzt auch in der Titelleiste von Fahrzeugen, mit Systembogen, Helfer-Fahrzeugbogen und den beiden Händlerbögen.
+- **[nur v14]** Dunkles Modul-Design: Beschriftungen, Hinweise und Reiter aus dem System (etwa „Zugang“ im Händler- und Schatzbogen: „Typus“, „Für Spieler verbergen“, „Waren“/„Zugang“) waren dunkel auf dunkel. Sie sind jetzt hell, bei hellem wie dunklem Foundry-Design.
+- **[nur v14]** Herausgelöstes Bogenfenster ([#105](https://github.com/vt-tom/dsa5-helpers/issues/105)): Der Name eines Reiters erscheint beim Überfahren der Leiste links von ihr, statt am Fensterrand abgeschnitten zu werden. Steht die Leiste in einem schmalen Fenster oben, entfällt der Name (er lag hinter den Nachbarknöpfen); der Reitertitel steht über dem Inhalt.
+- **[nur v14]** Dunkles Thema auf Smartphone und Tablet ([#61](https://github.com/vt-tom/dsa5-helpers/issues/61)): Ordner im Journal und bei den Akteuren hatten einen hellen Hintergrund mit heller Schrift; sie sind jetzt dunkel.
+
+### Geändert
+
+- **[nur v14]** Sprachen ([#95](https://github.com/vt-tom/dsa5-helpers/issues/95)): Hinter dem Namen steht nur noch die Stufe I–III. Die Kennzeichnung „MS“ für die Muttersprache entfällt; Sprachen gehen nur bis Stufe III, und das System hält nicht fest, welche Sprache die Muttersprache ist.
+- **[nur v14]** Titelblatt › Persönliche Daten ([#99](https://github.com/vt-tom/dsa5-helpers/issues/99)): Lange Listen bei „Sprachen“ und „Schriften“ brechen um, statt mit „…“ abgeschnitten zu werden.
+
+## [8.0.3] — 2026-12-02
+
+### Geändert
+
+- **[nur v14]** Mit Foundry 14.371 und DSA5 8.2.3 geprüft.
 
 ### Behoben
 
 - **[nur v14]** Bogen im eigenen Fenster ([#105](https://github.com/vt-tom/dsa5-helpers/issues/105)): Wird ein Bogen aus dem Foundry-Fenster herausgelöst und das Browserfenster in der Größe geändert, bleibt die Reiterleiste am rechten Rand jetzt sichtbar. Bisher füllte der Bogen nach dem Ändern die ganze Fensterbreite und schob die Leiste aus dem Bild; erst Schließen und Neuöffnen im Hauptfenster half. Gilt für Helden-, NSC-, Kreatur-, Gruppen-, Fahrzeug-, Händler- und Schatzbogen.
-- **[v13/v14]** Reiterleiste des Heldenbogens ([#106](https://github.com/vt-tom/dsa5-helpers/issues/106)): Der Steigerungsplaner hat ein eigenes Symbol (Hammer). Bisher teilte er sich das Symbol mit den Aufträgen und war nur über den Tooltip zu unterscheiden.
+- **[nur v14]** Reiterleiste des Heldenbogens ([#106](https://github.com/vt-tom/dsa5-helpers/issues/106)): Der Steigerungsplaner hat ein eigenes Symbol (Hammer). Bisher teilte er sich das Symbol mit den Aufträgen und war nur über den Tooltip zu unterscheiden.
 
 ## [8.1.0] — 2026-11-19 (Beta)
 
@@ -369,6 +388,7 @@ Erste Version, installierbar über die Manifest-URL.
 - **[v13/v14]** Magie/Religion nur bei passender Fähigkeit sichtbar.
 - **[v13/v14]** Deutsch und Englisch.
 
+[8.0.3]: https://github.com/vt-tom/dsa5-helpers/compare/v8.0.2...v8.0.3
 [8.1.0]: https://github.com/vt-tom/dsa5-helpers/compare/v8.0.2...v8.1.0
 [8.0.2]: https://github.com/vt-tom/dsa5-helpers/compare/v8.0.1...v8.0.2
 [8.0.1]: https://github.com/vt-tom/dsa5-helpers/compare/v8.0.0...v8.0.1

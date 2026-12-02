@@ -232,7 +232,7 @@ const IMPRINT = [];
 // unverbrauchte Punkte da sind, sonst (wie hier) null/kein Zähler.
 // Innerhalb der Tabelle getrennt nach Sprachen/Schriften, analog zu Vorteile/Nachteile.
 const LANGUAGE_POINTS = null;
-const LANGUAGES = ["Sprache (Garethi) MS", "Sprache (Isdira) III"];
+const LANGUAGES = ["Sprache (Garethi) III", "Sprache (Isdira) III"];
 const SCRIPTS = ["Schrift (Isdira- und Asdharia-Zeichen)"];
 
 // Vollständig aus dem Talent-Kompendium des Systems (packs/skills) übernommen: 5 Gruppen, 59 Talente insgesamt.
@@ -612,6 +612,16 @@ const RELIGION_TRADITION = {
 // Geldbeutel (system.status.money: dukat/silver/heller/kreutzer im echten Datenmodell) — in BEIDEN Modi
 // editierbar (BEARBEITEN.md), siehe walletItem() in script.js.
 const WALLET = { d: 12, s: 8, h: 4, k: 6 };
+// Weitere Währungen (#104): im echten System Items vom Typ „money“ mit subcategory 1 — sie zählen nicht beim Bezahlen und
+// nicht in der Zahlungssumme. Beispieldaten; das Fenster „Geldbörse“ kann sie entfernen, die Testdaten stellen 0, 2 oder 5 ein.
+const EXTRA_CURRENCIES_ALL = [
+  { name: "Marawedi", abbr: "Mw", qty: 14 },
+  { name: "Oreal", abbr: "O", qty: 3 },
+  { name: "Fremdmünze A", abbr: "A", qty: 27 },
+  { name: "Fremdmünze B", abbr: "B", qty: 5 },
+  { name: "Fremdmünze C", abbr: "C", qty: 120 },
+];
+const EXTRA_CURRENCIES = EXTRA_CURRENCIES_ALL.slice(0, 2).map((c) => ({ ...c }));
 
 // Ausrüstung ist im echten Systemsheet (actor-equipment.hbs) NICHT eine flache Liste mit Freitext-"Typ"-Spalte,
 // sondern nach Item-Kategorie (system.category, "Equipment.*") in eigene Gruppenboxen sortiert (Nahkampfwaffen,

@@ -235,6 +235,14 @@ body.embedded .device { width: 100vw; height: 100vh; border-radius: 0; box-shado
 /* Kraftspeicher-Blatt (früher kraftspeicher.html): je Speicher −/+ und Füllstand */
 .ks-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 10px; min-height: 60px; padding: 8px 14px; border-bottom: 1px solid var(--line); color: var(--ink); }
 .ks-row small { display: block; font-size: 14px; color: var(--ink2); }
+.wbtn { min-height: 44px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 22px; background: var(--field); color: var(--ink); font: 16px 'GentiumBasic', serif; cursor: pointer; }
+.wbtn small { display: inline; margin-left: 4px; }
+.wdel { grid-column: 1 / -1; justify-self: end; min-height: 44px; }
+.wconfirm { grid-column: 1 / -1; display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.wconfirm button { min-height: 44px; min-width: 64px; border: 1px solid var(--line2); border-radius: 22px; background: var(--field); color: var(--ink); font: 16px 'GentiumBasic', serif; cursor: pointer; }
+.wconfirm button[data-w-del] { border-color: #a33; color: #a33; font-weight: 700; }
+.wh { margin: 0; padding: 12px 14px 4px; font: 18px 'Andalus', serif; color: var(--ink); }
+.wsum { padding: 8px 14px 0 !important; }
 .ks-row .meter { grid-column: 1 / -1; height: 8px; overflow: hidden; border-radius: 4px; background: rgba(43, 39, 33, .12); }
 .ks-row .meter i { display: block; height: 100%; width: var(--p); background: var(--asp); }
 .toast { position: absolute; left: 50%; top: 14px; z-index: 11; max-width: 90%; padding: 8px 14px; border-radius: 18px; background: rgba(27, 23, 20, .92); color: #f4e8d6; font-size: 14px; transform: translateX(-50%); pointer-events: none; }
@@ -281,6 +289,11 @@ const COND = [['Schmerz', 1], ['Belastung', 0], ['Betäubung', 0], ['Furcht', 0]
 const FAVS = [['Talente', 'Skill', 'Sinnesschärfe', 'KL/IN/IN', 12], ['Zauber', 'Spell', 'Balsam Salabunde', 'KL/IN/CH', 8], ['Ausrüstung', 'Equipment', 'Heiltrank', null, '× 2']];
 const SUGG = [['Fährtensuchen', 'MU/IN/GE', 10, 'Spuren im Kampagnenjournal'], ['Wildnisleben', 'MU/GE/KO', 11, 'Lagerplatz gesucht'], ['Willenskraft', 'MU/IN/CH', 7, 'Furcht in der Nähe']];
 
+// Geldbörse (#104): Zahlungsmittel und weitere Währungen (im System Items „money“, weitere mit subcategory 1; zählen nicht beim Bezahlen).
+const MONEY = { d: 3, s: 14, h: 6, k: 2 };
+const MONEY_NAMES = { d: 'Dukaten', s: 'Silbertaler', h: 'Heller', k: 'Kreuzer' };
+const EXTRA = [{ name: 'Marawedi', qty: 14 }, { name: 'Oreal', qty: 3 }];
+let walletConfirm = null;
 const state = { godschips: '0', device: 'phone', tab: 'cover', group: 'Körper', collapsed: false, pop: null, extOpen: new Set(), pq: '', pf: 'all', pg: true, pv: 'tiles' };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const panel = (title, inner, small = '') => `<section class="panel"><h3>${title}${small ? `<small>${small}</small>` : ''}</h3>${inner}</section>`;
@@ -314,7 +327,7 @@ const TAB = {
     + panel('Rüstung', `<div class="row"><span class="grow">Lederrüstung<small>RS 2 · BE 1</small></span></div>`),
   magic: () => panel('Tradition', `<p>Elf · Leiteigenschaft IN · AsP 24 / 34, Kraftspeicher an der AsP-Kugel</p>`) + panel('Zauber', SPELLS.map(([n, p, fw, sub, ext]) => rollRow(n, p, fw, sub, 'Spell', ext)).join('')),
   religion: () => panel('Tradition', `<p>Laienpriesterin der Tsa · KaP 12 / 18</p>`) + panel('Liturgien', LITURGIES.map(([n, p, fw, sub, ext]) => rollRow(n, p, fw, sub, 'Liturgy', ext)).join('')),
-  inventory: () => panel('Geldbörse', `<div class="row"><span class="grow">3 D · 14 S · 6 H · 2 K</span></div>`) + ITEMS.map(([box, list]) => panel(box, list.map(([n, q, w]) => `<div class="row" data-open="${n}"><img class="ico" src="${ICON('Equipment')}" alt=""><span class="grow" data-name>${n}<small>${w} Stein</small></span><button type="button" class="qty" data-qty="${esc(box)}|${esc(n)}">× ${q}</button><button type="button" class="more" aria-label="Menü">⋮</button></div>`).join(''))).join(''),
+  inventory: () => panel('Geldbörse', `<div class="row"><span class="grow">${MONEY.d} D · ${MONEY.s} S · ${MONEY.h} H · ${MONEY.k} K${EXTRA.length ? `<small>+${EXTRA.length} weitere Währung${EXTRA.length === 1 ? '' : 'en'}</small>` : ''}</span><button type="button" class="wbtn" data-wallet>Geldbörse</button></div>`) + ITEMS.map(([box, list]) => panel(box, list.map(([n, q, w]) => `<div class="row" data-open="${n}"><img class="ico" src="${ICON('Equipment')}" alt=""><span class="grow" data-name>${n}<small>${w} Stein</small></span><button type="button" class="qty" data-qty="${esc(box)}|${esc(n)}">× ${q}</button><button type="button" class="more" aria-label="Menü">⋮</button></div>`).join(''))).join(''),
   status: () => panel('Auf einen Blick', `<div class="stats"><div><b>I</b><small>Schmerz</small></div><div><b>0</b><small>Belastung</small></div><div><b>11,9 / 22</b><small>Traglast</small></div></div>`)
     + panel('Zustände', COND.map(([n, f]) => `<div class="row"><span class="grow">${n}</span><span class="pips">${[0, 1, 2, 3].map(i => `<i class="${i < f ? 'on' : ''}"></i>`).join('')}</span></div>`).join('')),
   notes: () => [['Abenteuertagebuch', 'Platzhalter: Einträge der Spielabende.'], ['Persönliche Daten', 'Weiblich · 87 Jahre · 176 cm · Auwald am Born'], ['Biografie', 'Platzhalter.']].map(([t, x]) => panel(t, `<p>${x}</p>`)).join(''),
@@ -481,6 +494,25 @@ function openKs() {
   device.append(wrap);
 }
 
+// Geldbörse als Blatt von unten (#104): Zahlungsmittel und weitere Währungen mit −/+, weitere lassen sich entfernen.
+function openWallet() {
+  const device = document.querySelector('.device');
+  device.querySelector('.backdrop.wallet-sheet')?.remove();
+  const stepper = (key, label, value) => `<span class="stepper"><button type="button" data-w-step="-1" data-w="${key}" aria-label="${label} −1"${value <= 0 ? ' disabled' : ''}>−</button><output>${value}</output><button type="button" data-w-step="1" data-w="${key}" aria-label="${label} +1">+</button></span>`;
+  const sum = (MONEY.d * 10 + MONEY.s + MONEY.h * 0.1 + MONEY.k * 0.01).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const base = Object.keys(MONEY_NAMES).map(k => `<div class="ks-row"><span>${MONEY_NAMES[k]}</span>${stepper(k, MONEY_NAMES[k], MONEY[k])}</div>`).join('');
+  const extra = EXTRA.length ? EXTRA.map((c, i) => `<div class="ks-row"><span>${c.name}</span>${stepper('x' + i, c.name, c.qty)}${walletConfirm === c.name
+    ? `<span class="wconfirm">Entfernen? <button type="button" data-w-del="${i}">Ja</button><button type="button" data-w-no>Nein</button></span>`
+    : `<button type="button" class="wbtn wdel" data-w-ask="${c.name}" aria-label="${c.name} entfernen">Entfernen</button>`}</div>`).join('') : '<p>Keine weiteren Währungen.</p>';
+  const wrap = document.createElement('div');
+  wrap.className = 'backdrop wallet-sheet';
+  wrap.innerHTML = `<div class="sheet" role="dialog" aria-label="Geldbörse"><div class="bar">Geldbörse<button type="button" data-sheet-close aria-label="Schließen">✕</button></div>`
+    + `<h4 class="wh">Zahlungsmittel</h4>${base}<p class="wsum">Zusammen <b>${sum} Silbertaler</b></p>`
+    + `<h4 class="wh">Weitere Währungen</h4>${extra}`
+    + `<p>Weitere Währungen zählen nicht beim Bezahlen. Neue kommen als Gegenstand auf den Bogen (aus einem Kompendium ziehen).</p></div>`;
+  device.append(wrap);
+}
+
 function toast(text) {
   const device = document.querySelector('.device');
   device.querySelector('.toast')?.remove();
@@ -585,6 +617,11 @@ document.addEventListener('click', ev => {
     return;
   }
   if (b.matches('[data-ks]')) return openKs();
+  if (b.matches('[data-wallet]')) return openWallet();
+  if (b.dataset.wStep) { const k = b.dataset.w; const d = Number(b.dataset.wStep); if (k.startsWith('x')) EXTRA[Number(k.slice(1))].qty = Math.max(0, EXTRA[Number(k.slice(1))].qty + d); else MONEY[k] = Math.max(0, MONEY[k] + d); render(true); return openWallet(); }
+  if (b.dataset.wAsk) { walletConfirm = b.dataset.wAsk; return openWallet(); }
+  if (b.matches('[data-w-no]')) { walletConfirm = null; return openWallet(); }
+  if (b.dataset.wDel !== undefined) { EXTRA.splice(Number(b.dataset.wDel), 1); walletConfirm = null; render(true); return openWallet(); }
   if (b.dataset.ksStep) { const p = POWER[b.dataset.i]; p.value = Math.max(0, Math.min(p.max, p.value + Number(b.dataset.ksStep))); render(true); return openKs(); }
   if (b.dataset.toast) return toast(b.dataset.toast);
   if (b.matches('.star')) return toast('Favorit umgeschaltet');

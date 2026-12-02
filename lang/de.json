@@ -40,7 +40,8 @@
     "GripBoth": "B",
     "SheetSwitcher": {
       "Label": "Bogen wechseln",
-      "SystemSheet": "Systemstandard"
+      "SystemSheet": "Systemstandard",
+      "SystemMerchantSheet": "Händler und Schatz (System)"
     },
     "CompanionTab": {
       "Show": "Reiter Gefährten einblenden",
@@ -117,7 +118,6 @@
     "ConditionLevel": "Stufe {value} von {max}",
     "FatePointSet": "Schicksalspunkte auf {value} setzen ({current} von {max} verfügbar)",
     "GodSchips": "Götterschips",
-    "NativeTongue": "Muttersprache",
     "Languages": "Sprachen",
     "Scripts": "Schriften",
     "LevelOf": "Stufe {level}",

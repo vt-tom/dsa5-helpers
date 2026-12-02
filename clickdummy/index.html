@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DSA5-Helpers · Heldenbogen Click-Dummy</title>
-<link rel="stylesheet" href="style.css?v=281">
+<link rel="stylesheet" href="style.css?v=285">
 </head>
 <body>
 
@@ -38,10 +38,14 @@
   <button type="button" id="armorOneToggle" aria-pressed="false">1 Rüstungsteil (Test)</button>
   <!-- #54 (2026-11-13): Akteur im Händler-/Schatzmodus des Systems → Hinweisleiste über dem Reiter-Titel, siehe initMerchantToggle(). -->
   <button type="button" id="merchantModeToggle" aria-pressed="false">Als Schatz (Test)</button>
+  <!-- #104: Testschalter „Weitere Währungen“ (0 → 2 → 5), siehe initExtraCurrencyToggle(). -->
+  <button type="button" id="extraCurrencyToggle" data-count="2">Weitere Währungen: 2 (Test)</button>
   <!-- Würfelstatistik (Issue #28): in Foundry eigenes Fenster aus den Moduleinstellungen, hier per Knopf. -->
   <button type="button" id="diceStatsBtn">Würfelstatistik</button>
   <!-- Hausregelbuch (2026-10-05): in Foundry aus den Moduleinstellungen, hier per Knopf (?houserules öffnet direkt). -->
   <button type="button" id="houseRulesBtn">Hausregelbuch</button>
+  <!-- Geldbörse (#104): in Foundry eigenes Fenster aus dem Beute-Reiter, hier per Knopf im Geld-Panel (?wallet öffnet direkt, ?wallet=b Variante B). -->
+  <button type="button" id="walletBtn">Geldbörse</button>
   <!-- DSA-Leiste (2026-10-28): Modul-Reiter der Systemleiste, Variante B; ?hud öffnet direkt. -->
   <button type="button" id="hudPreviewBtn">DSA-Leiste</button>
   <button type="button" id="diceConsentBtn">Zustimmung (Dialog)</button>
@@ -50,6 +54,9 @@
   <button type="button" id="tooltipToggle" aria-pressed="true">Tooltips an (Benutzer)</button>
   <!-- Issue #89, Götterschips Variante C (2026-11-16), Testdaten: Anzahl der Götter; siehe fatePointsRow()/fitGodSchips(). -->
   <fieldset data-group="godschips"><legend>Götterschips</legend><button type="button" data-v="0" aria-pressed="true">Keine</button><button type="button" data-v="3" aria-pressed="false">3 Götter</button><button type="button" data-v="7" aria-pressed="false">7 Götter (zu breit)</button></fieldset>
+  <!-- #107: Berechtigungsstufe des Betrachters (Foundry: Besitzer / Beobachter / Eingeschränkt) und Hinweisleiste „Nur Ansicht“ (Option); siehe applyPermission(). -->
+  <fieldset data-group="perm"><legend>Berechtigung</legend><button type="button" data-v="owner" aria-pressed="true">Besitzer</button><button type="button" data-v="observer" aria-pressed="false">Beobachter</button><button type="button" data-v="limited" aria-pressed="false">Eingeschränkt</button></fieldset>
+  <fieldset data-group="permnotice"><legend>Hinweisleiste Beobachter</legend><button type="button" data-v="on" aria-pressed="true">An</button><button type="button" data-v="off" aria-pressed="false">Aus</button></fieldset>
 </div>
 
 <div class="sheet-wrap">
@@ -132,6 +139,9 @@
     <!-- HINWEIS Händler-/Schatzmodus (#54): Laden/Schatzkiste nur im Händlerbogen des Systems (eigene Bögen #77/#78). -->
     <p class="notice" id="merchantNotice" role="note" hidden>Dieser Akteur ist gerade „Schatz“. Laden und Schatzkiste zeigt nur der Händlerbogen des Systems – im Fenstermenü unter „Bogen anpassen“ den Bogen „DSA5 - Händler/Schatz/Garadan“ wählen.</p>
 
+    <!-- HINWEIS Beobachter (#107, Option): Bogen nur zum Ansehen; Würfeln bleibt möglich. -->
+    <p class="notice" id="permNotice" role="note" hidden>Du siehst diesen Bogen als Beobachter: Werte lassen sich nicht ändern, Würfe sind möglich. Hintergrundgeschichte und Notizen der Spielleitung sind verborgen.</p>
+
     <!-- REITER-TITEL -->
     <div class="tab-title">
       <span id="tabTitle">Eigenschaften</span>
@@ -154,16 +164,17 @@
      (führt zu einem leeren Content-Bereich, weil script.js dann Datenformen aus data.js erwartet, die die
      gecachte alte data.js noch nicht hat). Bei Problemen zusätzlich Hard-Refresh (Strg+Umschalt+R). -->
 <script src="assets-map.js?v=20"></script>
-<script src="data.js?v=45"></script>
+<script src="data.js?v=47"></script>
 <script src="merchant.js?v=3"></script>
 <script src="vehicle.js?v=2"></script>
 <script src="actor-types.js?v=28"></script>
-<script src="pages.js?v=26"></script>
+<script src="pages.js?v=27"></script>
 <script src="preview-062.js?v=13"></script>
 <script src="hud-preview.js?v=2" defer></script>
 <script src="item-tooltips.js?v=5" defer></script>
-<script src="script.js?v=190"></script>
+<script src="script.js?v=194"></script>
 <script type="module" src="dice-stats.js?v=7"></script>
 <script type="module" src="house-rules.js?v=8"></script>
+<script type="module" src="wallet.js?v=1"></script>
 </body>
 </html>

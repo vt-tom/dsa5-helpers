@@ -18,13 +18,14 @@ const NARROW_WIDTH = 560;
 
 /**
  * Zeilen „Sprachen“ und „Schriften“ für die Persönlichen Daten auf dem Titelblatt (#99). Eintragsnamen wie
- * „Sprache (Garethi)“ werden auf den Namen in Klammern gekürzt, bei Sprachen folgt die Stufe (I–III, MS). Schriften sind
+ * „Sprache (Garethi)“ werden auf den Namen in Klammern gekürzt, bei Sprachen folgt die Stufe (I–III). Schriften sind
  * die Einträge ohne Stufen (Höchststufe 0 bzw. keine).
  */
 export function languageDetails(items) {
   const short = item => String(item.name ?? '').replace(/^[^(]*\(([^)]*)\)\s*$/, '$1').trim();
   const isScript = item => !(Number(item.system?.maxRank?.value ?? item.system?.max?.value) > 0);
-  const row = (label, list) => ({ label: game.i18n.localize(label), value: list.map(item => [short(item), item.dsa5hLevel].filter(Boolean).join(' ')).join(', ') });
+  // wrap: lange Listen brechen in der Leiste um statt mit „…“ abgeschnitten zu werden (Rückmeldung 2026-12-02).
+  const row = (label, list) => ({ label: game.i18n.localize(label), value: list.map(item => [short(item), item.dsa5hLevel].filter(Boolean).join(' ')).join(', '), wrap: true });
   return [row('DSA5HELPERS.Languages', items.filter(item => !isScript(item))), row('DSA5HELPERS.Scripts', items.filter(isScript))].filter(entry => entry.value);
 }
 
@@ -373,11 +374,10 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
     const withLevel = items => items.map(item => {
       const max = Number(item.system?.maxRank?.value ?? item.system?.max?.value);
       const step = Number(item.system?.step?.value);
-      // Sprachen (#95): Stufe 4 ist die Muttersprache (MS), sonst I–III; Schriften ohne Stufen bleiben leer. Das System kennt
-      // keine eigene Kennzeichnung; die Höchststufe der Sprache liegt je nach Inhaltsmodul bei 3, daher zählt nur die Stufe.
-      const native = item.system?.category?.value === 'language' && step >= 4;
-      const level = native ? 'MS' : Number.isFinite(max) && max < 2 ? '' : ROMAN[step - 1] ?? '';
-      return Object.assign(item, { dsa5hLevel: level, dsa5hLevelTip: native ? localize('DSA5HELPERS.NativeTongue') : level ? game.i18n.format('DSA5HELPERS.LevelOf', { level }) : '' });
+      // Sprachen (#95): Stufe I–III; Schriften ohne Stufen bleiben leer. Keine Muttersprache (MS): Sprachen gehen nur bis
+      // Stufe III, und das System speichert nicht, welche Sprache die Muttersprache ist (Nutzerentscheidung 2026-12-02).
+      const level = Number.isFinite(max) && max < 2 ? '' : ROMAN[step - 1] ?? '';
+      return Object.assign(item, { dsa5hLevel: level, dsa5hLevelTip: level ? game.i18n.format('DSA5HELPERS.LevelOf', { level }) : '' });
     });
     const languages = withLevel(prepare.specAbs?.language ?? []);
     const favoriteGroups = [
@@ -512,7 +512,7 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
           return { label: localize(label), value };
         })
         .filter(field => field.value).map(field => ({ ...field, value: localize(field.value) }))
-        // Sprachen und Schriften (#99): „Sprache (Garethi)“ → „Garethi MS“; Schriften sind die Einträge ohne Stufen.
+        // Sprachen und Schriften (#99): „Sprache (Garethi)“ → „Garethi III“; Schriften sind die Einträge ohne Stufen.
         .concat(languageDetails(languages)),
       happyTalentsExpanded: this._happyTalentsExpanded,
       // Hausregel Wundeinschätzung: Hinweis am Talent Heilkunde Wunden, nur wenn die SL die Regel eingeschaltet hat.

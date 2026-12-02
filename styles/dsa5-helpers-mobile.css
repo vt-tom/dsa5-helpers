@@ -31,6 +31,7 @@ body.dsa5h-mobile {
   --dsa5h-m-line2: rgba(43, 39, 33, .28);
   --dsa5h-m-field: rgba(255, 255, 255, .64);
   --dsa5h-m-surface: #f7f1e6;
+  --dsa5h-m-folder: #e3d7c3;
   --dsa5h-m-sheen1: rgba(255, 250, 238, .85);
   --dsa5h-m-sheen2: rgba(236, 226, 210, .45);
   --dsa5h-m-accent: #8b6f3f;
@@ -1342,7 +1343,7 @@ body.dsa5h-mobile :is(#journal, #actors) .directory-header .action-buttons butto
 body.dsa5h-mobile :is(#journal, #actors) .directory-list { padding: 0; }
 body.dsa5h-mobile :is(#journal, #actors) .folder > .folder-header {
   min-height: 48px; padding: 0 12px 0 16px; gap: 8px; border: 0 !important; border-top: 1px solid var(--dsa5h-m-line) !important; box-shadow: none;
-  background-image: linear-gradient(90deg, transparent 4px, #e3d7c3 4px); color: var(--dsa5h-m-ink); font-size: 16px; font-weight: 700; text-shadow: none;
+  background-image: linear-gradient(90deg, transparent 4px, var(--dsa5h-m-folder) 4px); color: var(--dsa5h-m-ink); font-size: 16px; font-weight: 700; text-shadow: none;
 }
 body.dsa5h-mobile :is(#journal, #actors) .folder > .subdirectory { margin-left: 4px; border-left-width: 4px; }
 body.dsa5h-mobile :is(#journal, #actors) .directory-item.entry {
@@ -1565,6 +1566,7 @@ body.dsa5h-mobile.dsa5h-m-dark {
   --dsa5h-m-line2: rgba(255, 255, 255, .28);
   --dsa5h-m-field: rgba(255, 255, 255, .08);
   --dsa5h-m-surface: #322d29;
+  --dsa5h-m-folder: #342e29;
   --dsa5h-m-sheen1: rgba(255, 255, 255, .07);
   --dsa5h-m-sheen2: rgba(255, 255, 255, .02);
   --dsa5h-m-accent: #c9a766;

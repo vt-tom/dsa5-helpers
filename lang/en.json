@@ -40,7 +40,8 @@
     "GripBoth": "B",
     "SheetSwitcher": {
       "Label": "Switch sheet",
-      "SystemSheet": "System default"
+      "SystemSheet": "System default",
+      "SystemMerchantSheet": "Merchant and loot (system)"
     },
     "CompanionTab": {
       "Show": "Show Companions tab",
@@ -117,7 +118,6 @@
     "ConditionLevel": "Level {value} of {max}",
     "FatePointSet": "Set fate points to {value} ({current} of {max} available)",
     "GodSchips": "Divine schips",
-    "NativeTongue": "Native tongue",
     "Languages": "Languages",
     "Scripts": "Scripts",
     "LevelOf": "Level {level}",

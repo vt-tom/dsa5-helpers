@@ -33,7 +33,7 @@
     {{#unless dsa5h.creature}}
     <div class="dsa5h-side-tabs-body" role="tabpanel" data-side-panel="details" hidden>
       {{#if dsa5h.personalDetails.length}}
-      <dl class="dsa5h-side-details">{{#each dsa5h.personalDetails}}<div data-tooltip="{{label}}: {{value}}"><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/each}}</dl>
+      <dl class="dsa5h-side-details">{{#each dsa5h.personalDetails}}<div{{#if wrap}} class="dsa5h-side-wrap"{{/if}} data-tooltip="{{label}}: {{value}}"><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/each}}</dl>
       {{else}}
       <p class="dsa5h-side-empty">{{localize 'DSA5HELPERS.NoPersonalDetails'}}</p>
       {{/if}}

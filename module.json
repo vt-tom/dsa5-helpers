@@ -10,7 +10,7 @@
   ],
   "compatibility": {
     "minimum": "14.364",
-    "verified": "14.370"
+    "verified": "14.371"
   },
   "socket": true,
   "esmodules": [
@@ -28,7 +28,7 @@
         "type": "system",
         "compatibility": {
           "minimum": "8.1.5",
-          "verified": "8.2.1"
+          "verified": "8.2.3"
         }
       }
     ]

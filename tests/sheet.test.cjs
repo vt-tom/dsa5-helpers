@@ -1210,6 +1210,8 @@ test('#47: real armory display data, capability gate, independent edit controls 
  const keys=['head','value','rightarm','leftarm','rightleg','leftleg'];
  actor.system.status.energyZones=Object.fromEntries(keys.map(key=>[key,{value:2,max:4,failed:key==='rightarm',resistPenalty:key==='rightarm'?2:0}]));
  let enabled=true;
+ // Rüstkammer II ab 8.2.3 nutzt das globale _loc (in Foundry vom Kompendium bereitgestellt).
+ const savedLoc=globalThis._loc;globalThis._loc=key=>key;
  try {
   global.game={...saved,modules:{get:id=>id==='dsa5-compendium'?{active:true}:id==='dsa5-armory2'?{active:true,api:{isEnergyZonesActive:()=>enabled}}:undefined},settings:{get:(m,k)=>['enableHitzones','enableArmorZones'].includes(k)?true:'light'}};
   let ctx=await sheet._prepareContext({});
@@ -1238,7 +1240,7 @@ test('#47: real armory display data, capability gate, independent edit controls 
   assert.equal(ctx.dsa5h.body.zones[2].energy.value,0,'an empty zone stays empty after first initialization');
   enabled=false;ctx=await sheet._prepareContext({});assert(ctx.dsa5h.body.zones.every(zone=>zone.energy===null));
   assert(!render(ctx).includes('class="dsa5h-zone-energy'));
- } finally {global.game=saved;global.foundry=savedFoundry;}
+ } finally {global.game=saved;global.foundry=savedFoundry;globalThis._loc=savedLoc;}
 });
 
 
@@ -1746,7 +1748,7 @@ test('Kreaturbogen (#54): Titelseite mit Angriffen und Talenten, Werte links, Ka
  const main=read('scripts/dsa5-helpers.js');assert(/registerSheet\([^)]*Dsa5HelpersCreatureSheet, \{ types: \['creature'\], makeDefault: game\.settings\.get\('dsa5-helpers', 'defaultCreatureSheet'\)/.test(main));
  for(const f of fs.readdirSync(path.join(root,'templates/actors/parts')).filter(f=>/^(creature-|attr-tiles|auto-defense)/.test(f)))assert(main.includes(`templates/actors/parts/${f}`),f);
  const src=read('scripts/sheets/dsa5-helpers-creature-sheet.js');assert(src.includes('ActorSheetdsa5Creature')&&src.includes("_coverSideTabs = ['values', 'conditions']"));assert(/get canLockSheet\(\) \{\s*return this\.actor\.isOwner;/.test(src),'Kreatur: Schloss (Spielen/Bearbeiten) auch ohne canAdvance');
- assert(/SWITCH_TYPES = \['character', 'npc', 'creature', 'group'\]/.test(read('scripts/sheet-switcher.js')));
+ assert(/SWITCH_TYPES = \['character', 'npc', 'creature', 'group', 'vehicle'\]/.test(read('scripts/sheet-switcher.js')));
  for(const l of ['de','en']){const j=JSON.parse(read(`lang/${l}.json`)).DSA5HELPERS;assert(j.CreatureSheetLabel,l);for(const k of ['Attacks','NoAttacks','TalentsCount','Spells','Liturgies','CombatValues','NaturalArmor','Values','DefenseToggle','Size','Count'])assert(j.Creature[k],`${l} ${k}`);assert(j.Creature.Tabs.inventory,l);}
 });
 
@@ -1870,15 +1872,15 @@ test('Tooltips im Bogen (#52): Karte des Systems an Namen und Zuständen, Einste
  assert(/#tooltip\.dsa5h-tt > :first-child,\n\.locked-tooltip\.dsa5h-tt > :first-child \{\n  max-height: 60vh;/.test(css),'Höhe begrenzt');
 });
 
-test('Sprachen (#95): Beherrschungsgrad als Plakette hinter dem Namen, Muttersprache als MS, Tooltip ausgeschrieben', () => {
+test('Sprachen (#95): Beherrschungsgrad I–III als Plakette hinter dem Namen, keine MS, Tooltip ausgeschrieben', () => {
  const main=read('templates/actors/parts/main.hbs');
  const languages=main.slice(main.indexOf('(lookup prepare.specAbs "language") as |item|'));
  assert(/dsa5h-chip-level" data-tooltip="\{\{item\.dsa5hLevelTip\}\}">\{\{item\.dsa5hLevel\}\}/.test(languages),'Plakette im Sprachen-Chip');
  const js=read('scripts/sheets/dsa5-helpers-character-sheet.js');
- assert(js.includes("step >= 4")&&js.includes("'MS'"),'ab Stufe 4 = MS, unabhängig von der Höchststufe');
+ assert(!js.includes("step >= 4")&&!js.includes("'MS'"),'keine Muttersprache MS (Sprachen gehen nur bis III, 2026-12-02)');
  {const sheetJs=read('scripts/sheets/dsa5-helpers-character-sheet.js');assert(sheetJs.includes('export function languageDetails')&&sheetJs.includes('.concat(languageDetails(languages))'),'Sprachen und Schriften unter Persönliche Daten (#99)');for(const l of ['de','en']){const j=JSON.parse(read(`lang/${l}.json`)).DSA5HELPERS;assert(j.Languages&&j.Scripts,l);}}
  assert(read('styles/dsa5-helpers-character-sheet.css').includes('.dsa5h-chip-level'));
- for(const l of ['de','en']){const j=JSON.parse(read(`lang/${l}.json`)).DSA5HELPERS;assert(j.NativeTongue&&j.LevelOf.includes('{level}'),l);}
+ for(const l of ['de','en']){const j=JSON.parse(read(`lang/${l}.json`)).DSA5HELPERS;assert(!j.NativeTongue&&j.LevelOf.includes('{level}'),l);}
 });
 
 test('Probendialog (#96): kein Einmal-Hinweis mehr (Ersatz folgt mit dem Einrichtungsassistenten #97)', () => {
@@ -1974,4 +1976,28 @@ test('Händler- und Schatzbogen (#77/#78): Ladenansicht, Aktionen des Systems, R
   // System schreibt bei unserem Standard seinen Händlerbogen → unserer
   ch={flags:{core:{sheetClass:'dsa5.MerchantSheetDSA5'}}};assert.equal(applyMerchantReturn(actor('npc',undefined),ch,{},true),'remember');assert.equal(ch.flags.core.sheetClass,'dsa5-helpers.Dsa5HelpersNpcMerchantSheet');
  } finally { global.foundry=savedFoundry; }
+});
+
+test('8.1.1: dunkles Foundry-Design, Fahrzeug-Umschalter, Journal-Ordner mobil, Sprachen umbrechen',()=>{
+ // Jede --dsa-*-Variable, die das System im dunklen Design am body überschreibt und in :root hell definiert, setzt der helle Bogen zurück.
+ const css=read('styles/dsa5-helpers-character-sheet.css');const block=css.match(/body\.theme-dark \.dsa5-helpers-sheet:not\(\[data-theme="dark"\]\) \{([^}]*)\}/);assert(block,'Rücksetzblock fehlt');
+ const sys=fs.readFileSync(path.join(dataRoot,'systems/dsa5/styles/css/dsa5.css'),'utf8');const dark=[...sys.matchAll(/([^{}]+)\{([^}]*)\}/g)].filter(m=>m[1].trim()==='body.theme-dark,.themed.theme-dark').flatMap(m=>[...m[2].matchAll(/(--dsa-[\w-]+):/g)].map(x=>x[1]));
+ const rootKeys=new Set([...sys.matchAll(/(?:^|})\s*:root\{([^}]*)\}/g)].flatMap(m=>[...m[1].matchAll(/(--dsa-[\w-]+):/g)].map(x=>x[1])));
+ assert(dark.length>20&&rootKeys.size>20,"Systemvariablen nicht gefunden");for(const key of dark)if(rootKeys.has(key))assert(block[1].includes(key+':'),'nicht zurückgesetzt: '+key);
+ assert(/SWITCH_TYPES = \[[^\]]*'vehicle'/.test(read('scripts/sheet-switcher.js')));
+ const mobile=read('styles/dsa5-helpers-mobile.css');assert(!/#e3d7c3 4px/.test(mobile));assert((mobile.match(/--dsa5h-m-folder:/g)||[]).length===2);
+ assert(read('templates/actors/parts/cover-sidebar.hbs').includes('{{#if wrap}} class="dsa5h-side-wrap"{{/if}}'));assert(read('scripts/sheets/dsa5-helpers-character-sheet.js').includes("join(', '), wrap: true })"));
+});
+
+test('8.1.1: dunkles Modul-Design mit Foundry-Dunkelwerten, Reiter-Etiketten im herausgelösten Fenster',()=>{
+ // Foundry färbt Beschriftungen/Hinweise der Systemvorlagen über --color-form-* am Fenster; im dunklen Modul-Design hell.
+ const css=read('styles/dsa5-helpers-character-sheet.css');const block=css.match(/\.dsa5-helpers-sheet\.application\[data-theme="dark"\] \{([^}]*)\}/);assert(block,'Dunkelblock fehlt');
+ for(const [k,v] of [['--color-form-label','var(--color-light-4)'],['--color-form-hint','var(--color-light-5)'],['--color-text-secondary','var(--color-light-3)'],['--color-text-emphatic','var(--color-light-1)']])assert(block[1].includes(k+': '+v+';'),k);
+ // Jede Variable des hellen Blocks „Unabhängig vom DSA5-Design“ hat ein dunkles Gegenstück.
+ const light=css.match(/:where\(body\.dsa5-modern, body\.dsa5-immersive\) \.dsa5-helpers-sheet \{([^}]*)\}/)[1];for(const m of light.matchAll(/(--[\w-]+):/g))assert(block[1].includes(m[1]+':'),'fehlt dunkel: '+m[1]);
+ assert(block[1].includes('--dsa-surface:'));
+ // Herausgelöst: Klasse aus detached-rail.js, Etikett links; Leiste oben (<= 640px) ohne Etikett.
+ assert(read('scripts/sheets/detached-rail.js').includes("classList?.toggle('dsa5h-detached', detached)"));
+ assert(/\.dsa5-helpers-sheet\.dsa5h-detached \.dsa5h-rail-label \{[^}]*right: calc\(100% \+ 14px\)/.test(css));
+ const narrow=css.slice(css.indexOf('@media (max-width: 640px) {'));assert(/nav\.dsa5h-rail \.dsa5h-rail-label \{\s*display: none !important;/.test(narrow.slice(0,narrow.indexOf('@container'))));
 });

@@ -3,16 +3,18 @@
 // über Foundrys eigenen Weg, das Flag `core.sheetClass` am Akteur (ClientDocument#_onUpdate → _onSheetChange schließt
 // den alten Bogen und öffnet den neuen). Die Wahl gilt wie im Foundry-Dialog für alle Nutzer dieses Akteurs.
 
-// Nicht im Umschalter: Händlerbögen (Held, Kreatur) und Charakterbauer (dsa5-core, auch die Vollbild-Variante) — kein
+// Nicht im Umschalter: Händlerbögen (Held, NSC, Kreatur) und Charakterbauer (dsa5-core, auch die Vollbild-Variante) — kein
 // Bogen zum Spielen; den Händlerbogen setzt das System selbst mit dem Händler-/Schatzmodus (nur Bogen wechseln ließe den
 // Modus auf „Normale Person“), der Bauer hat seinen eigenen Rückweg (preChargenSheet). „Default Sheet“ ('') fehlt ohnehin.
 import { contextMenuEntries, MERCHANT_SHEETS } from './compat/runtime.js';
 const EXCLUDED = Object.values(MERCHANT_SHEETS);
 const EXCLUDED_PREFIX = 'dsa5.DSACharBuilder';
 // Der Systembogen heißt im Umschalter „Systemstandard“ statt „DSA5 - Held“.
-const RENAMED = { 'dsa5.ActorSheetdsa5Character': 'DSA5HELPERS.SheetSwitcher.SystemSheet', 'dsa5.ActorSheetdsa5NPC': 'DSA5HELPERS.SheetSwitcher.SystemSheet', 'dsa5.ActorSheetdsa5Creature': 'DSA5HELPERS.SheetSwitcher.SystemSheet', 'dsa5.GroupActorSheet': 'DSA5HELPERS.SheetSwitcher.SystemSheet' };
-// Bogenarten mit Umschalter: Helden, Kreaturen (#54), NSC (#53) und Gruppen (#55).
-const SWITCH_TYPES = ['character', 'npc', 'creature', 'group'];
+// Fahrzeuge (#93) haben keinen Händlermodus: Ihr Händlerbogen wird wie jeder andere Bogen gewählt und steht darum im
+// Umschalter; der des Systems ist ohne Namen registriert (Foundry zeigt sonst die Kennung).
+const RENAMED = { 'dsa5.ActorSheetdsa5Character': 'DSA5HELPERS.SheetSwitcher.SystemSheet', 'dsa5.ActorSheetdsa5NPC': 'DSA5HELPERS.SheetSwitcher.SystemSheet', 'dsa5.ActorSheetdsa5Creature': 'DSA5HELPERS.SheetSwitcher.SystemSheet', 'dsa5.GroupActorSheet': 'DSA5HELPERS.SheetSwitcher.SystemSheet', 'dsa5.ActorSheetdsa5Vehicle': 'DSA5HELPERS.SheetSwitcher.SystemSheet', 'dsa5.VehicleMerchantSheetDSA5': 'DSA5HELPERS.SheetSwitcher.SystemMerchantSheet' };
+// Bogenarten mit Umschalter: Helden, Kreaturen (#54), NSC (#53), Gruppen (#55) und Fahrzeuge (#93).
+const SWITCH_TYPES = ['character', 'npc', 'creature', 'group', 'vehicle'];
 
 // Linke obere Ecke des alten Fensters je Akteur — der neue Bogen öffnet sich an derselben Stelle statt in der Mitte.
 const pendingPosition = new Map();

@@ -23,7 +23,10 @@ export function initDetachedRail() {
   if (!proto || proto.setPosition.dsa5hDetachedRail) return;
   const original = proto.setPosition;
   proto.setPosition = function setPosition(position = {}) {
-    if (this.window?.windowId && this.window.windowId === this.id && Number.isFinite(position?.width)
+    const detached = !!this.window?.windowId && this.window.windowId === this.id;
+    // Klasse für die Etiketten der Leiste (CSS „Herausgelöstes Fenster“): links statt rechts, rechts endet das Fenster.
+    if (this.options?.classes?.includes('dsa5-helpers-sheet')) this.element?.classList?.toggle('dsa5h-detached', detached);
+    if (detached && Number.isFinite(position?.width)
       && this.options?.classes?.includes('dsa5-helpers-sheet')) {
       const overhang = railOverhang(this);
       if (overhang) position = { ...position, width: Math.max(0, position.width - overhang) };

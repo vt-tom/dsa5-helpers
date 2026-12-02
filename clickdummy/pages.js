@@ -33,7 +33,7 @@
   const COVERED = { "mobile/heldenbogen.html": ["device"], "mobile/nsc-kreatur.html": ["device", "kind", "beispiel"], "mobile/gruppe.html": ["device"], "mobile/haendler-schatz.html": ["device", "kind"], "mobile/fahrzeug.html": ["device"] };
   // Schalter des Desktop-Bogens (index.html, Elemente der früheren Werkzeugleiste)
   const VIEW = [["Modus", "modeSwitch"], ["Thema", "themeToggle"], ["Foundry", "foundrySwitch"], ["Rolle", "asPlayerToggle"], ["Welt", "playersEditToggle"], ["Tooltips", "tooltipToggle"]];
-  const TESTDATA = [["Ressourcen", "onlyLepToggle"], ["Rüstung", "armorOneToggle"], ["Händler/Schatz", "merchantModeToggle"]];
+  const TESTDATA = [["Ressourcen", "onlyLepToggle"], ["Rüstung", "armorOneToggle"], ["Händler/Schatz", "merchantModeToggle"], ["Währungen", "extraCurrencyToggle"]];
   const WINDOWS = [
     ["mobile/probe.html", "Probendialog (auch Desktop, #63)"],
     ["mobile/kampftracker.html", "Kampftracker"],
@@ -41,6 +41,8 @@
     ["passive-verteidigung.html", "Passive Verteidigung im Chat"],
     ["index.html?dicestats", "Würfelstatistik"],
     ["index.html?houserules", "Hausregelbuch"],
+    ["index.html?wallet", "Geldbörse, Variante A (#104)"],
+    ["index.html?wallet=b", "Geldbörse, Variante B (#104)"],
     ["index.html?hud", "DSA-Leiste"],
   ];
   const WINDOW_BUTTONS = [["Zustimmung Würfelstatistik", "diceConsentBtn"]];
