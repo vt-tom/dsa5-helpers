@@ -48,7 +48,7 @@ Zwei Branches aus dem Tag `v8.0.0` (Nutzerentscheidung 12.11.2026): `release/8.1
 ## 4. Fertig für Release
 
 [8.1.1](https://github.com/vt-tom/dsa5-helpers/releases/tag/v8.1.1) am 02.12.2026 als Beta veröffentlicht (Pre-release, nur Beta-Kanäle; stabil bleibt 8.0.3).
-Issues der Beta geschlossen; #93 und #103 bleiben im Meilenstein 8.1.0 offen (warten auf Rückmeldung). Später, nach Rückmeldung
+Issues der Beta und Meilenstein 8.1.0 geschlossen; #93 und #103 warten auf Rückmeldung im Meilenstein 8.1.2. Später, nach Rückmeldung
 und nur nach Auftrag: 8.1.x zum normalen Release erklären, dann `main` nachziehen (RELEASE.md).
 
 - **NSC-Bogen in Foundry** · #53
