@@ -25,6 +25,12 @@ Manifest-URL je Kanal: `https://github.com/vt-tom/dsa5-helpers/releases/download
   Das Beta-ZIP zeigt auf den Beta-Kanal der Linie, das stabile auf den stabilen; Foundry übernimmt die URL aus dem ZIP.
 - Jedes Release einer Linie aktualisiert `foundry-v<gen>-beta`; ein normales Release zusätzlich `foundry-v<gen>`. Ein
   Pre-release mit `v8.…`/`v7.…`-Tag erreicht also nur die Tester; „Beta zum normalen Release machen“ (unten) gilt weiter.
+- Ein Kanal wird nur ersetzt, wenn die neue Version höher ist (oder gleich, beim Umstellen Beta → normal). Seit
+  02.12.2026 im Job (Funktion `newer`), Stand `release/8.1.0`: Vorher holte 8.0.3 den Beta-Kanal von 8.1.0 auf 8.0.3
+  zurück. Ein Bugfix-Branch, der vor dieser Änderung entstand (`release/8.0.3` und älter), hat die Prüfung nicht; nach
+  dem Release dann `curl …/download/foundry-v14-beta/module.json` prüfen und notfalls das `module.json` der höheren
+  Beta wieder hochladen: `gh release download v8.1.0 -p module.json` und `gh release upload foundry-v14-beta module.json
+  --clobber` (ebenso `beta`).
 - Fehlende Kanal-Releases legt der Job beim ersten Lauf selbst an (`--prerelease --latest=false`).
 - Das Paket enthält eine gefilterte `CHANGELOG.md` ohne die Abschnitte der anderen Linie (`changelog_for`), damit das
   Changelog-Fenster einem v14-Nutzer keine 7.x-Abschnitte zeigt und umgekehrt. Im Repo bleibt ein gemeinsames CHANGELOG.
@@ -56,7 +62,8 @@ Manifest-URL je Kanal: `https://github.com/vt-tom/dsa5-helpers/releases/download
 - **8.0.x veröffentlichen:** Ablauf wie unten („8.0.0 und 7.0.0 veröffentlichen“) mit `release/8.0.<n>`, Version und Tag
   `8.0.<n>`; betrifft der Fehler auch v13, Schritt 3 mit `git merge --no-ff release/8.0.<n>` in `v13` und Tag `v7.0.<n>`
   (Version im v13-Paket rechnet `package-module.py` aus dem Tag). Danach `main` nachziehen, Bugfix nach `release/8.1.0`
-  übernehmen und den nächsten Bugfix-Branch `release/8.0.<n+1>` aus dem neuen Tag anlegen.
+  übernehmen und den nächsten Bugfix-Branch `release/8.0.<n+1>` aus dem neuen Tag anlegen (8.0.3 am 02.12.2026 so
+  veröffentlicht, ohne v13; ein `release/8.0.4` wird erst bei Bedarf angelegt und bekommt vorher die `newer`-Prüfung).
 - **8.1.0 veröffentlichen (Nutzerentscheidung 12.11.2026: zuerst als Beta):** Schritt 1 wie unten mit `release/8.1.0`, dann
   `gh release create v8.1.0 --verify-tag --prerelease --latest=false --title "v8.1.0 für Foundry v14 (Beta)" --notes-file notes-8.md`
   → nur `foundry-v14-beta` (und alter Kanal `beta`) bekommen 8.1.0. Ist die Beta gut: `gh release edit v8.1.0
