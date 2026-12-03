@@ -2046,4 +2046,5 @@ test('Fenster mit automatischer Höhe bleiben im Bildschirm (#108): Einstellunge
  assert.match(css,/\.dsa5-helpers-sheet-settings \.dsa5h-sheet-settings-fields \{[^}]*overflow-y: auto;/);
  assert.match(css,/\.dsa5-helpers-sheet-settings \.dsa5h-sheet-settings > \.form-footer \{\s*flex: none;/);
  assert.match(css,/\.dsa5-helpers-sheet \.dsa5h-god-pop \{[^}]*max-height: calc\(100dvh - 16px\);[^}]*overflow-y: auto;/);
+ assert.match(css,/\.dsa5-helpers-wallet \{\s*max-height: calc\(100dvh - 16px\);/,'Geldbörse (#104) ebenso');
 });
