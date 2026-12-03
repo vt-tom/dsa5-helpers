@@ -2035,3 +2035,15 @@ test('Geldbörse (#104): Geld-Panel zeigt nur Zahlungsmittel, Knopf zählt weite
  assert(elements(html,el=>el.attribs?.class==='dsa5h-wallet-qty').every(el=>'disabled' in el.attribs),'ohne Recht nur lesen');
  for(const l of ['de','en'])assert(JSON.parse(read(`lang/${l}.json`)).DSA5HELPERS.Wallet.Worth.includes('{value}'));
 });
+
+test('Fenster mit automatischer Höhe bleiben im Bildschirm (#108): Einstellungen scrollen, Speichern bleibt, Götter-Übersicht begrenzt',()=>{
+ const js=read('scripts/apps/sheet-settings.js');
+ assert.match(js,/contentClasses: \['standard-form'\], resizable: true/,'Einstellungsfenster in der Größe änderbar');
+ assert.match(js,/scrollable: \['\.dsa5h-sheet-settings-fields'\]/,'Scrollposition der Liste bleibt beim Neuzeichnen');
+ assert(read('templates/sheet-settings.hbs').includes('<div class="dsa5h-sheet-settings-fields">'));
+ const css=read('styles/dsa5-helpers-character-sheet.css');
+ assert.match(css,/\.dsa5-helpers-sheet-settings \{\s*max-height: calc\(100dvh - 16px\);/);
+ assert.match(css,/\.dsa5-helpers-sheet-settings \.dsa5h-sheet-settings-fields \{[^}]*overflow-y: auto;/);
+ assert.match(css,/\.dsa5-helpers-sheet-settings \.dsa5h-sheet-settings > \.form-footer \{\s*flex: none;/);
+ assert.match(css,/\.dsa5-helpers-sheet \.dsa5h-god-pop \{[^}]*max-height: calc\(100dvh - 16px\);[^}]*overflow-y: auto;/);
+});

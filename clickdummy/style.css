@@ -865,6 +865,8 @@ button {
   position: fixed;
   z-index: 1000;
   min-width: 190px;
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
   padding: 6px 0;
   border: 1px solid rgba(224,192,128,.55);
   border-radius: 6px;

@@ -13,6 +13,13 @@ nur die Abschnitte seiner eigenen Linie und die gemeinsamen 0.x-Versionen.
 
 - **[nur v14]** Geldbörse ([#104](https://github.com/vt-tom/dsa5-helpers/issues/104)): Im Beute-Reiter steht neben „Geld“ der Knopf „Geldbörse“; er zählt weitere Währungen („+2 weitere“) und öffnet ein eigenes Fenster mit allen Währungen des Charakters. Oben stehen die Zahlungsmittel, darunter abgesetzt die weiteren Währungen mit ihrem Gegenwert in Silbertalern (nur zur Anzeige, nichts wird umgetauscht). Mengen lassen sich direkt ändern, weitere Währungen nach einer Rückfrage entfernen. Neue Währungen kommen wie bisher als Gegenstand auf den Bogen. Im Geld-Panel des Bogens stehen nur noch die Zahlungsmittel, damit die Zeile nicht mehr umbricht.
 
+## [8.1.2] — unveröffentlicht
+
+### Behoben
+
+- **[nur v14]** Moduleinstellungen „Heldenbogen“ und „Darstellung und Geräte“ ([#108](https://github.com/vt-tom/dsa5-helpers/issues/108)): Auf kleineren Bildschirmen (etwa am Tablet) ragte das Fenster unten über den Rand; die letzten Einstellungen und „Speichern“ waren nicht erreichbar, und das Fenster ließ sich weder scrollen noch in der Größe ändern. Es passt jetzt auf den Bildschirm, die Liste scrollt, „Speichern“ bleibt sichtbar, und die Größe lässt sich ändern.
+- **[nur v14]** Übersicht der Götterschips im Bogen: Bei vielen Göttern ragte sie über den Bildschirm hinaus; sie scrollt jetzt.
+
 ## [8.1.1] — 2026-12-02 (Beta)
 
 ### Behoben
@@ -395,6 +402,7 @@ Erste Version, installierbar über die Manifest-URL.
 - **[v13/v14]** Deutsch und Englisch.
 
 [8.2.0]: https://github.com/vt-tom/dsa5-helpers/compare/v8.1.1...main
+[8.1.2]: https://github.com/vt-tom/dsa5-helpers/compare/v8.1.1...main
 [8.1.1]: https://github.com/vt-tom/dsa5-helpers/compare/v8.1.0...v8.1.1
 [8.0.3]: https://github.com/vt-tom/dsa5-helpers/compare/v8.0.2...v8.0.3
 [8.1.0]: https://github.com/vt-tom/dsa5-helpers/compare/v8.0.2...v8.1.0

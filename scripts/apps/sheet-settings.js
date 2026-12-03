@@ -66,12 +66,14 @@ function getSettingsApp(menu) {
       // standard-form nur am Inhalt (contentClasses): am Fenster selbst setzt sie Abstände zwischen Titelleiste und Inhalt,
       // im DSA5-Design entstand dort eine durchsichtige Lücke (Rückmeldung 2026-10-20).
       classes: ['dsa5-helpers-sheet-settings'],
-      window: { title, icon, contentClasses: ['standard-form'] },
+      // Issue #108: Höhe automatisch, aber höchstens Bildschirmhöhe (CSS max-height); die Liste scrollt, Speichern bleibt
+      // unten. Foundry begrenzt Fenster mit height „auto“ nicht selbst. Größe änderbar, danach greift Foundrys Begrenzung.
+      window: { title, icon, contentClasses: ['standard-form'], resizable: true },
       position: { width: 560 },
       form: { handler: this._onSubmit, closeOnSubmit: true },
     };
 
-    static PARTS = { main: { template: `modules/${MODULE_ID}/templates/sheet-settings.hbs` } };
+    static PARTS = { main: { template: `modules/${MODULE_ID}/templates/sheet-settings.hbs`, scrollable: ['.dsa5h-sheet-settings-fields'] } };
 
     async _prepareContext(options) {
       const context = await super._prepareContext(options);
