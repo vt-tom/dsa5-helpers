@@ -8306,12 +8306,8 @@ button.fav-chip-roll {
   }
 }
 
-/* Geldbörse (#104): Kacheln der Zahlungsmittel 2 × 2, Zeilen mit Entfernen umbrechen. */
+/* Geldbörse (#104): Zeilen mit Entfernen umbrechen. */
 @media (max-width: 560px) {
-  .dsa5h-wallet .dsa5h-wallet-tiles {
-    grid-template-columns: repeat(2,1fr);
-  }
-
   .dsa5h-wallet .dsa5h-wallet-row {
     grid-template-columns: 32px minmax(0,1fr) 84px;
   }
@@ -10884,8 +10880,8 @@ button.fav-chip-roll {
   }
 }
 
-/* Geldbörse (#104) als nachgebautes Foundry-Fenster (wallet.js): zwei Entwürfe, Variante A „Zwei Bereiche“ und B „Eine
-   Liste“. Wandert beim Umsetzen in den Modul-CSS (neuer Abschnitt für Fenster), die Rahmenregeln bleiben im Click-Dummy. */
+/* Geldbörse (#104) als nachgebautes Foundry-Fenster (wallet.js): eine Liste, Trennzeile setzt die Zahlungsmittel ab
+   (Variante B, Nutzerentscheidung 2026-12-02). Wandert beim Umsetzen in den Modul-CSS (neuer Abschnitt für Fenster), die Rahmenregeln bleiben im Click-Dummy. */
 .ds-window.dsa5h-wallet-window {
   width: min(560px,calc(100vw - 32px));
 }
@@ -10902,44 +10898,11 @@ button.fav-chip-roll {
   font-size: var(--fs-data);
 }
 
-.dsa5h-wallet h3 {
-  margin: 0 0 6px;
-  font-family: 'Andalus',serif;
-  font-size: 18px;
-  font-weight: normal;
-}
-
-.dsa5h-wallet-section {
-  padding: 10px 12px 12px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--panel);
-}
-
 .dsa5h-wallet-hint,
 .dsa5h-wallet-empty {
   margin: 0 0 8px;
   color: var(--muted);
   font-size: var(--fs-small);
-}
-
-.dsa5h-wallet-tiles {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 8px;
-}
-
-.dsa5h-wallet-tile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 8px 4px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--field);
-  font-size: var(--fs-small);
-  color: var(--muted);
 }
 
 .dsa5h-wallet-img {
@@ -11049,31 +11012,6 @@ button.fav-chip-roll {
 .ds-window[data-theme='dark'] .dsa5h-wallet-confirm .dsa5h-wallet-yes {
   border-color: #e88;
   color: #e88;
-}
-
-/* Umschalter der beiden Entwürfe (nur Click-Dummy). */
-.dsa5h-wallet .hr-demo-bar button {
-  min-height: var(--hit-md, 26px);
-  padding: 0 12px;
-  border: 1px solid var(--line);
-  background: var(--field);
-  color: inherit;
-  font-family: inherit;
-  font-size: var(--fs-small);
-  cursor: pointer;
-}
-
-.dsa5h-wallet .hr-demo-bar button[aria-pressed='true'] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #1b1714;
-  font-weight: 700;
-}
-
-.dsa5h-wallet .hr-demo-bar nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
 }
 
 .dsa5h-wallet button:focus-visible {

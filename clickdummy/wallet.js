@@ -1,6 +1,6 @@
 // Geldbörse (#104) im Click-Dummy: eigenes Fenster statt aufgeblähtem Geld-Panel im Beute-Reiter. In Foundry wird das ein
 // ApplicationV2-Fenster des Moduls, geöffnet aus dem Beute-Reiter; hier per Knopf im Geld-Panel (?wallet öffnet direkt,
-// ?wallet=b zeigt Variante B, ?extra=0|2|5 stellt die Beispieldaten ein).
+// ?extra=0|2|5 stellt die Beispieldaten ein).
 //
 // Datenlage im echten System (DSA5 8.2, gesichtet 2026-11-23): Münzen sind Items vom Typ „money“ am Akteur
 // (system.quantity.value = Anzahl, system.price.value = Wert in Silbertalern). Mit system.subcategory == 1 gelten sie als
@@ -8,11 +8,11 @@
 // Hinzufügen = Item auf den Bogen ziehen. Umrechnen zwischen Währungen ist bewusst noch nicht Teil des Entwurfs (offene
 // Fragen: Herkunft der Währungen und Datenmodell, siehe #104).
 //
-// Varianten (Entscheidung offen): A „Zwei Bereiche“ — Zahlungsmittel als große Kacheln, darunter die weiteren Währungen als
-// Liste; B „Eine Liste“ — alle Währungen in einer Liste, eine Trennzeile setzt die Zahlungsmittel ab.
+// Aufbau „Eine Liste“ (Variante B, Nutzerentscheidung 2026-12-02; Variante A „Zwei Bereiche“ mit Münzkacheln verworfen):
+// alle Währungen in einer Liste, eine Trennzeile setzt die Zahlungsmittel ab.
 const M = () => window.dsa5hMoney;
 const params = new URLSearchParams(location.search);
-const state = { variant: params.get("wallet") === "b" ? "b" : "a", confirm: null };
+const state = { confirm: null };
 let win = null;
 
 function el(tag, attrs = {}, children = []) {
@@ -62,7 +62,6 @@ function removeControl(currency) {
 const sumLine = () => el("p", { class: "dsa5h-wallet-sum" }, [el("span", {}, "Zahlungsmittel zusammen"), el("b", {}, `${format(silverSum())} Silbertaler`)]);
 
 const extraHint = () => el("p", { class: "dsa5h-wallet-hint" }, "Zählen nicht beim Bezahlen. Neue Währungen kommen als Gegenstand auf den Bogen (aus einem Kompendium ziehen).");
-const emptyExtra = () => el("p", { class: "dsa5h-wallet-empty" }, "Keine weiteren Währungen.");
 
 function extraRow(currency) {
   return el("li", { class: "dsa5h-wallet-row" }, [
@@ -73,28 +72,8 @@ function extraRow(currency) {
   ]);
 }
 
-// Variante A: Zahlungsmittel als Kacheln, weitere Währungen darunter.
-function variantA() {
-  return [
-    el("section", { class: "dsa5h-wallet-section" }, [
-      el("h3", {}, "Zahlungsmittel"),
-      el("div", { class: "dsa5h-wallet-tiles" }, M().COINS.map((coin) => el("label", { class: "dsa5h-wallet-tile" }, [
-        el("img", { src: coin.img, alt: "", class: "dsa5h-wallet-img" }),
-        baseField(coin),
-        el("span", {}, coin.name),
-      ]))),
-      sumLine(),
-    ]),
-    el("section", { class: "dsa5h-wallet-section dsa5h-wallet-extra" }, [
-      el("h3", {}, "Weitere Währungen"),
-      extraHint(),
-      M().EXTRA.length ? el("ul", { class: "dsa5h-wallet-list" }, M().EXTRA.map(extraRow)) : emptyExtra(),
-    ]),
-  ];
-}
-
-// Variante B: eine Liste, Trennzeile zwischen Zahlungsmitteln und weiteren Währungen.
-function variantB() {
+// Eine Liste, Trennzeile zwischen Zahlungsmitteln und weiteren Währungen.
+function walletList() {
   return [
     el("ul", { class: "dsa5h-wallet-list" }, [
       el("li", { class: "dsa5h-wallet-divider" }, "Zahlungsmittel"),
@@ -114,11 +93,7 @@ function variantB() {
 
 export function render() {
   if (!win) return;
-  const variantBtn = (id, label) => el("button", { type: "button", class: state.variant === id ? "active" : "", "aria-pressed": String(state.variant === id), onclick: () => { state.variant = id; state.confirm = null; render(); } }, label);
-  win.querySelector(".window-content").replaceChildren(el("div", { class: "dsa5h-wallet", "data-variant": state.variant }, [
-    el("div", { class: "hr-demo-bar" }, [el("nav", { class: "dsa5h-hr-views", role: "group", "aria-label": "Entwurf" }, [variantBtn("a", "Variante A · Zwei Bereiche"), variantBtn("b", "Variante B · Eine Liste")])]),
-    ...(state.variant === "b" ? variantB() : variantA()),
-  ]));
+  win.querySelector(".window-content").replaceChildren(el("div", { class: "dsa5h-wallet" }, walletList()));
 }
 
 export function open() {

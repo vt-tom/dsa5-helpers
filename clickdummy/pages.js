@@ -41,8 +41,7 @@
     ["passive-verteidigung.html", "Passive Verteidigung im Chat"],
     ["index.html?dicestats", "Würfelstatistik"],
     ["index.html?houserules", "Hausregelbuch"],
-    ["index.html?wallet", "Geldbörse, Variante A (#104)"],
-    ["index.html?wallet=b", "Geldbörse, Variante B (#104)"],
+    ["index.html?wallet", "Geldbörse (#104)"],
     ["index.html?hud", "DSA-Leiste"],
   ];
   const WINDOW_BUTTONS = [["Zustimmung Würfelstatistik", "diceConsentBtn"]];
