@@ -70,7 +70,7 @@ function houseRulesUrl(){return dataUrl(read('scripts/house-rules/rules.js').rep
 function houseRulesAppUrl(){return dataUrl(read('scripts/apps/house-rules.js').replace("'../house-rules/rules.js'",JSON.stringify(houseRulesUrl())));}
 // Echter Anzeigehelfer aus der installierten Rüstkammer II, keine nachgebaute Berechnung.
 function energyZonesUrl(){const dir=path.join(dataRoot,'modules/dsa5-armory2/modules');if(!fs.existsSync(path.join(dir,'energyzones.js')))return 'file:///unavailable-armory-test-module.js';return dataUrl(fs.readFileSync(path.join(dir,'energyzones.js'),'utf8').replace(/['"]\.\/hitlocation\.js['"]/,JSON.stringify(dataUrl(fs.readFileSync(path.join(dir,'hitlocation.js'),'utf8')))));}
-async function loadSheet(){if(Sheet)return Sheet;global.ResizeObserver??=class{observe(){}};global.document??={fonts:{ready:Promise.resolve()}};global.game={release:{generation:targetGeneration},i18n:{localize,has:key=>(lookup(own,key)??lookup(de,key))!==undefined},settings:{get:()=> 'light'}};global.dsa5={sheets:{ActorSheetdsa5Character:class{tabGroups={};_getHeaderControls(){return [{action:'system'}];}async _prepareContext(){return this.context;}showLimited(){return !!this.limited;}async prepareCompanionTab(){this.companionPrepared=true;}}}};if(targetGeneration===13)delete global.dsa5.sheets.ActorSheetdsa5Character.prototype.prepareCompanionTab;({Dsa5HelpersCharacterSheet:Sheet,createCharacterSheet:createSheet}=await import(dataUrl(read('scripts/sheets/dsa5-helpers-character-sheet.js').replace("'../compat/powersource-dialog.js'",JSON.stringify(dataUrl(read('scripts/compat/powersource-dialog.js')))).replace("foundry.utils.getRoute('modules/dsa5-armory2/modules/energyzones.js')",JSON.stringify(energyZonesUrl())).replace("'../skill-suggestions/context.js'",JSON.stringify(suggestionsUrl())).replace("'../compat/steigerungsplaner.js'",JSON.stringify(dataUrl(read('scripts/compat/steigerungsplaner.js')))).replace("'../house-rules/rules.js'",JSON.stringify(houseRulesUrl())).replace("'./almanac.js'",JSON.stringify(dataUrl(read('scripts/sheets/almanac.js')))).replace("'./god-schips.js'",JSON.stringify(dataUrl(read('scripts/sheets/god-schips.js')))).replace("'./item-tooltips.js'",JSON.stringify(dataUrl(read('scripts/sheets/item-tooltips.js')))).replace("'../banner-upload.js'",JSON.stringify(dataUrl(read('scripts/banner-upload.js')))).replace("'../apps/house-rules.js'",JSON.stringify(houseRulesAppUrl())))));return Sheet;}
+async function loadSheet(){if(Sheet)return Sheet;global.ResizeObserver??=class{observe(){}};global.document??={fonts:{ready:Promise.resolve()}};global.game={release:{generation:targetGeneration},i18n:{localize,has:key=>(lookup(own,key)??lookup(de,key))!==undefined},settings:{get:()=> 'light'}};global.dsa5={sheets:{ActorSheetdsa5Character:class{tabGroups={};_getHeaderControls(){return [{action:'system'}];}async _prepareContext(){return this.context;}showLimited(){return !!this.limited;}async prepareCompanionTab(){this.companionPrepared=true;}}}};if(targetGeneration===13)delete global.dsa5.sheets.ActorSheetdsa5Character.prototype.prepareCompanionTab;({Dsa5HelpersCharacterSheet:Sheet,createCharacterSheet:createSheet}=await import(dataUrl(read('scripts/sheets/dsa5-helpers-character-sheet.js').replace("'../compat/powersource-dialog.js'",JSON.stringify(dataUrl(read('scripts/compat/powersource-dialog.js')))).replace("'../apps/wallet.js'",JSON.stringify(dataUrl(read('scripts/apps/wallet.js')))).replace("foundry.utils.getRoute('modules/dsa5-armory2/modules/energyzones.js')",JSON.stringify(energyZonesUrl())).replace("'../skill-suggestions/context.js'",JSON.stringify(suggestionsUrl())).replace("'../compat/steigerungsplaner.js'",JSON.stringify(dataUrl(read('scripts/compat/steigerungsplaner.js')))).replace("'../house-rules/rules.js'",JSON.stringify(houseRulesUrl())).replace("'./almanac.js'",JSON.stringify(dataUrl(read('scripts/sheets/almanac.js')))).replace("'./god-schips.js'",JSON.stringify(dataUrl(read('scripts/sheets/god-schips.js')))).replace("'./item-tooltips.js'",JSON.stringify(dataUrl(read('scripts/sheets/item-tooltips.js')))).replace("'../banner-upload.js'",JSON.stringify(dataUrl(read('scripts/banner-upload.js')))).replace("'../apps/house-rules.js'",JSON.stringify(houseRulesAppUrl())))));return Sheet;}
 async function prepare(){const C=await loadSheet(),f=fixture(),sheet=new C();Object.assign(sheet,{context:f.context,actor:f.actor,isEditable:true});return {sheet,context:await sheet._prepareContext({}),actor:f.actor};}
 function elements(html,predicate){return dom.findAll(predicate,parseDocument(html).children);}
 test('all templates and CSS parse',()=>{for(const p of modulePaths)H.precompile(read(p));postcss.parse(read('styles/dsa5-helpers-character-sheet.css'));});
@@ -2000,4 +2000,38 @@ test('8.1.1: dunkles Modul-Design mit Foundry-Dunkelwerten, Reiter-Etiketten im 
  assert(read('scripts/sheets/detached-rail.js').includes("classList?.toggle('dsa5h-detached', detached)"));
  assert(/\.dsa5-helpers-sheet\.dsa5h-detached \.dsa5h-rail-label \{[^}]*right: calc\(100% \+ 14px\)/.test(css));
  const narrow=css.slice(css.indexOf('@media (max-width: 640px) {'));assert(/nav\.dsa5h-rail \.dsa5h-rail-label \{\s*display: none !important;/.test(narrow.slice(0,narrow.indexOf('@container'))));
+});
+
+test('Geldbörse (#104): Geld-Panel zeigt nur Zahlungsmittel, Knopf zählt weitere Währungen, Fenster mit Gegenwert und Entfernen',async()=>{
+ const {sheet,context}=await prepare();
+ const coin=(id,sub,price,qty)=>({_id:id,id,name:'Money-'+id,img:'x.webp',type:'money',system:{subcategory:sub,price:{value:price},quantity:{value:qty}}});
+ context.prepare.money.coins=[coin('D',0,10,1),coin('O',1,1.5,3),coin('S',0,1,2),coin('M',1,0.2,14)];
+ context.dsa5h.money=sheet._moneyPanel(context.prepare);
+ assert.deepEqual(context.dsa5h.money.coins.map(c=>c._id),['D','S'],'nur Zahlungsmittel in der Zeile, Reihenfolge des Systems');
+ assert.equal(context.dsa5h.money.extraCount,2);
+ let html=render(context);
+ assert.equal(elements(html,el=>el.attribs?.class==='money-change').length,2,'weitere Währungen nicht im Panel');
+ const open=elements(html,el=>el.attribs?.['data-action']==='dsa5hOpenWallet');assert.equal(open.length,1);
+ assert(dom.textContent(open[0]).includes('+2 weitere'));
+ context.prepare.money.coins=[coin('D',0,10,1)];context.dsa5h.money=sheet._moneyPanel(context.prepare);html=render(context);
+ assert(!dom.textContent(elements(html,el=>el.attribs?.['data-action']==='dsa5hOpenWallet')[0]).includes('weitere'),'ohne weitere Währungen kein Zähler');
+ assert(read('scripts/sheets/dsa5-helpers-character-sheet.js').includes('dsa5hOpenWallet: this._openWallet'),'Aktion im Bogen');
+ const W=await import(dataUrl(read('scripts/apps/wallet.js')));
+ assert(W.isExtraCurrency({system:{subcategory:1}})&&W.isExtraCurrency({system:{subcategory:'1'}})&&!W.isExtraCurrency({system:{subcategory:0}}));
+ const list=[coin('S',0,1,2),{type:'equipment'},coin('D',0,10,1),coin('O',1,1.5,3)];
+ assert.deepEqual(W.moneyItems({items:{filter:fn=>list.filter(fn)}}).map(c=>c.id),['D','O','S'],'nur Münzen, nach Wert absteigend');
+ missing.clear();
+ const tpl=H.compile(read('templates/wallet.hbs'));
+ const data={editable:true,payment:[{id:'D',name:'Dukaten',img:'',quantity:1}],extra:[{id:'M',name:'Marawedi',img:'',quantity:14,worth:'2,80'},{id:'B',name:'Fremdmünze',img:'',quantity:5,worth:null,confirm:true}],sum:'12,00'};
+ html=tpl(data);
+ assert.deepEqual([...missing],[],'alle Texte übersetzt');
+ assert(html.includes('≈ 2,80 Silbertaler'),'Gegenwert der weiteren Währung');
+ assert.equal(elements(html,el=>el.attribs?.class==='dsa5h-wallet-worth').length,1,'ohne Wert am Item kein Gegenwert');
+ assert.equal(elements(html,el=>el.attribs?.['data-action']==='askRemove').length,1,'Entfernen nur bei weiteren Währungen');
+ assert.equal(elements(html,el=>el.attribs?.['data-action']==='confirmRemove').length,1,'Rückfrage an Ort und Stelle');
+ assert(html.includes('12,00 Silbertaler'));
+ html=tpl({...data,editable:false});
+ assert.equal(elements(html,el=>['askRemove','confirmRemove'].includes(el.attribs?.['data-action'])).length,0,'ohne Recht kein Entfernen');
+ assert(elements(html,el=>el.attribs?.class==='dsa5h-wallet-qty').every(el=>'disabled' in el.attribs),'ohne Recht nur lesen');
+ for(const l of ['de','en'])assert(JSON.parse(read(`lang/${l}.json`)).DSA5HELPERS.Wallet.Worth.includes('{value}'));
 });

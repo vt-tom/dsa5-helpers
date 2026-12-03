@@ -42,6 +42,8 @@ Zwei Branches aus dem Tag `v8.0.0` (Nutzerentscheidung 12.11.2026): `release/8.1
 
 ## 3. Umgesetzt – testen
 
+- [ ] Du: **Geldbörse (8.2.0)** · #104 · Desktop — Beute › „Geldbörse“ → Fenster mit Zahlungsmitteln, weiteren Währungen samt „≈ x Silbertaler“,
+  Menge ändern, Entfernen mit Rückfrage. Live nur als SL geprüft (Branch `release/8.2.0`); Spieler und Smartphone ungeprüft.
 - [ ] Du: **Händler: Präsentationsmodus** · #77 #78 · Desktop — Laden › Bestand › „Präsentationsmodus“ an, Angebote markieren → Spieler sieht nur die markierten Angebote groß und kann nur kaufen.
   Wer die Kundenansicht sieht, entscheidet die Regel des Systems (eingeschränkter Zugriff oder „Spieleransicht“) – wie im Systembogen.
 
@@ -93,8 +95,6 @@ Neuer Bugfix-Branch `release/8.0.4` erst bei Bedarf.
 
 - KI: **Hausregel „Gebundene AP“** · #69 — an Gegenstände gebundene SF beim Freigeben von Hand entfernen, mit Hinweis (Nutzerentscheidung 02.12.2026).
 - KI: **Hausregel „Sitzungs-Schips“** · #70 — nur beim SL-Login fragen, keine automatische Erkennung (Nutzerentscheidung 02.12.2026).
-- Du: **Geldbörse als eigenes Fenster** · #104 — Dummy steht nur noch mit Variante B (Menü › Fenster › „Geldbörse (#104)“, 03.12.2026).
-  Jetzt klären: Umrechnen zwischen Währungen, Herkunft der Währungen (Rechte); danach KI: Umsetzung in Foundry.
 - KI: **Berechtigungsstufen im Bogen** · #107 — für 8.2.0 eingeplant (02.12.2026); zuerst ausdefinieren.
 - Du: **Probendialog überarbeiten** · #96 — Konzeptbild im Issue (Symbolknöpfe statt Ausklappbereichen, Würfeln fest unten). Zuerst kritischer
   Austausch mit der KI (Sinn, Alternativen, Umfang); bis dahin kein Click-Dummy.
@@ -118,17 +118,17 @@ Neuer Bugfix-Branch `release/8.0.4` erst bei Bedarf.
 <!-- GITHUB-ISSUES:START -->
 ## Überblick (erzeugt)
 
-_Automatisch erzeugt aus GitHub (`vt-tom/dsa5-helpers`, Abruf 2026-12-03T06:23:42.927Z) und den Abschnitten oben. Nur zur Information, keine Beauftragung. Nicht von Hand bearbeiten._
+_Automatisch erzeugt aus GitHub (`vt-tom/dsa5-helpers`, Abruf 2026-12-03T06:50:01.272Z) und den Abschnitten oben. Nur zur Information, keine Beauftragung. Nicht von Hand bearbeiten._
 
 | Abschnitt | Du | KI | Einträge |
 |---|---|---|---|
 | Bestehende Aufgaben im Detail | – | – | 5 |
 | Ausdefinieren | – | – | 0 |
 | Bereit zur Umsetzung | – | – | 0 |
-| Umgesetzt – testen | 1 | – | 1 |
+| Umgesetzt – testen | 2 | – | 2 |
 | Fertig für Release | 1 | – | 26 |
 | Bugfixes 8.0.x | – | – | 1 |
-| Später – Nächste Version (8.2.0) | 2 | 3 | 5 |
+| Später – Nächste Version (8.2.0) | 1 | 3 | 4 |
 | Später – Wartet auf Dritte | – | – | 3 |
 | Später – Ideen | – | – | 5 |
 
@@ -145,7 +145,7 @@ _Automatisch erzeugt aus GitHub (`vt-tom/dsa5-helpers`, Abruf 2026-12-03T06:23:4
 | [#96](https://github.com/vt-tom/dsa5-helpers/issues/96) | Probendialog (Kampf): Modifikatoren auf einen Blick, Würfeln-Knopf ohne Scrollen | 8.2.0 | – | Bei dir offen, Später – Nächste Version (8.2.0), Später – Ideen |
 | [#97](https://github.com/vt-tom/dsa5-helpers/issues/97) | Einrichtungsassistent beim ersten Aktivieren: Funktionen wählen | – | – | Später – Ideen |
 | [#103](https://github.com/vt-tom/dsa5-helpers/issues/103) | Journal Browser: Pfeiltasten zum Blättern auch bei eingeklappter Seitenleiste (Wunsch) | 8.1.1 | – | Wartet auf, Fertig für Release · Achtung: Meilenstein 8.1.0 fehlt |
-| [#104](https://github.com/vt-tom/dsa5-helpers/issues/104) | feat: Geldbörse als eigenes Fenster (Währungen verwalten, Basiswährungen absetzen) | 8.2.0 | – | Nächster Einstieg, Später – Nächste Version (8.2.0) |
+| [#104](https://github.com/vt-tom/dsa5-helpers/issues/104) | feat: Geldbörse als eigenes Fenster (Währungen verwalten, Basiswährungen absetzen) | 8.2.0 | – | Nächster Einstieg, Umgesetzt – testen · Achtung: Meilenstein 8.1.0 fehlt |
 | [#107](https://github.com/vt-tom/dsa5-helpers/issues/107) | Berechtigungsstufen (Keine/Eingeschränkt/Beobachter/Besitzer) im Bogen durchgängig berücksichtigen | 8.2.0 | enhancement | Nächster Einstieg, Später – Nächste Version (8.2.0) |
 
 **Geschlossen, aber noch in der Liste**

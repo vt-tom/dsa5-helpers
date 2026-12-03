@@ -364,6 +364,25 @@
       "NoConsent": "Du hast der Auswertung deiner Würfe nicht zugestimmt. Das kannst du unten in diesem Fenster ändern."
     },
     "OtherWeapons": "Weitere Waffen",
+    "Wallet": {
+      "Title": "Geldbörse",
+      "Open": "Geldbörse öffnen: alle Währungen verwalten",
+      "More": "+{count} weitere",
+      "Payment": "Zahlungsmittel",
+      "Extra": "Weitere Währungen",
+      "Fixed": "fest",
+      "NoPayment": "Keine Zahlungsmittel.",
+      "NoExtra": "Keine weiteren Währungen.",
+      "Worth": "≈ {value} Silbertaler",
+      "Sum": "Zahlungsmittel zusammen",
+      "SumValue": "{value} Silbertaler",
+      "Remove": "Entfernen",
+      "RemoveAsk": "{name} entfernen",
+      "RemoveQuestion": "Entfernen?",
+      "Yes": "Ja",
+      "No": "Nein",
+      "Hint": "Weitere Währungen zählen nicht beim Bezahlen. Neue Währungen als Gegenstand auf den Bogen ziehen (aus der Gegenstandsliste oder einem Kompendium)."
+    },
     "HouseRules": {
       "Title": "Hausregelbuch",
       "Menu": {

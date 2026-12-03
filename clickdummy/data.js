@@ -614,12 +614,14 @@ const RELIGION_TRADITION = {
 const WALLET = { d: 12, s: 8, h: 4, k: 6 };
 // Weitere Währungen (#104): im echten System Items vom Typ „money“ mit subcategory 1 — sie zählen nicht beim Bezahlen und
 // nicht in der Zahlungssumme. Beispieldaten; das Fenster „Geldbörse“ kann sie entfernen, die Testdaten stellen 0, 2 oder 5 ein.
+// inSilver = Wert eines Stücks in Silbertalern wie system.price.value am Item (frei erfundene Testwerte, keine Regelangabe);
+// 0 = am Item kein Wert eingetragen, dann zeigt die Geldbörse keinen Gegenwert.
 const EXTRA_CURRENCIES_ALL = [
-  { name: "Marawedi", abbr: "Mw", qty: 14 },
-  { name: "Oreal", abbr: "O", qty: 3 },
-  { name: "Fremdmünze A", abbr: "A", qty: 27 },
-  { name: "Fremdmünze B", abbr: "B", qty: 5 },
-  { name: "Fremdmünze C", abbr: "C", qty: 120 },
+  { name: "Marawedi", abbr: "Mw", qty: 14, inSilver: 0.2 },
+  { name: "Oreal", abbr: "O", qty: 3, inSilver: 1.5 },
+  { name: "Fremdmünze A", abbr: "A", qty: 27, inSilver: 0.05 },
+  { name: "Fremdmünze B", abbr: "B", qty: 5, inSilver: 0 },
+  { name: "Fremdmünze C", abbr: "C", qty: 120, inSilver: 0.01 },
 ];
 const EXTRA_CURRENCIES = EXTRA_CURRENCIES_ALL.slice(0, 2).map((c) => ({ ...c }));
 

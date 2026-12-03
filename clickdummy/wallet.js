@@ -5,8 +5,11 @@
 // Datenlage im echten System (DSA5 8.2, gesichtet 2026-11-23): Münzen sind Items vom Typ „money“ am Akteur
 // (system.quantity.value = Anzahl, system.price.value = Wert in Silbertalern). Mit system.subcategory == 1 gelten sie als
 // weitere Währung: sie zählen nicht in die Zahlungssumme und werden beim Bezahlen nicht angefasst. Entfernen = Item löschen,
-// Hinzufügen = Item auf den Bogen ziehen. Umrechnen zwischen Währungen ist bewusst noch nicht Teil des Entwurfs (offene
-// Fragen: Herkunft der Währungen und Datenmodell, siehe #104).
+// Hinzufügen = Item auf den Bogen ziehen.
+//
+// Weitere Währungen sind Items, die Spieler oder SL auf den Bogen ziehen; das Modul bringt keine mit (Nutzerentscheidung
+// 2026-12-03). Umrechnen = nur anzeigen (Nutzerentscheidung 2026-12-03): je weiterer Währung der Gegenwert aus Menge ×
+// system.price.value in Silbertalern; kein Umtauschen, der Bestand bleibt unberührt.
 //
 // Aufbau „Eine Liste“ (Variante B, Nutzerentscheidung 2026-12-02; Variante A „Zwei Bereiche“ mit Münzkacheln verworfen):
 // alle Währungen in einer Liste, eine Trennzeile setzt die Zahlungsmittel ab.
@@ -61,12 +64,18 @@ function removeControl(currency) {
 
 const sumLine = () => el("p", { class: "dsa5h-wallet-sum" }, [el("span", {}, "Zahlungsmittel zusammen"), el("b", {}, `${format(silverSum())} Silbertaler`)]);
 
-const extraHint = () => el("p", { class: "dsa5h-wallet-hint" }, "Zählen nicht beim Bezahlen. Neue Währungen kommen als Gegenstand auf den Bogen (aus einem Kompendium ziehen).");
+const extraHint = () => el("p", { class: "dsa5h-wallet-hint" }, "Zählen nicht beim Bezahlen. Neue Währungen als Gegenstand auf den Bogen ziehen (aus der Gegenstandsliste oder einem Kompendium).");
+
+// Gegenwert in Silbertalern, nur Anzeige; ohne Wert am Item keine Zeile.
+function worthLine(currency) {
+  if (!(currency.inSilver > 0)) return null;
+  return el("small", { class: "dsa5h-wallet-worth" }, `≈ ${format(currency.qty * currency.inSilver)} Silbertaler`);
+}
 
 function extraRow(currency) {
   return el("li", { class: "dsa5h-wallet-row" }, [
     el("img", { src: M().A.moneyS, alt: "", class: "dsa5h-wallet-img extra" }),
-    el("span", { class: "dsa5h-wallet-name" }, currency.name),
+    el("span", { class: "dsa5h-wallet-name" }, [currency.name, worthLine(currency)]),
     extraField(currency),
     removeControl(currency),
   ]);

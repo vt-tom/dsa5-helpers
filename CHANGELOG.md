@@ -7,6 +7,12 @@ Kennzeichnung: **[v13/v14]** gilt für Foundry v13 und v14, **[nur v14]** bzw. *
 Ab 7.0.0/8.0.0 gibt es getrennte Linien: **8.x für Foundry v14**, **7.x für Foundry v13**. Das installierte Modul zeigt
 nur die Abschnitte seiner eigenen Linie und die gemeinsamen 0.x-Versionen.
 
+## [8.2.0] — unveröffentlicht
+
+### Neu
+
+- **[nur v14]** Geldbörse ([#104](https://github.com/vt-tom/dsa5-helpers/issues/104)): Im Beute-Reiter steht neben „Geld“ der Knopf „Geldbörse“; er zählt weitere Währungen („+2 weitere“) und öffnet ein eigenes Fenster mit allen Währungen des Charakters. Oben stehen die Zahlungsmittel, darunter abgesetzt die weiteren Währungen mit ihrem Gegenwert in Silbertalern (nur zur Anzeige, nichts wird umgetauscht). Mengen lassen sich direkt ändern, weitere Währungen nach einer Rückfrage entfernen. Neue Währungen kommen wie bisher als Gegenstand auf den Bogen. Im Geld-Panel des Bogens stehen nur noch die Zahlungsmittel, damit die Zeile nicht mehr umbricht.
+
 ## [8.1.1] — 2026-12-02 (Beta)
 
 ### Behoben
@@ -388,6 +394,7 @@ Erste Version, installierbar über die Manifest-URL.
 - **[v13/v14]** Magie/Religion nur bei passender Fähigkeit sichtbar.
 - **[v13/v14]** Deutsch und Englisch.
 
+[8.2.0]: https://github.com/vt-tom/dsa5-helpers/compare/v8.1.1...main
 [8.1.1]: https://github.com/vt-tom/dsa5-helpers/compare/v8.1.0...v8.1.1
 [8.0.3]: https://github.com/vt-tom/dsa5-helpers/compare/v8.0.2...v8.0.3
 [8.1.0]: https://github.com/vt-tom/dsa5-helpers/compare/v8.0.2...v8.1.0

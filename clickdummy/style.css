@@ -10,7 +10,8 @@
      6. Gemeinsame Bausteine          13. Status             20. Changelog-Fenster (–)
      7. Titelblatt                    14. Notizen            21. Würfelstatistik-Fenster
                                                             22. Hausregelbuch-Fenster
-                                                            23. Nur Click-Dummy (Werkzeugleiste, simulierte Dialoge)
+                                                            23. Geldbörse-Fenster
+                                                            24. Nur Click-Dummy (Werkzeugleiste, simulierte Dialoge)
 
    Regeln für neue Stile wie im Modul: passender Abschnitt statt Dateiende, Hover-Effekte nur in
    "@media (hover: hover)" (Block am Ende des Unterabschnitts), breitenabhängige Regeln in Abschnitt 18. */
@@ -9354,7 +9355,168 @@ button.fav-chip-roll {
 }
 
 /* ==========================================================================
-   23. Nur Click-Dummy
+   23. Geldbörse-Fenster (#104)
+   ========================================================================== */
+
+/* Geldbörse (#104) als nachgebautes Foundry-Fenster (wallet.js): eine Liste, Trennzeile setzt die Zahlungsmittel ab
+   (Variante B, Nutzerentscheidung 2026-12-02). Wandert beim Umsetzen in den Modul-CSS (neuer Abschnitt für Fenster), die Rahmenregeln bleiben im Click-Dummy. */
+.ds-window.dsa5h-wallet-window {
+  width: min(560px,calc(100vw - 32px));
+}
+
+.dsa5h-wallet-window .window-content {
+  overflow-y: auto;
+}
+
+.dsa5h-wallet {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px 14px 16px;
+  font-size: var(--fs-data);
+}
+
+.dsa5h-wallet-hint,
+.dsa5h-wallet-empty {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.dsa5h-wallet-img {
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+
+.dsa5h-wallet-img.extra {
+  filter: grayscale(.6);
+}
+
+.dsa5h-wallet .money-change {
+  width: 84px;
+  min-height: var(--hit-md, 26px);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--field);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: var(--fs-big);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.dsa5h-wallet .money-change:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.dsa5h-wallet-sum {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.dsa5h-wallet-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dsa5h-wallet-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0,1fr) 84px auto;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  border-top: 1px solid var(--line);
+}
+
+.dsa5h-wallet-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dsa5h-wallet-worth {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.dsa5h-wallet-row:first-child {
+  border-top: 0;
+}
+
+.dsa5h-wallet-divider {
+  margin-top: 6px;
+  padding: 4px 8px;
+  background: var(--title);
+  font-family: 'Andalus',serif;
+  font-size: 16px;
+}
+
+.dsa5h-wallet-divider:first-child {
+  margin-top: 0;
+}
+
+.dsa5h-wallet-fixed {
+  min-width: 96px;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  text-align: right;
+}
+
+.dsa5h-wallet-remove,
+.dsa5h-wallet-confirm button {
+  min-height: var(--hit-md, 26px);
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--field);
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+
+.dsa5h-wallet-confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-small);
+}
+
+.dsa5h-wallet-confirm .dsa5h-wallet-yes {
+  border-color: #a33;
+  color: #a33;
+  font-weight: 700;
+}
+
+.ds-window[data-theme='dark'] .dsa5h-wallet-confirm .dsa5h-wallet-yes {
+  border-color: #e88;
+  color: #e88;
+}
+
+.dsa5h-wallet button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+@media (hover: hover) {
+  .dsa5h-wallet-remove:hover,
+  .dsa5h-wallet-confirm button:hover {
+    border-color: var(--accent);
+  }
+}
+
+/* ==========================================================================
+   24. Nur Click-Dummy
    Werkzeugleiste, simulierte Foundry-Dialoge und -Meldungen, Größe ziehen.
    ========================================================================== */
 
@@ -10880,148 +11042,3 @@ button.fav-chip-roll {
   }
 }
 
-/* Geldbörse (#104) als nachgebautes Foundry-Fenster (wallet.js): eine Liste, Trennzeile setzt die Zahlungsmittel ab
-   (Variante B, Nutzerentscheidung 2026-12-02). Wandert beim Umsetzen in den Modul-CSS (neuer Abschnitt für Fenster), die Rahmenregeln bleiben im Click-Dummy. */
-.ds-window.dsa5h-wallet-window {
-  width: min(560px,calc(100vw - 32px));
-}
-
-.dsa5h-wallet-window .window-content {
-  overflow-y: auto;
-}
-
-.dsa5h-wallet {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 12px 14px 16px;
-  font-size: var(--fs-data);
-}
-
-.dsa5h-wallet-hint,
-.dsa5h-wallet-empty {
-  margin: 0 0 8px;
-  color: var(--muted);
-  font-size: var(--fs-small);
-}
-
-.dsa5h-wallet-img {
-  width: 28px;
-  height: 28px;
-  flex: none;
-}
-
-.dsa5h-wallet-img.extra {
-  filter: grayscale(.6);
-}
-
-.dsa5h-wallet .money-change {
-  width: 84px;
-  min-height: var(--hit-md, 26px);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  background: var(--field);
-  color: var(--ink);
-  font-family: inherit;
-  font-size: var(--fs-big);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-}
-
-.dsa5h-wallet .money-change:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-}
-
-.dsa5h-wallet-sum {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  margin: 10px 0 0;
-  padding-top: 8px;
-  border-top: 1px solid var(--line);
-}
-
-.dsa5h-wallet-list {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.dsa5h-wallet-row {
-  display: grid;
-  grid-template-columns: 32px minmax(0,1fr) 84px auto;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 0;
-  border-top: 1px solid var(--line);
-}
-
-.dsa5h-wallet-row:first-child {
-  border-top: 0;
-}
-
-.dsa5h-wallet-divider {
-  margin-top: 6px;
-  padding: 4px 8px;
-  background: var(--title);
-  font-family: 'Andalus',serif;
-  font-size: 16px;
-}
-
-.dsa5h-wallet-divider:first-child {
-  margin-top: 0;
-}
-
-.dsa5h-wallet-fixed {
-  min-width: 96px;
-  color: var(--muted);
-  font-size: var(--fs-meta);
-  text-align: right;
-}
-
-.dsa5h-wallet-remove,
-.dsa5h-wallet-confirm button {
-  min-height: var(--hit-md, 26px);
-  padding: 0 10px;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  background: var(--field);
-  color: inherit;
-  font-family: inherit;
-  font-size: var(--fs-small);
-  cursor: pointer;
-}
-
-.dsa5h-wallet-confirm {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: var(--fs-small);
-}
-
-.dsa5h-wallet-confirm .dsa5h-wallet-yes {
-  border-color: #a33;
-  color: #a33;
-  font-weight: 700;
-}
-
-.ds-window[data-theme='dark'] .dsa5h-wallet-confirm .dsa5h-wallet-yes {
-  border-color: #e88;
-  color: #e88;
-}
-
-.dsa5h-wallet button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-}
-
-@media (hover: hover) {
-  .dsa5h-wallet-remove:hover,
-  .dsa5h-wallet-confirm button:hover {
-    border-color: var(--accent);
-  }
-}

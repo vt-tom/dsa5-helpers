@@ -5,6 +5,7 @@ import { getPlannerTab, PLANNER_TAB_ID } from '../compat/steigerungsplaner.js';
 import { bannerPath, canBrowseFiles, cssUrlPath, uploadBannerFromComputer } from '../banner-upload.js';
 import { isRuleActive, runWoundCheck, findTreatWounds, helpAction, toggleStance, aimRound, recognizeWeakPoints, distractFoe, maneuverSheetData, defenseChoices, setDefenseMode } from '../house-rules/rules.js';
 import { openHouseRules } from '../apps/house-rules.js';
+import { openWallet, isExtraCurrency } from '../apps/wallet.js';
 import { bindItemTooltips } from './item-tooltips.js';
 import { almanacTabEnabled, loadQuests, loadPersonae, groupPersonae, openAlmanac, QUESTS_TAB, PERSONAE_TAB } from './almanac.js';
 import { groupGodSchips, changeGodSchip, fitGodSchips, openGodOverview, closeGodOverview, renderGodOverview, godOverviewOpenFor } from './god-schips.js';
@@ -67,6 +68,8 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
       dsa5hCoverSideTab: this._setCoverSideTab,
       dsa5hOpenDetails: this._openPersonalDetails,
       dsa5hOpenManeuvers: this._openManeuverRules,
+      // Geldbörse (#104): eigenes Fenster mit allen Währungen des Akteurs (scripts/apps/wallet.js).
+      dsa5hOpenWallet: this._openWallet,
       // Schloss der Titelleiste (Systemaktion locksheet) öffnet die Auswahl Spielen · Steigern · Bearbeiten (Issue #34).
       locksheet: this._openModeMenu,
     },
@@ -458,6 +461,7 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
       statusTiles: phone ? ['inpain', 'encumbered'].map(id => ({ id, value: (context.conditions ?? []).find(c => c.descriptor === id)?.value ?? 0 })) : [],
       currentTab: this._currentTab,
       godSchips: groupGodSchips(prepare.extraSchips, this.actor),
+      money: this._moneyPanel(prepare),
       // Kopf „Wappenbanner“ (2026-10-19): Bannerbild und Porträtform je Held als Actor-Flags.
       // Pfad CSS-sicher (#87): Apostroph im Dateinamen ließ das Banner leer.
       banner: cssUrlPath(this.actor.getFlag?.(MODULE_ID, 'bannerImg') || ''),
@@ -1631,6 +1635,18 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
   }
 
   // „Bearbeiten → Notizen“ im Reiter Persönliche Daten der Titelblatt-Leiste: zum Abschnitt Persönliche Daten springen.
+  /** Geld-Panel (#104): nur die Zahlungsmittel in der Zeile, weitere Währungen (system.subcategory 1) zählt der Knopf
+   *  „Geldbörse“ und zeigt das Fenster. Reihenfolge wie im System (prepare.money.coins, nach Wert absteigend). */
+  _moneyPanel(prepare) {
+    const coins = prepare.money?.coins ?? [];
+    const extra = coin => isExtraCurrency(coin.system?.subcategory !== undefined ? coin : this.actor.items?.get?.(coin._id));
+    return { coins: coins.filter(coin => !extra(coin)), extraCount: coins.filter(extra).length };
+  }
+
+  static _openWallet() {
+    return openWallet(this.actor);
+  }
+
   static _openPersonalDetails(event) {
     this.constructor._setTab.call(this, event, { dataset: { tab: 'notes' } });
     this._subtabs.notes = 'details';

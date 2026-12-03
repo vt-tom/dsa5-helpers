@@ -1,4 +1,4 @@
-/* DSA5 Helpers — Heldenbogen, Changelog-, Würfelstatistik- und Hausregelbuch-Fenster.
+/* DSA5 Helpers — Heldenbogen, Changelog-, Würfelstatistik-, Hausregelbuch- und Geldbörse-Fenster.
 
    Kein Build-Schritt: die Datei wird so geladen, wie sie ist. Gliederung (Issue #7, 2026-10-05):
      1. Schriften & Design-Tokens      8. Eigenschaften      15. Gefährten
@@ -9,6 +9,7 @@
      6. Gemeinsame Bausteine          13. Status             20. Changelog-Fenster
      7. Titelblatt                    14. Notizen            21. Würfelstatistik-Fenster
                                                             22. Hausregelbuch-Fenster
+                                                            23. Geldbörse-Fenster
 
    Regeln für neue Stile:
    - Neue Regeln in den passenden Abschnitt, nicht ans Dateiende. Allgemeine Bausteine (6) stehen vor den Reitern,
@@ -7650,6 +7651,52 @@ body.theme-dark .dsa5-helpers-sheet:not([data-theme="dark"]) {
   }
 }
 
+/* Titel des Geld-Panels mit Knopf „Geldbörse“ (#104): in der Zeile nur die Zahlungsmittel, weitere Währungen und
+   Verwalten im Fenster (Abschnitt 23). „+n weitere“ zählt die weiteren Währungen. */
+.dsa5-helpers-sheet .dsa5h-content .panel-title.dsa5h-wallet-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dsa5-helpers-sheet .dsa5h-content .dsa5h-wallet-open {
+  display: inline-flex;
+  flex: none;
+  align-items: baseline;
+  gap: 4px;
+  width: auto;
+  height: auto;
+  min-height: var(--hit-sm);
+  margin: 0;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--field);
+  box-shadow: none;
+  color: var(--ink);
+  font-family: 'GentiumBasic', Georgia, serif;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.dsa5-helpers-sheet .dsa5h-content .dsa5h-wallet-open small {
+  font-size: var(--fs-meta);
+  color: var(--muted);
+}
+
+.dsa5-helpers-sheet .dsa5h-content .dsa5h-wallet-open:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+@media (hover: hover) {
+  .dsa5-helpers-sheet .dsa5h-content .dsa5h-wallet-open:hover {
+    border-color: var(--accent);
+  }
+}
+
 /* --- Behältnisse --- */
 
 /* Bisher hohe 92px-Kacheln (Bild oben, Name, Balken) mit viel Leerraum: jetzt eine Zeile Bild | Name + Füllstand +
@@ -9401,6 +9448,18 @@ body.theme-dark .application .dsa5h-maneuver-panel .dsa5h-maneuver-row.active { 
   margin: 16px 0 18px;
 }
 
+/* Geldbörse (#104): in schmalen Fenstern rutschen „fest“, Entfernen und die Rückfrage unter Name und Menge. */
+@container dsa5h-wallet (max-width: 400px) {
+  .dsa5-helpers-wallet .dsa5h-wallet-row {
+    grid-template-columns: 32px minmax(0, 1fr) 84px;
+  }
+
+  .dsa5-helpers-wallet .dsa5h-wallet-row > :is(.dsa5h-wallet-remove, .dsa5h-wallet-confirm, .dsa5h-wallet-fixed) {
+    grid-column: 2 / -1;
+    justify-self: end;
+  }
+}
+
 /* ==========================================================================
    19. Reduzierte Bewegung
    ========================================================================== */
@@ -10825,4 +10884,209 @@ body.theme-dark .application .dsa5h-maneuver-panel .dsa5h-maneuver-row.active { 
   .dsa5-helpers-sheet :is(.dsa5h-almanac-tile, .dsa5h-almanac-btn):hover { border-color: var(--accent); }
   .dsa5-helpers-sheet [data-persona-view="list"] .dsa5h-persona-card:hover { background: var(--odd); }
   .dsa5-helpers-sheet .dsa5h-seg > button[aria-pressed="false"]:hover { background: var(--odd); }
+}
+
+/* ==========================================================================
+   23. Geldbörse-Fenster (#104, 2026-12-03)
+   scripts/apps/wallet.js, templates/wallet.hbs; Click-Dummy clickdummy/wallet.js. Eine Liste: Zahlungsmittel, Trennzeile,
+   weitere Währungen mit Gegenwert und Entfernen. Farben wie das Hausregelbuch, Hell/Dunkel folgt der Modul-Einstellung
+   „theme“ (data-theme). Schmale Fenster in Abschnitt 18.
+   ========================================================================== */
+
+.dsa5-helpers-wallet {
+  --paper: #ece2d2;
+  --ink: #2b2721;
+  --muted: rgba(43,39,33,.72);
+  --line: rgba(43,39,33,.2);
+  --field: rgba(255,255,255,.55);
+  --accent: #8b6f3f;
+  --danger: #a33;
+  --title: linear-gradient(90deg, rgba(147, 123, 72, .9) 0%, rgba(147, 123, 72, .06) 100%);
+  --hit-md: 26px;
+  --fs-data: 15px;
+  --fs-small: 14px;
+  --fs-meta: 12px;
+  --fs-big: 18px;
+}
+
+.dsa5-helpers-wallet[data-theme="dark"] {
+  --paper: #272320;
+  --ink: #e9dfcd;
+  --muted: #b9ad9b;
+  --line: #ffffff2e;
+  --field: #ffffff0d;
+  --accent: #d0b276;
+  --danger: #e88;
+  --title: linear-gradient(90deg,#75603b99,transparent);
+  color-scheme: dark;
+}
+
+/* background mit !important wie beim Hausregelbuch (Skin „Drachenleder“ von DSA5 8.2). */
+.dsa5-helpers-wallet .window-content {
+  padding: 0;
+  overflow: hidden;
+  background: var(--paper) !important;
+  color: var(--ink);
+  font-family: 'GentiumBasic', Georgia, serif;
+}
+
+.dsa5-helpers-wallet .dsa5h-wallet {
+  container: dsa5h-wallet / inline-size;
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  min-height: 0;
+}
+
+.dsa5-helpers-wallet .dsa5h-wallet-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px 16px;
+  overflow-y: auto;
+  font-size: var(--fs-data);
+}
+
+.dsa5-helpers-wallet .dsa5h-wallet-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dsa5-helpers-wallet .dsa5h-wallet-divider {
+  margin-top: 6px;
+  padding: 4px 8px;
+  background: var(--title);
+  font-family: 'Andalus', serif;
+  font-size: 16px;
+}
+
+.dsa5-helpers-wallet .dsa5h-wallet-divider:first-child {
+  margin-top: 0;
+}
+
+.dsa5-helpers-wallet .dsa5h-wallet-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 84px auto;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  border-top: 1px solid var(--line);
+}
+
+.dsa5-helpers-wallet .dsa5h-wallet-divider + .dsa5h-wallet-row {
+  border-top: 0;
+}
+
+.dsa5-helpers-wallet .dsa5h-wallet-img {
+  display: flex;
+  cursor: pointer;
+}
+
+.dsa5-helpers-wallet .dsa5h-wallet-img img {
+  width: 28px;
+  height: 28px;
+  border: 0;
+}
+
+.dsa5-helpers-wallet .dsa5h-wallet-img.extra img {
+  filter: grayscale(.6);
+}
+
+.dsa5-helpers-wallet .dsa5h-wallet-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dsa5-helpers-wallet .dsa5h-wallet-worth {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.dsa5-helpers-wallet .dsa5h-wallet-qty {
+  width: 84px;
+  height: auto;
+  min-height: var(--hit-md);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--field);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: var(--fs-big);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.dsa5-helpers-wallet .dsa5h-wallet-qty:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.dsa5-helpers-wallet .dsa5h-wallet-fixed {
+  min-width: 96px;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  text-align: right;
+}
+
+.dsa5-helpers-wallet .dsa5h-wallet-empty,
+.dsa5-helpers-wallet .dsa5h-wallet-hint {
+  margin: 0;
+  padding: 5px 0;
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.dsa5-helpers-wallet .dsa5h-wallet-sum {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.dsa5-helpers-wallet .dsa5h-wallet-confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-small);
+}
+
+.dsa5-helpers-wallet :is(.dsa5h-wallet-remove, .dsa5h-wallet-confirm button) {
+  width: auto;
+  height: auto;
+  min-height: var(--hit-md);
+  margin: 0;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--field);
+  box-shadow: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.dsa5-helpers-wallet .dsa5h-wallet-confirm .dsa5h-wallet-yes {
+  border-color: var(--danger);
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.dsa5-helpers-wallet button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+@media (hover: hover) {
+  .dsa5-helpers-wallet :is(.dsa5h-wallet-remove, .dsa5h-wallet-confirm button):hover {
+    border-color: var(--accent);
+  }
 }

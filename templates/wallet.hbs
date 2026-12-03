@@ -1,0 +1,45 @@
+<div class="dsa5h-wallet">
+  {{!-- Geldbörse (#104, Click-Dummy clickdummy/wallet.js): eine Liste, Trennzeile setzt die Zahlungsmittel von den
+        weiteren Währungen ab. Weitere Währungen zeigen ihren Gegenwert in Silbertalern (nur Anzeige) und lassen sich
+        mit Rückfrage an Ort und Stelle entfernen. Ohne Bearbeitungsrecht nur lesen. --}}
+  <div class="dsa5h-wallet-body">
+    <ul class="dsa5h-wallet-list">
+      <li class="dsa5h-wallet-divider">{{localize 'DSA5HELPERS.Wallet.Payment'}}</li>
+      {{#each payment as |coin|}}
+      <li class="dsa5h-wallet-row" data-item-id="{{coin.id}}">
+        <a class="dsa5h-wallet-img" data-action="openItem" data-tooltip="{{localize 'DSA5HELPERS.OpenItem' name=coin.name}}"><img src="{{coin.img}}" alt=""></a>
+        <span class="dsa5h-wallet-name">{{coin.name}}</span>
+        <input class="dsa5h-wallet-qty" type="number" min="0" max="99999" step="1" value="{{coin.quantity}}" aria-label="{{coin.name}}" {{#unless @root.editable}}disabled{{/unless}}>
+        <span class="dsa5h-wallet-fixed">{{localize 'DSA5HELPERS.Wallet.Fixed'}}</span>
+      </li>
+      {{else}}
+      <li class="dsa5h-wallet-empty">{{localize 'DSA5HELPERS.Wallet.NoPayment'}}</li>
+      {{/each}}
+      <li class="dsa5h-wallet-divider">{{localize 'DSA5HELPERS.Wallet.Extra'}}</li>
+      {{#each extra as |currency|}}
+      <li class="dsa5h-wallet-row" data-item-id="{{currency.id}}">
+        <a class="dsa5h-wallet-img extra" data-action="openItem" data-tooltip="{{localize 'DSA5HELPERS.OpenItem' name=currency.name}}"><img src="{{currency.img}}" alt=""></a>
+        <span class="dsa5h-wallet-name">{{currency.name}}{{#if currency.worth}}<small class="dsa5h-wallet-worth">{{localize 'DSA5HELPERS.Wallet.Worth' value=currency.worth}}</small>{{/if}}</span>
+        <input class="dsa5h-wallet-qty" type="number" min="0" max="99999" step="1" value="{{currency.quantity}}" aria-label="{{currency.name}}" {{#unless @root.editable}}disabled{{/unless}}>
+        {{#if @root.editable}}
+        {{#if currency.confirm}}
+        <span class="dsa5h-wallet-confirm" role="group" aria-label="{{localize 'DSA5HELPERS.Wallet.RemoveAsk' name=currency.name}}">
+          <span>{{localize 'DSA5HELPERS.Wallet.RemoveQuestion'}}</span>
+          <button type="button" class="dsa5h-wallet-yes" data-action="confirmRemove">{{localize 'DSA5HELPERS.Wallet.Yes'}}</button>
+          <button type="button" data-action="cancelRemove">{{localize 'DSA5HELPERS.Wallet.No'}}</button>
+        </span>
+        {{else}}
+        <button type="button" class="dsa5h-wallet-remove" data-action="askRemove" aria-label="{{localize 'DSA5HELPERS.Wallet.RemoveAsk' name=currency.name}}">{{localize 'DSA5HELPERS.Wallet.Remove'}}</button>
+        {{/if}}
+        {{else}}
+        <span></span>
+        {{/if}}
+      </li>
+      {{else}}
+      <li class="dsa5h-wallet-empty">{{localize 'DSA5HELPERS.Wallet.NoExtra'}}</li>
+      {{/each}}
+    </ul>
+    <p class="dsa5h-wallet-sum"><span>{{localize 'DSA5HELPERS.Wallet.Sum'}}</span><b>{{localize 'DSA5HELPERS.Wallet.SumValue' value=sum}}</b></p>
+    <p class="dsa5h-wallet-hint">{{localize 'DSA5HELPERS.Wallet.Hint'}}</p>
+  </div>
+</div>

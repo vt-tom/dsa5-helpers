@@ -364,6 +364,25 @@
       "NoConsent": "You have not agreed to your rolls being evaluated. You can change this at the bottom of this window."
     },
     "OtherWeapons": "Other weapons",
+    "Wallet": {
+      "Title": "Purse",
+      "Open": "Open purse: manage all currencies",
+      "More": "+{count} more",
+      "Payment": "Means of payment",
+      "Extra": "Other currencies",
+      "Fixed": "fixed",
+      "NoPayment": "No means of payment.",
+      "NoExtra": "No other currencies.",
+      "Worth": "≈ {value} silverthalers",
+      "Sum": "Means of payment in total",
+      "SumValue": "{value} silverthalers",
+      "Remove": "Remove",
+      "RemoveAsk": "Remove {name}",
+      "RemoveQuestion": "Remove?",
+      "Yes": "Yes",
+      "No": "No",
+      "Hint": "Other currencies do not count when paying. Add a new currency by dragging it onto the sheet as an item (from the items directory or a compendium)."
+    },
     "HouseRules": {
       "Title": "House Rules",
       "Menu": {
