@@ -1260,6 +1260,8 @@ body.theme-dark .dsa5-helpers-sheet:not([data-theme="dark"]) {
   position: fixed;
   inset: auto;
   min-width: 200px;
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
   margin: 0;
   padding: 6px 0;
   border: 1px solid rgba(224, 192, 128, .55);
@@ -9398,7 +9400,36 @@ body.theme-dark .application .dsa5h-maneuver-panel .dsa5h-maneuver-row.active { 
 
 /* Abstand zum Zierrahmen unten (DSA5-Design „Immersive“): der Knopf klebte sonst am Rahmen (Rückmeldung 2026-10-20). */
 .dsa5-helpers-sheet-settings .dsa5h-sheet-settings > .form-footer {
+  flex: none;
   margin: 16px 0 18px;
+}
+
+/* Issue #108: Das Fenster wuchs mit der Zahl der Einstellungen über den Bildschirm hinaus (Foundry begrenzt Fenster mit
+   automatischer Höhe nicht), unten waren Einstellungen und Speichern nicht erreichbar. Jetzt höchstens Bildschirmhöhe,
+   die Liste scrollt, Speichern bleibt sichtbar. */
+.dsa5-helpers-sheet-settings {
+  max-height: calc(100dvh - 16px);
+}
+
+.dsa5-helpers-sheet-settings .window-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.dsa5-helpers-sheet-settings .dsa5h-sheet-settings {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.dsa5-helpers-sheet-settings .dsa5h-sheet-settings-fields {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
 }
 
 /* ==========================================================================

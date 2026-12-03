@@ -2001,3 +2001,15 @@ test('8.1.1: dunkles Modul-Design mit Foundry-Dunkelwerten, Reiter-Etiketten im 
  assert(/\.dsa5-helpers-sheet\.dsa5h-detached \.dsa5h-rail-label \{[^}]*right: calc\(100% \+ 14px\)/.test(css));
  const narrow=css.slice(css.indexOf('@media (max-width: 640px) {'));assert(/nav\.dsa5h-rail \.dsa5h-rail-label \{\s*display: none !important;/.test(narrow.slice(0,narrow.indexOf('@container'))));
 });
+
+test('Fenster mit automatischer Höhe bleiben im Bildschirm (#108): Einstellungen scrollen, Speichern bleibt, Götter-Übersicht begrenzt',()=>{
+ const js=read('scripts/apps/sheet-settings.js');
+ assert.match(js,/contentClasses: \['standard-form'\], resizable: true/,'Einstellungsfenster in der Größe änderbar');
+ assert.match(js,/scrollable: \['\.dsa5h-sheet-settings-fields'\]/,'Scrollposition der Liste bleibt beim Neuzeichnen');
+ assert(read('templates/sheet-settings.hbs').includes('<div class="dsa5h-sheet-settings-fields">'));
+ const css=read('styles/dsa5-helpers-character-sheet.css');
+ assert.match(css,/\.dsa5-helpers-sheet-settings \{\s*max-height: calc\(100dvh - 16px\);/);
+ assert.match(css,/\.dsa5-helpers-sheet-settings \.dsa5h-sheet-settings-fields \{[^}]*overflow-y: auto;/);
+ assert.match(css,/\.dsa5-helpers-sheet-settings \.dsa5h-sheet-settings > \.form-footer \{\s*flex: none;/);
+ assert.match(css,/\.dsa5-helpers-sheet \.dsa5h-god-pop \{[^}]*max-height: calc\(100dvh - 16px\);[^}]*overflow-y: auto;/);
+});
