@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kampf-Aktionen (#60)</title>
+<!-- Kampf-Aktionen (Issue #60, ausdefiniert 2026-12-03): Schnellzugriff im Kampf ohne Heldenbogen, mobil (Kampf-Panel)
+     und am Desktop. Aktionen: Angriffe mit den ausgerüsteten Waffen, waffenlos, Zauber, Liturgien, Gegenstände mit
+     Anwendung, Zug verschieben. Proben und Würfe bleiben die des Systems (hier nur ein Hinweis). Drei Varianten, auf jedem
+     Gerät derselbe Gedanke:
+       A „Aktionsfenster“: Knopf „Aktionen“ öffnet ein Blatt (mobil) bzw. Fenster (Desktop) mit Reitern.
+       B „Kacheln“: Aktionen direkt sichtbar – mobil in der Karte „Am Zug“, am Desktop im Modul-Reiter der DSA-Leiste.
+       C „Eigener Reiter“: Kampf-Panel bzw. Kampftracker bekommt neben der Reihenfolge einen Reiter „Aktionen“.
+     Kampf-Panel wie mobile/kampftracker.html (Kopfkarte „Am Zug“). Werte sind Platzhalter. Öffnen über start-server.bat. -->
+<style>
+@font-face { font-family: 'Andalus'; src: url('../../../systems/dsa5/fonts/andlso.woff2') format('woff2'); }
+@font-face { font-family: 'GentiumBasic'; src: url('../../../systems/dsa5/fonts/GenBasR.woff2') format('woff2'); }
+@font-face { font-family: 'GentiumBasic'; src: url('../../../systems/dsa5/fonts/GenBasB.woff2') format('woff2'); font-weight: 700; }
+:root {
+  --paper: #ece2d2;
+  --card: #f7f1e6;
+  --ink: #2b2721;
+  --ink2: rgba(43, 39, 33, .72);
+  --line: rgba(43, 39, 33, .14);
+  --line2: rgba(43, 39, 33, .28);
+  --field: rgba(255, 255, 255, .64);
+  --accent: #8b6f3f;
+  --onaccent: #fff8ec;
+  --gold: #c2a267;
+  --hdr: linear-gradient(180deg, #3a322b, #272320);
+  --phead: linear-gradient(90deg, rgba(147, 123, 72, .9), rgba(147, 123, 72, .06));
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 16px; background: #1b1714; color: #f4e8d6; font-family: 'GentiumBasic', Georgia, serif; }
+
+/* Umschalter (nur Click-Dummy) */
+.switch { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; margin: 0 auto 14px; max-width: 1000px; }
+.switch fieldset { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; border: 0; }
+.switch legend { float: left; margin-right: 6px; padding-top: 7px; font-size: 13px; color: #d6bd8a; }
+.switch button { height: 34px; padding: 0 12px; border: 1px solid #5a4d3e; border-radius: 17px; background: #2b2520; color: #f4e8d6; font: 14px 'GentiumBasic', serif; cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #1b1714; }
+.about { max-width: 780px; margin: 0 auto 14px; font-size: 14px; line-height: 1.4; color: #d9cbb4; text-align: center; }
+.note { min-height: 20px; margin: 10px auto 0; max-width: 780px; color: #d6bd8a; font-size: 14px; text-align: center; }
+
+/* Gerät */
+.device { position: relative; display: flex; margin: 0 auto; overflow: hidden; background: radial-gradient(circle at 30% 30%, #8a7c66, #4c443a); color: var(--ink); }
+.device.phone { width: 390px; max-width: 100%; height: 760px; border-radius: 28px; box-shadow: 0 0 0 10px #000, 0 20px 50px rgba(0, 0, 0, .5); }
+.device.tablet { width: 820px; max-width: 100%; height: 760px; border-radius: 22px; justify-content: flex-end; box-shadow: 0 0 0 10px #000, 0 20px 50px rgba(0, 0, 0, .5); }
+.device.desktop { width: 1000px; max-width: 100%; height: 640px; border-radius: 6px; justify-content: flex-end; }
+
+/* Kampf-Panel (mobil) */
+.panel { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; background: var(--paper); }
+.tablet .panel { width: 400px; box-shadow: -6px 0 20px rgba(0, 0, 0, .4); }
+.phead { flex: none; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 4px 0 14px; background: var(--hdr); color: #f4e8d6; }
+.phead b { flex: 1; font: 21px 'Andalus', serif; font-weight: 400; }
+.phead .round { font-size: 15px; color: #d6bd8a; }
+.icon { flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; font-size: 20px; cursor: pointer; }
+.list { flex: 1; overflow-y: auto; }
+.cb { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.cb .av { flex: none; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(160deg, #b9a27c, #6d5a40); box-shadow: 0 0 0 2px var(--gold); }
+.cb.foe .av { background: linear-gradient(160deg, #8a8a8a, #3d3d3d); box-shadow: 0 0 0 2px #7a2a22; }
+.cb .nm { flex: 1; min-width: 0; font-size: 17px; }
+.cb .nm small { display: block; font-size: 14px; color: var(--ink2); }
+.cb .ini { min-width: 34px; font: 700 18px 'GentiumBasic', serif; text-align: center; }
+.cb.active { background: linear-gradient(90deg, rgba(194, 162, 103, .35), rgba(194, 162, 103, .08)); box-shadow: inset 4px 0 0 var(--accent); }
+.btn { min-height: 44px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 10px; background: var(--field); color: var(--ink); font: 16px 'GentiumBasic', serif; cursor: pointer; }
+.btn.primary { border-color: var(--accent); background: var(--accent); color: var(--onaccent); font-weight: 700; }
+.btn:disabled { opacity: .4; cursor: default; }
+.now { flex: none; margin: 10px 12px 4px; padding: 12px; border: 1px solid var(--line2); border-radius: 12px; background: var(--card); }
+.now .who { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.now .who .av { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(160deg, #b9a27c, #6d5a40); box-shadow: 0 0 0 2px var(--gold); }
+.now .who b { display: block; font: 21px 'Andalus', serif; font-weight: 400; }
+.now .who small { font-size: 14px; color: var(--ink2); }
+.now .acts { display: flex; gap: 8px; }
+.now .acts .primary { flex: 1; }
+
+/* Segmente (Reiter der Aktionen, Reiter des Panels in C) */
+.seg { display: flex; gap: 0; margin: 8px 12px; border: 1px solid var(--line2); border-radius: 10px; overflow: hidden; }
+.seg button { flex: 1; min-height: 40px; padding: 0 6px; border: 0; background: var(--field); color: var(--ink); font: 15px 'GentiumBasic', serif; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line2); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--onaccent); font-weight: 700; }
+.seg button small { opacity: .8; }
+
+/* Aktionszeilen */
+.arow { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 8px 12px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--ink); font: 16px 'GentiumBasic', serif; text-align: left; cursor: pointer; }
+.arow img { width: 40px; height: 40px; border-radius: 6px; }
+.arow small { display: block; color: var(--ink2); font-size: 14px; }
+.arow .val { font: 700 17px 'GentiumBasic', serif; white-space: nowrap; }
+.agroup { margin: 0; padding: 6px 12px 4px; background: var(--phead); font: 400 17px 'Andalus', serif; }
+.delay { margin: 10px 12px 14px; width: calc(100% - 24px); }
+
+/* A: Blatt von unten (mobil) */
+.sheetbg { position: absolute; inset: 0; background: rgba(0, 0, 0, .35); }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; max-height: 78%; background: var(--paper); border-radius: 16px 16px 0 0; box-shadow: 0 -8px 24px rgba(0, 0, 0, .35); }
+.sheet .grip { align-self: center; width: 40px; height: 4px; margin: 8px 0 2px; border-radius: 2px; background: var(--line2); }
+.sheet header { display: flex; align-items: center; padding: 0 4px 0 14px; }
+.sheet header b { flex: 1; font: 400 20px 'Andalus', serif; }
+.sheet .scroll { overflow-y: auto; }
+
+/* B: Kacheln in der Karte „Am Zug“ */
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+.tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 64px; padding: 6px 4px; border: 1px solid var(--line2); border-radius: 10px; background: var(--field); color: var(--ink); font: 14px 'GentiumBasic', serif; line-height: 1.15; text-align: center; cursor: pointer; }
+.tile img { width: 26px; height: 26px; }
+.tile small { color: var(--ink2); font-size: 12px; }
+.tile.weapon { border-color: var(--accent); }
+.tile[aria-expanded="true"] { background: var(--accent); color: var(--onaccent); }
+.tile[aria-expanded="true"] small { color: inherit; }
+.inline { margin: 8px -12px -12px; border-top: 1px solid var(--line2); }
+
+/* Desktop: Szene, Kampftracker rechts, DSA-Leiste unten, Fenster */
+.scene { position: absolute; inset: 0 300px 0 0; }
+.token { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(160deg, #b9a27c, #6d5a40); box-shadow: 0 0 0 3px var(--gold); }
+.token.foe { background: linear-gradient(160deg, #8a8a8a, #3d3d3d); box-shadow: 0 0 0 3px #7a2a22; }
+.token.sel { box-shadow: 0 0 0 3px #ff9829, 0 0 14px #ff9829; }
+.tracker { position: relative; display: flex; flex-direction: column; width: 300px; height: 100%; background: rgba(20, 17, 14, .92); color: #f4e8d6; font-size: 14px; }
+.tracker header { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-bottom: 1px solid #5a4d3e; font: 400 18px 'Andalus', serif; }
+.tracker .seg { margin: 8px 10px; border-color: #5a4d3e; }
+.tracker .seg button { min-height: 30px; background: #2b2520; color: #f4e8d6; font-size: 14px; }
+.tracker .seg button[aria-pressed="true"] { background: var(--gold); color: #1b1714; }
+.tracker .cb { min-height: 46px; padding: 6px 10px; border-color: #3d352d; color: #f4e8d6; }
+.tracker .cb .av { width: 32px; height: 32px; }
+.tracker .cb .nm { font-size: 15px; }
+.tracker .cb .nm small { color: #b9ad9b; font-size: 12px; }
+.tracker .cb.active { background: rgba(194, 162, 103, .22); }
+.tracker .mini { min-height: 26px; padding: 0 8px; border: 1px solid #8b6f3f; border-radius: 4px; background: #3a322b; color: #f4e8d6; font: 13px 'GentiumBasic', serif; cursor: pointer; }
+.tracker .scroll { flex: 1; overflow-y: auto; }
+.tracker .arow { min-height: 44px; padding: 5px 10px; grid-template-columns: 30px minmax(0, 1fr) auto; border-color: #3d352d; color: #f4e8d6; font-size: 14px; }
+.tracker .arow img { width: 30px; height: 30px; }
+.tracker .arow small { color: #b9ad9b; font-size: 12px; }
+.tracker .agroup { padding: 4px 10px; color: #f4e8d6; font-size: 15px; }
+.tracker .foot { display: flex; gap: 6px; padding: 8px 10px; border-top: 1px solid #5a4d3e; }
+.tracker .foot .mini { flex: 1; min-height: 30px; }
+.hotbar { position: absolute; left: 50%; bottom: 10px; transform: translateX(calc(-50% - 150px)); width: 560px; border: 1px solid #5a4d3e; border-radius: 6px; background: rgba(20, 17, 14, .92); color: #f4e8d6; }
+.hotbar .tabs { display: flex; gap: 2px; padding: 4px 6px 0; }
+.hotbar .tabs span { display: flex; align-items: center; justify-content: center; width: 34px; height: 30px; border-radius: 4px 4px 0 0; background: #2b2520; font-size: 13px; }
+.hotbar .tabs span.act { background: #4a3f33; box-shadow: inset 0 -2px 0 var(--gold); }
+.hotbar .tabs img { width: 22px; height: 22px; }
+.hotbar .sec { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; background: #4a3f33; border-radius: 0 0 6px 6px; }
+.hotbar .htile { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 72px; height: 56px; padding: 2px; border: 1px solid #5a4d3e; border-radius: 4px; background: #2b2520; color: #f4e8d6; font: 12px 'GentiumBasic', serif; line-height: 1.1; text-align: center; cursor: pointer; }
+.hotbar .htile img { width: 24px; height: 24px; }
+.hotbar .htile.weapon { border-color: var(--gold); }
+.hotbar .htile[aria-expanded="true"] { background: var(--gold); color: #1b1714; }
+.hotbar .sep { width: 1px; margin: 0 2px; background: #5a4d3e; }
+.hotbar .pop { position: absolute; left: 6px; right: 6px; bottom: calc(100% + 4px); max-height: 240px; overflow-y: auto; border: 1px solid #5a4d3e; border-radius: 6px; background: var(--paper); box-shadow: 0 6px 20px rgba(0, 0, 0, .5); }
+.dwin { position: absolute; top: 60px; left: 300px; display: flex; flex-direction: column; width: 360px; max-height: 470px; background: var(--paper); border-radius: 6px; box-shadow: 0 10px 40px rgba(0, 0, 0, .55); overflow: hidden; }
+.dwin > header { display: flex; align-items: center; min-height: 32px; padding: 0 6px 0 10px; background: var(--hdr); color: #f4e8d6; font-size: 14px; }
+.dwin > header b { flex: 1; }
+.dwin > header button { width: 28px; height: 28px; border: 0; background: none; color: inherit; cursor: pointer; }
+.dwin .seg { margin: 8px 10px; }
+.dwin .seg button { min-height: 30px; font-size: 14px; }
+.dwin .scroll { overflow-y: auto; }
+.dwin .arow { min-height: 46px; padding: 6px 10px; font-size: 15px; }
+.dwin .delay { min-height: 34px; margin: 8px 10px 10px; width: calc(100% - 20px); }
+</style>
+</head>
+<body>
+<div class="switch">
+  <fieldset data-group="variant"><legend>Variante</legend><button data-v="a" aria-pressed="true">A · Aktionsfenster</button><button data-v="b">B · Kacheln</button><button data-v="c">C · Eigener Reiter</button></fieldset>
+  <fieldset data-group="device"><legend>Gerät</legend><button data-v="phone" aria-pressed="true">Smartphone</button><button data-v="tablet">Tablet</button><button data-v="desktop">Desktop</button></fieldset>
+  <fieldset data-group="hero"><legend>Held</legend><button data-v="mage" aria-pressed="true">Zauberin</button><button data-v="fighter">Kämpfer</button></fieldset>
+  <fieldset data-group="turn"><legend>Am Zug</legend><button data-v="me" aria-pressed="true">du</button><button data-v="other">jemand anders</button></fieldset>
+</div>
+<p class="about" id="about"></p>
+<div id="app"></div>
+<p class="note" id="note" aria-live="polite"></p>
+<script>
+const SYS = '../../../systems/dsa5/icons/';
+const ABOUT = {
+  a: 'A „Aktionsfenster“: In der Karte „Am Zug“ (mobil) bzw. an der eigenen Zeile im Kampftracker (Desktop) öffnet „Aktionen“ ein Blatt bzw. Fenster mit Reitern Angriff · Zauber · Liturgie · Gegenstände; unten „Zug verschieben“.',
+  b: 'B „Kacheln“: Die Aktionen stehen direkt da – mobil als Kacheln in der Karte „Am Zug“, am Desktop im Modul-Reiter der DSA-Leiste. Waffen als eigene Kacheln, der Rest als Gruppen, die eine Liste aufklappen.',
+  c: 'C „Eigener Reiter“: Das Kampf-Panel (mobil) bzw. der Kampftracker (Desktop) bekommt den Reiter „Aktionen“ neben „Reihenfolge“: eine Liste nach Gruppen, unten „Zug verschieben“ und „Zug beenden“.',
+};
+// Platzhalter-Daten; im Modul kommen Werte und Würfe aus dem System (ausgerüstete Waffen, Zauber, Liturgien, onUse-Gegenstände).
+const HEROES = {
+  mage: { name: 'Allacaya', sub: 'Elfe · Zauberweberin', groups: {
+    attack: [
+      { name: 'Säbel', img: `${SYS}categories/Meleeweapon.webp`, val: 'AT 12', sub: '1W6+3 TP', weapon: true },
+      { name: 'Elfenbogen', img: `${SYS}categories/Rangeweapon.webp`, val: 'FK 16', sub: '1W6+5 TP · 12 Pfeile', weapon: true },
+      { name: 'Waffenlos', img: `${SYS}categories/Combat_Skill.webp`, val: 'AT 10', sub: '1W6 TP' },
+    ],
+    spell: [
+      { name: 'Duplicatus', img: `${SYS}spellicons/spells/duplicatus.webp`, val: 'FW 10', sub: '8 AsP' },
+      { name: 'Armatrutz', img: `${SYS}categories/Spell.webp`, val: 'FW 8', sub: '4 AsP' },
+    ],
+    liturgy: [],
+    item: [
+      { name: 'Heiltrank', img: `${SYS}categories/Equipment.webp`, val: '2×', sub: 'Anwenden' },
+    ],
+  } },
+  fighter: { name: 'Wulfgrim', sub: 'Thorwaler · Krieger', groups: {
+    attack: [
+      { name: 'Orknase', img: `${SYS}categories/Meleeweapon.webp`, val: 'AT 15', sub: '1W6+5 TP', weapon: true },
+      { name: 'Wurfbeil', img: `${SYS}categories/Rangeweapon.webp`, val: 'FK 12', sub: '1W6+3 TP · 2 Stück', weapon: true },
+      { name: 'Waffenlos', img: `${SYS}categories/Combat_Skill.webp`, val: 'AT 13', sub: '1W6 TP' },
+    ],
+    spell: [],
+    liturgy: [
+      { name: 'Heilsegen', img: `${SYS}spellicons/liturgies/heilsegen.webp`, val: 'FW 7', sub: '4 KaP' },
+    ],
+    item: [
+      { name: 'Heiltrank', img: `${SYS}categories/Equipment.webp`, val: '1×', sub: 'Anwenden' },
+      { name: 'Fackel', img: `${SYS}categories/Equipment.webp`, val: '3×', sub: 'Anzünden' },
+    ],
+  } },
+};
+const GROUPS = [['attack', 'Angriff'], ['spell', 'Zauber'], ['liturgy', 'Liturgie'], ['item', 'Gegenstände']];
+const OTHERS = [{ n: 'Ork-Plünderer', s: 'Gegner', ini: 16, foe: true }, { n: 'Kaila', s: 'Hexe', ini: 14 }, { n: 'Ork-Späher', s: 'Gegner', ini: 11, foe: true }];
+const state = { variant: 'a', device: 'phone', hero: 'mage', turn: 'me', open: false, tab: 'attack', panelTab: 'order', expanded: null };
+
+const hero = () => HEROES[state.hero];
+const groupsOf = () => GROUPS.filter(([id]) => hero().groups[id].length);
+const mine = () => state.turn === 'me';
+function note(text) {
+  const n = document.getElementById('note');
+  n.textContent = text;
+  clearTimeout(note.t); note.t = setTimeout(() => { n.textContent = ''; }, 2600);
+}
+const arow = a => `<button type="button" class="arow" data-roll="${a.name}"><img src="${a.img}" alt=""><span>${a.name}<small>${a.sub}</small></span><span class="val">${a.val}</span></button>`;
+const delayBtn = (cls = 'btn delay') => `<button type="button" class="${cls}" data-do="delay"${mine() ? '' : ' disabled'}>Zug verschieben</button>`;
+const tabs = (cls = 'seg') => `<div class="${cls}" role="group" aria-label="Aktionen">${groupsOf().map(([id, l]) => `<button type="button" data-tab="${id}" aria-pressed="${state.tab === id}">${l} <small>${hero().groups[id].length}</small></button>`).join('')}</div>`;
+const currentTab = () => (hero().groups[state.tab]?.length ? state.tab : 'attack');
+const grouped = () => groupsOf().map(([id, l]) => `<h4 class="agroup">${l}</h4>${hero().groups[id].map(arow).join('')}`).join('');
+
+// --- mobil ---
+function combatants() {
+  const me = { n: hero().name, s: hero().sub, ini: 19 };
+  const all = [me, ...OTHERS];
+  const active = mine() ? 0 : 1;
+  return { all, active };
+}
+function orderList() {
+  const { all, active } = combatants();
+  return all.map((c, i) => `<div class="cb${c.foe ? ' foe' : ''}${i === active ? ' active' : ''}"><span class="av"></span><span class="nm">${c.n}<small>${c.s}</small></span><span class="ini">${c.ini}</span></div>`).join('');
+}
+function nowCard(extra = '') {
+  const { all, active } = combatants();
+  const c = all[active];
+  const actionsBtn = state.variant === 'a' ? `<button type="button" class="btn" data-do="open">Aktionen</button>` : '';
+  return `<div class="now"><div class="who"><span class="av"></span><span><small>Am Zug${mine() ? ' – du' : ''}</small><b>${c.n}</b></span></div>
+    <div class="acts">${actionsBtn}<button type="button" class="btn primary" data-do="end"${mine() ? '' : ' disabled'}>Zug beenden</button></div>${extra}</div>`;
+}
+function tilesB() {
+  const g = hero().groups;
+  const weapons = g.attack.filter(a => a.weapon).map(a => `<button type="button" class="tile weapon" data-roll="${a.name}"><img src="${a.img}" alt=""><span>${a.name}</span><small>${a.val}</small></button>`);
+  const rest = [
+    ...g.attack.filter(a => !a.weapon).map(a => `<button type="button" class="tile" data-roll="${a.name}"><img src="${a.img}" alt=""><span>${a.name}</span><small>${a.val}</small></button>`),
+    ...GROUPS.slice(1).filter(([id]) => g[id].length).map(([id, l]) => `<button type="button" class="tile" data-expand="${id}" aria-expanded="${state.expanded === id}"><img src="${SYS}categories/${{ spell: 'Spell', liturgy: 'Liturgy', item: 'Equipment' }[id]}.webp" alt=""><span>${l}</span><small>${g[id].length}</small></button>`),
+    `<button type="button" class="tile" data-do="delay"${mine() ? '' : ' disabled'}><span>Zug</span><span>verschieben</span></button>`,
+  ];
+  const inline = state.expanded && g[state.expanded]?.length ? `<div class="inline">${g[state.expanded].map(arow).join('')}</div>` : '';
+  return `<div class="tiles">${[...weapons, ...rest].join('')}</div>${inline}`;
+}
+function mobile() {
+  let head = `<div class="phead"><b>Kampf</b><span class="round">Runde 2</span><button type="button" class="icon" aria-label="Schließen">✕</button></div>`;
+  let body;
+  if (state.variant === 'c') {
+    const seg = `<div class="seg" role="group" aria-label="Ansicht"><button type="button" data-ptab="order" aria-pressed="${state.panelTab === 'order'}">Reihenfolge</button><button type="button" data-ptab="actions" aria-pressed="${state.panelTab === 'actions'}">Aktionen</button></div>`;
+    body = state.panelTab === 'actions'
+      ? `${seg}<div class="list">${grouped()}${delayBtn()}</div><div class="now" style="margin:0 12px 12px"><div class="acts"><button type="button" class="btn primary" data-do="end"${mine() ? '' : ' disabled'}>Zug beenden</button></div></div>`
+      : `${seg}${nowCard()}<div class="list">${orderList()}</div>`;
+  } else {
+    body = `${nowCard(state.variant === 'b' ? tilesB() : '')}<div class="list">${orderList()}</div>`;
+  }
+  let sheet = '';
+  if (state.variant === 'a' && state.open) {
+    const tab = currentTab();
+    sheet = `<div class="sheetbg" data-do="close"></div><section class="sheet" role="dialog" aria-label="Aktionen"><span class="grip"></span><header><b>Aktionen · ${hero().name}</b><button type="button" class="icon" data-do="close" aria-label="Schließen">✕</button></header>${tabs()}<div class="scroll">${hero().groups[tab].map(arow).join('')}</div>${delayBtn()}</section>`;
+  }
+  return `<div class="device ${state.device}"><div class="panel">${head}${body}${sheet}</div></div>`;
+}
+
+// --- Desktop ---
+function trackerRows(button) {
+  const { all, active } = combatants();
+  return all.map((c, i) => `<div class="cb${c.foe ? ' foe' : ''}${i === active ? ' active' : ''}"><span class="av"></span><span class="nm">${c.n}<small>${c.s}</small></span>${button && i === 0 ? '<button type="button" class="mini" data-do="open">Aktionen</button>' : ''}<span class="ini">${c.ini}</span></div>`).join('');
+}
+function desktop() {
+  const scene = `<div class="scene"><span class="token sel" style="left:180px;top:220px"></span><span class="token foe" style="left:300px;top:180px"></span><span class="token" style="left:150px;top:330px"></span><span class="token foe" style="left:420px;top:300px"></span></div>`;
+  const foot = `<div class="foot"><button type="button" class="mini" data-do="end"${mine() ? '' : ' disabled'}>Zug beenden</button></div>`;
+  let tracker;
+  if (state.variant === 'c') {
+    const seg = `<div class="seg" role="group" aria-label="Ansicht"><button type="button" data-ptab="order" aria-pressed="${state.panelTab === 'order'}">Reihenfolge</button><button type="button" data-ptab="actions" aria-pressed="${state.panelTab === 'actions'}">Aktionen</button></div>`;
+    tracker = `<aside class="tracker"><header>Kampf <small>Runde 2</small></header>${seg}<div class="scroll">${state.panelTab === 'actions' ? grouped() + delayBtn('mini delay') : trackerRows(false)}</div>${foot}</aside>`;
+  } else {
+    tracker = `<aside class="tracker"><header>Kampf <small>Runde 2</small></header><div class="scroll">${trackerRows(state.variant === 'a')}</div>${foot}</aside>`;
+  }
+  let extra = '';
+  if (state.variant === 'a' && state.open) {
+    const tab = currentTab();
+    extra = `<section class="dwin" role="dialog" aria-label="Aktionen"><header><b>Aktionen: ${hero().name}</b><button type="button" data-do="close" aria-label="Schließen">✕</button></header>${tabs()}<div class="scroll">${hero().groups[tab].map(arow).join('')}</div>${delayBtn()}</section>`;
+  }
+  // DSA-Leiste: in B mit einem Abschnitt „Kampf“ im Modul-Reiter, sonst nur angedeutet.
+  const sysTabs = ['Meleeweapon', 'Rangeweapon', 'Spell', 'Liturgy', 'Equipment'].map(n => `<span><img src="${SYS}categories/${n}.webp" alt=""></span>`).join('');
+  let hotbar = `<div class="hotbar"><div class="tabs">${sysTabs}<span class="${state.variant === 'b' ? 'act' : ''}" title="DSA5 Helpers">DH</span></div>`;
+  if (state.variant === 'b') {
+    const g = hero().groups;
+    const tilesW = g.attack.map(a => `<button type="button" class="htile${a.weapon ? ' weapon' : ''}" data-roll="${a.name}"><img src="${a.img}" alt=""><span>${a.name}</span></button>`).join('');
+    const tilesG = GROUPS.slice(1).filter(([id]) => g[id].length).map(([id, l]) => `<button type="button" class="htile" data-expand="${id}" aria-expanded="${state.expanded === id}"><img src="${SYS}categories/${{ spell: 'Spell', liturgy: 'Liturgy', item: 'Equipment' }[id]}.webp" alt=""><span>${l} (${g[id].length})</span></button>`).join('');
+    const pop = state.expanded && g[state.expanded]?.length ? `<div class="pop">${g[state.expanded].map(arow).join('')}</div>` : '';
+    hotbar += `<div class="sec">${tilesW}<span class="sep"></span>${tilesG}<span class="sep"></span><button type="button" class="htile" data-do="delay"${mine() ? '' : ' disabled'}>Zug verschieben</button></div>${pop}`;
+  } else {
+    hotbar += `<div class="sec" style="height:20px"></div>`;
+  }
+  hotbar += '</div>';
+  return `<div class="device desktop">${scene}${hotbar}${tracker}${extra}</div>`;
+}
+
+function render() {
+  document.getElementById('about').textContent = ABOUT[state.variant];
+  document.getElementById('app').innerHTML = state.device === 'desktop' ? desktop() : mobile();
+}
+
+document.querySelector('.switch').addEventListener('click', ev => {
+  const b = ev.target.closest('button[data-v]'); if (!b) return;
+  const g = b.closest('fieldset');
+  g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  state[g.dataset.group] = b.dataset.v;
+  Object.assign(state, { open: false, expanded: null, tab: 'attack' });
+  render();
+});
+document.getElementById('app').addEventListener('click', ev => {
+  const t = ev.target.closest('[data-roll],[data-tab],[data-ptab],[data-expand],[data-do]');
+  if (!t || t.disabled) return;
+  if (t.dataset.roll) return note(`„${t.dataset.roll}“: Probe bzw. Anwendung des Systems (Probendialog), wie aus dem Bogen.`);
+  if (t.dataset.tab) state.tab = t.dataset.tab;
+  else if (t.dataset.ptab) state.panelTab = t.dataset.ptab;
+  else if (t.dataset.expand) state.expanded = state.expanded === t.dataset.expand ? null : t.dataset.expand;
+  else {
+    const act = t.dataset.do;
+    if (act === 'open') state.open = true;
+    else if (act === 'close') state.open = false;
+    else if (act === 'delay') return note('Zug verschieben: Du handelst später in dieser Runde; die Reihenfolge rückt nach.');
+    else if (act === 'end') return note('Zug beenden (combat.nextTurn).');
+  }
+  render();
+});
+render();
+</script>
+<script src="pages.js?v=29"></script>
+</body>
+</html>

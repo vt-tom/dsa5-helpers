@@ -42,6 +42,8 @@
     ["index.html?dicestats", "Würfelstatistik"],
     ["index.html?houserules", "Hausregelbuch"],
     ["index.html?wallet", "Geldbörse (#104)"],
+    ["einrichtung.html", "Einrichtungsassistent (#97, Varianten)"],
+    ["kampf-aktionen.html", "Kampf-Aktionen (#60, Varianten)"],
     ["index.html?hud", "DSA-Leiste"],
   ];
   const WINDOW_BUTTONS = [["Zustimmung Würfelstatistik", "diceConsentBtn"]];
