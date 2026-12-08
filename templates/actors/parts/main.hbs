@@ -228,6 +228,14 @@
                 <div class="xp-item"><div class="xp-num accent">{{dsa5hFormatNum document.system.details.experience.current}}</div><div class="xp-label">{{localize "Current"}}</div></div>
                 <div class="xp-item"><div class="xp-num">{{#if dsa5h.editMode}}{{formInput systemFields.details.fields.experience.fields.spent value=document.system.details.experience.spent}}{{else}}{{dsa5hFormatNum document.system.details.experience.spent}}{{/if}}</div><div class="xp-label">{{localize "Spent"}}</div></div>
               </div>
+              {{!-- Hausregel Gebundene AP (#69): Stand je Kategorie, Knopf öffnet Konto und Verlauf (bound-ap.js). --}}
+              {{#if dsa5h.boundAP}}
+              <div class="dsa5h-bound-row">
+                <span><i class="fas fa-link" inert></i> {{localize "DSA5HELPERS.HouseRules.boundAP.Title"}}</span>
+                <small>{{localize "DSA5HELPERS.HouseRules.boundAP.SheetLine" companion=dsa5h.boundAP.companion.bound item=dsa5h.boundAP.item.bound}}</small>
+                <button type="button" class="dsa5h-house-quick" data-action="dsa5hBoundAP">{{localize "DSA5HELPERS.HouseRules.boundAP.Open"}}</button>
+              </div>
+              {{/if}}
             </div>
             {{/unless}}
           </div>

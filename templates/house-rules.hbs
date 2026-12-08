@@ -49,7 +49,7 @@
           <h2><i class="{{rule.icon}}" inert></i> {{localize (concat rule.key '.Title')}}</h2>
           {{#if rule.credit}}<p class="dsa5h-hr-credit">{{localize 'DSA5HELPERS.HouseRules.CreditLong' name=rule.credit}}</p>{{/if}}
         </header>
-        {{> (lookup rule 'page') rule=rule}}
+        {{> (lookup rule 'page') rule=rule isGM=isGM}}
       </article>
       {{/if}}
       <button type="button" class="dsa5h-hr-turn" data-action="turnPage" data-page="{{next}}" {{#if (eq next null)}}disabled{{/if}} aria-label="{{localize 'DSA5HELPERS.HouseRules.Next'}}"><i class="fas fa-chevron-right" inert></i></button>

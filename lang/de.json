@@ -705,6 +705,109 @@
           "Hint": "Automatische Verteidigung zurücknehmen und wie gewohnt selbst reagieren",
           "Applied": "Der Schaden wurde schon angewendet. Bitte erst von Hand korrigieren, dann selbst verteidigen."
         }
+      },
+      "boundAP": {
+        "Title": "Gebundene AP",
+        "Summary": "AP verlorener Begleiter und Gegenstände kehren nicht aufs freie Konto zurück, sondern bleiben für neue Begleiter bzw. Gegenstände gebunden – einsetzbar frühestens einen Monat nach dem Verlust.",
+        "Open": "Konto",
+        "SheetLine": "Begleiter {companion} · Gegenstände {item}",
+        "WindowTitle": "Gebundene AP: {name}",
+        "Category": {
+          "companion": "Begleiter",
+          "item": "Gegenstände"
+        },
+        "Record": "Verlust eintragen",
+        "Use": "Gebundene AP einsetzen",
+        "Save": "Eintragen",
+        "AvailableShort": "{ap} einsetzbar",
+        "NextUnlock": "weitere ab {date}",
+        "LossHint": "Ein Verlust mit früherem Datum lässt sich nachtragen. Die Wartezeit von einem Monat rechnet das Modul selbst.",
+        "UseHint": "Nur für neue Begleiter bzw. Gegenstände. Die AP gehen zurück aufs freie Konto, die Steigerung bezahlst du danach wie gewohnt im Bogen.",
+        "NotEnough": "So viele gebundene AP sind in dieser Kategorie noch nicht einsetzbar.",
+        "NothingAvailable": "Zurzeit sind keine gebundenen AP einsetzbar.",
+        "AlreadyOwned": "{name} war beim Verlust schon vorhanden – darauf lassen sich gebundene AP nicht übertragen.",
+        "NoGM": "Es ist keine Spielleitung online, die den Antrag freigeben kann.",
+        "Field": {
+          "Category": "Kategorie",
+          "Name": "Was ging verloren?",
+          "Suggest": "Loyalität: {ap} AP",
+          "AP": "AP",
+          "Date": "Verlust am",
+          "Day": "Tag",
+          "Month": "Monat",
+          "Year": "Jahr",
+          "Target": "Neuer Begleiter bzw. Gegenstand"
+        },
+        "Request": {
+          "Send": "Antrag senden",
+          "Sent": "Antrag an die Spielleitung gesendet.",
+          "Loss": "beantragt: Verlust von {what} ({category}, {ap} AP) am {date} eintragen.",
+          "Use": "beantragt: {ap} gebundene AP ({category}) in {target} einsetzen.",
+          "Approve": "Freigeben",
+          "Decline": "Ablehnen",
+          "Status": {
+            "open": "Wartet auf die Spielleitung.",
+            "approved": "Freigegeben.",
+            "declined": "Abgelehnt."
+          }
+        },
+        "Chat": {
+          "Loss": "{name}: Verlust von {what} eingetragen – {ap} AP sind jetzt als „{category}“ gebunden (Verlust am {date}, einsetzbar ab {unlock}).",
+          "Use": "{name} setzt {ap} gebundene AP ({category}) für {target} ein; sie stehen jetzt auf dem freien Konto.",
+          "RemoveAbilities": "Hinweis für die Spielleitung: Sonderfertigkeiten, die an diesen Gegenstand gebunden waren, bitte von Hand entfernen, ohne AP zu erstatten."
+        },
+        "History": {
+          "Title": "Verlauf",
+          "Empty": "Noch keine Verluste eingetragen.",
+          "Loss": "{what} ({category}): {ap} AP, verloren am {date}, einsetzbar ab {unlock}",
+          "Use": "{ap} AP eingesetzt für {target} ({date})"
+        },
+        "Page": {
+          "Rule1": "Manche AP investiert eine Heldin nicht in sich selbst, sondern in etwas außerhalb ihrer Person: in Begleiter, etwa über deren Loyalität, und in magische Gegenstände und Artefakte. Stirbt ein solcher Begleiter oder geht ein solcher Gegenstand endgültig verloren, kehren die AP nicht auf das freie Konto zurück. Sie bleiben als gebundene AP erhalten und verfallen nicht.",
+          "Rule2": "Gebundene AP bleiben in ihrer Kategorie: AP aus einem Begleiter fließen nur in neue Begleiter, AP aus einem Gegenstand nur in neue Gegenstände, gern auf mehrere verteilt. Was die Heldin beim Verlust schon besaß, ist ausgeschlossen.",
+          "Rule3": "Frühestens einen Monat nach dem Verlust lassen sich die gebundenen AP wieder einsetzen. Erstattet werden nur die AP: Zeit, Proben, Material und Kosten für Ausbildung oder Herstellung bringt die Heldin neu auf. Sind die gebundenen AP aufgebraucht, zahlt sie wieder vom freien Konto.",
+          "Step1": "Öffnen: im Modul-Bogen Reiter Eigenschaften › Erfahrung › „Konto“, im Systembogen das Kopfmenü ⋮ › „Gebundene AP“, sonst der HUD-Reiter.",
+          "Step2": "„Verlust eintragen“: Kategorie, Name, AP und Datum. Bei Begleitern schlägt die Liste den Wert aus der Loyalität vor.",
+          "Step3": "Nach einem Monat Spielzeit „Gebundene AP einsetzen“: Betrag und den neuen Begleiter bzw. Gegenstand angeben.",
+          "Step4": "Spieler stellen einen Antrag; erst die Freigabe der Spielleitung im Chat ändert Konto und AP. Die Spielleitung trägt direkt ein.",
+          "Note1": "Die Frist rechnet mit dem aventurischen Kalender der Welt: gleicher Tag im nächsten Monat, die Namenlosen Tage zählen nicht als Monat.",
+          "Note2": "Eingesetzte AP gehen zurück auf das freie Konto. Die Steigerung selbst bezahlt die Heldin wie gewohnt über den Bogen.",
+          "Note3": "Sonderfertigkeiten, die an einen verlorenen Gegenstand gebunden waren, entfernt die Spielleitung von Hand, ohne AP zu erstatten."
+        },
+        "SummaryLine": "gebunden {bound}, davon {available} einsetzbar",
+        "Close": "Schließen"
+      },
+      "sessionSchips": {
+        "Title": "Sitzungs-Schips",
+        "Summary": "Zu Beginn jeder Sitzung hat jeder Held mindestens einen Schip. Ungenutzte Schips bleiben, Gruppen-Schips füllen sich nicht von selbst auf.",
+        "Start": "Neue Sitzung beginnen",
+        "StartIntro": "Wer keinen Schip hat, bekommt einen. Wer noch Schips hat, behält sie. Helden abwählen, die heute nicht dabei sind.",
+        "StartConfirm": "Sitzung beginnen",
+        "Gains": "{value}/{max} → +1",
+        "Keeps": "{value}/{max}, behält",
+        "NoMax": "Obergrenze 0, kein Schip",
+        "NoHeroes": "Es gibt keine Helden mit Spielerbesitz.",
+        "AskLogin": "Neue Sitzung beginnen? Wer keinen Schip hat, bekommt einen.",
+        "AskYes": "Ja",
+        "AskLater": "Später",
+        "Bonus": "Bonus-Schip vergeben",
+        "Group": "Gruppen-Schip vergeben",
+        "AtMax": "{name} hat schon die Obergrenze von {max} Schips erreicht.",
+        "GroupAtMax": "Die Gruppen-Schips sind schon voll ({max}). Den Höchstwert legt das Spielleitermenü des Systems fest.",
+        "ChatTitle": "Neue Sitzung",
+        "ChatGains": "{name} erhält einen Schip ({value}/{max}).",
+        "ChatKeeps": "{name} behält {value}/{max} Schips.",
+        "ChatBonus": "{name} erhält einen Bonus-Schip ({value}/{max}).",
+        "ChatGroup": "Die Gruppe erhält einen Gruppen-Schip ({value}/{max}).",
+        "Page": {
+          "Rule": "Jeder Spieler startet zu Beginn jeder Sitzung mit mindestens einem Schip. Ungenutzte Schips werden mitgenommen, wer schon einen oder mehrere hat, bekommt keinen dazu. Bonus-Schips für besondere Taten zählen zum persönlichen Pool. Der Gruppen-Schip-Pool wird nicht automatisch aufgestockt, Gruppen-Schips gibt es nur für besondere Erfolge wie den Abschluss eines Abenteuers.",
+          "Step1": "Beim Einloggen fragt das Modul die Spielleitung: „Neue Sitzung beginnen?“ – Ja oder Später.",
+          "Step2": "Im Dialog sind alle Spielerhelden vorausgewählt. Wer fehlt, wird abgewählt. Nach der Bestätigung fasst eine Chatnachricht zusammen, wer einen Schip bekommen hat.",
+          "Step3": "Bonus-Schip: Kopfmenü ⋮ des Heldenbogens oder HUD-Reiter mit dem Token des Helden.",
+          "Step4": "Gruppen-Schip: Knopf auf dieser Seite oder im HUD-Reiter.",
+          "Note1": "Die Obergrenze des Helden gilt weiter (Vorteile wie Glück erhöhen sie). Über ihr gibt es keinen Bonus-Schip.",
+          "Note2": "Den Sitzungsstart gibt es auch von Hand: Knopf auf dieser Seite oder im HUD-Reiter."
+        }
       }
     },
     "NoConditions": "Keine Zustände.",
@@ -895,7 +998,9 @@
         "aim": "Zielen",
         "weakness": "Schwachp.",
         "distract": "Ablenken",
-        "passiveDefense": "Abwehr"
+        "passiveDefense": "Abwehr",
+        "boundAP": "Geb. AP",
+        "bonusSchip": "Bonus"
       }
     },
     "Almanac": {

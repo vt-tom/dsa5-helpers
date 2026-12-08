@@ -3,7 +3,7 @@
 // - Buch: Inhaltsverzeichnis, dann je Regel eine Seite (eigenes Template je Regel) mit dem Schalter oben rechts im
 //   Seitenkopf; Blättern per Pfeilknöpfen neben der Seite, Inhaltsverzeichnis oder Pfeiltasten, mit Umblätter-Animation.
 // Geöffnet über die Moduleinstellungen (registerMenu, für alle lesbar) oder api.openHouseRules().
-import { availableHouseRules, isRuleActive, setRuleActive, setManeuverEnabled, MANEUVER_IDS, enabledManeuvers } from '../house-rules/rules.js';
+import { availableHouseRules, isRuleActive, setRuleActive, setManeuverEnabled, MANEUVER_IDS, enabledManeuvers, openSessionStart, awardGroupSchip } from '../house-rules/rules.js';
 
 const MODULE_ID = 'dsa5-helpers';
 const APP_ID = 'dsa5-helpers-house-rules';
@@ -19,7 +19,7 @@ export function getHouseRulesApp() {
       classes: ['dsa5-helpers-house-rules'],
       window: { title: 'DSA5HELPERS.HouseRules.Title', icon: 'fas fa-book', resizable: true },
       position: { width: 640, height: 640 },
-      actions: { setView: this._setView, openPage: this._openPage, turnPage: this._turnPage, toggleRule: this._toggleRule, toggleManeuver: this._toggleManeuver, jumpTo: this._jumpTo },
+      actions: { setView: this._setView, openPage: this._openPage, turnPage: this._turnPage, toggleRule: this._toggleRule, toggleManeuver: this._toggleManeuver, jumpTo: this._jumpTo, startSession: () => openSessionStart(), groupSchip: () => awardGroupSchip() },
     };
 
     static PARTS = { main: { template: `modules/${MODULE_ID}/templates/house-rules.hbs`, scrollable: ['.dsa5h-hr-body'] } };

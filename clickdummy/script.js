@@ -753,6 +753,12 @@ function renderMain() {
       xpItem("Verfügbar", experienceAvailable(), null, true),
       xpItem("Ausgegeben", EXPERIENCE.spent, (v) => { EXPERIENCE.spent = v; }, false),
     ]),
+    // Hausregel Gebundene AP (#69, Modul: main.hbs + bound-ap.js): Stand je Kategorie; Konto und Verlauf nur in Foundry.
+    window.dsa5hHouseRules?.state.active.boundAP ? el("div", { class: "dsa5h-bound-row" }, [
+      el("span", {}, "Gebundene AP"),
+      el("small", {}, "Begleiter 24 · Gegenstände 0"),
+      el("button", { type: "button", class: "dsa5h-house-quick", title: "Konto und Verlauf gibt es nur in Foundry" }, "Konto"),
+    ]) : null,
   ]);
 
   const traitsPanel = el("div", { class: "panel" }, [

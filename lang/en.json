@@ -705,6 +705,109 @@
           "Hint": "Withdraw the automatic defense and react as usual",
           "Applied": "Damage was already applied. Please correct it manually first, then defend manually."
         }
+      },
+      "boundAP": {
+        "Title": "Bound AP",
+        "Summary": "AP of lost companions and items do not return to the free pool; they stay bound for new companions or items and can be used at the earliest one month after the loss.",
+        "Open": "Account",
+        "SheetLine": "Companions {companion} · Items {item}",
+        "WindowTitle": "Bound AP: {name}",
+        "Category": {
+          "companion": "Companions",
+          "item": "Items"
+        },
+        "Record": "Record loss",
+        "Use": "Use bound AP",
+        "Save": "Record",
+        "AvailableShort": "{ap} usable",
+        "NextUnlock": "more from {date}",
+        "LossHint": "A loss with an earlier date can be added later. The module calculates the one-month waiting period itself.",
+        "UseHint": "Only for new companions or items. The AP return to the free pool; pay the advancement in the sheet as usual.",
+        "NotEnough": "Not that many bound AP of this category are usable yet.",
+        "NothingAvailable": "No bound AP are usable at the moment.",
+        "AlreadyOwned": "{name} was already owned at the time of the loss; bound AP cannot be transferred to it.",
+        "NoGM": "No game master is online to approve the request.",
+        "Field": {
+          "Category": "Category",
+          "Name": "What was lost?",
+          "Suggest": "Loyalty: {ap} AP",
+          "AP": "AP",
+          "Date": "Lost on",
+          "Day": "Day",
+          "Month": "Month",
+          "Year": "Year",
+          "Target": "New companion or item"
+        },
+        "Request": {
+          "Send": "Send request",
+          "Sent": "Request sent to the game master.",
+          "Loss": "requests: record the loss of {what} ({category}, {ap} AP) on {date}.",
+          "Use": "requests: use {ap} bound AP ({category}) for {target}.",
+          "Approve": "Approve",
+          "Decline": "Decline",
+          "Status": {
+            "open": "Waiting for the game master.",
+            "approved": "Approved.",
+            "declined": "Declined."
+          }
+        },
+        "Chat": {
+          "Loss": "{name}: loss of {what} recorded – {ap} AP are now bound as “{category}” (lost on {date}, usable from {unlock}).",
+          "Use": "{name} uses {ap} bound AP ({category}) for {target}; they are now in the free pool.",
+          "RemoveAbilities": "Note for the game master: please remove special abilities bound to this item by hand, without refunding AP."
+        },
+        "History": {
+          "Title": "History",
+          "Empty": "No losses recorded yet.",
+          "Loss": "{what} ({category}): {ap} AP, lost on {date}, usable from {unlock}",
+          "Use": "{ap} AP used for {target} ({date})"
+        },
+        "Page": {
+          "Rule1": "Some AP a heroine does not invest in herself but in something outside her person: in companions, for example through their loyalty, and in magical items and artifacts. If such a companion dies or such an item is lost for good, the AP do not return to the free pool. They remain as bound AP and never expire.",
+          "Rule2": "Bound AP stay in their category: AP from a companion only go into new companions, AP from an item only into new items, and may be split among several. Anything the heroine already owned at the time of the loss is excluded.",
+          "Rule3": "Bound AP can be used again at the earliest one month after the loss. Only the AP are refunded: time, checks, materials and costs for training or crafting must be spent anew. Once the bound AP are used up, the heroine pays from her free pool again.",
+          "Step1": "Open it: in the module sheet the Attributes tab › Experience › “Account”, in the system sheet the header menu ⋮ › “Bound AP”, otherwise the HUD tab.",
+          "Step2": "“Record loss”: category, name, AP and date. For companions the list suggests the value from their loyalty.",
+          "Step3": "After one month of game time, “Use bound AP”: enter the amount and the new companion or item.",
+          "Step4": "Players send a request; only the game master's approval in the chat changes the account and the AP. The game master records directly.",
+          "Note1": "The waiting period uses the world's Aventurian calendar: same day in the next month; the Nameless Days do not count as a month.",
+          "Note2": "Used AP return to the free pool. The heroine pays the advancement itself in the sheet as usual.",
+          "Note3": "Special abilities bound to a lost item are removed by the game master by hand, without refunding AP."
+        },
+        "SummaryLine": "bound {bound}, {available} of them usable",
+        "Close": "Close"
+      },
+      "sessionSchips": {
+        "Title": "Session Fate Points",
+        "Summary": "At the start of every session each hero has at least one fate point. Unused fate points carry over; group fate points never refill on their own.",
+        "Start": "Start new session",
+        "StartIntro": "Heroes without a fate point get one. Heroes who still have fate points keep them. Deselect heroes who are not playing today.",
+        "StartConfirm": "Start session",
+        "Gains": "{value}/{max} → +1",
+        "Keeps": "{value}/{max}, keeps",
+        "NoMax": "Maximum 0, no fate point",
+        "NoHeroes": "There are no player-owned heroes.",
+        "AskLogin": "Start a new session? Heroes without a fate point get one.",
+        "AskYes": "Yes",
+        "AskLater": "Later",
+        "Bonus": "Award bonus fate point",
+        "Group": "Award group fate point",
+        "AtMax": "{name} already has the maximum of {max} fate points.",
+        "GroupAtMax": "The group fate points are already full ({max}). The maximum is set in the system's game master menu.",
+        "ChatTitle": "New session",
+        "ChatGains": "{name} receives a fate point ({value}/{max}).",
+        "ChatKeeps": "{name} keeps {value}/{max} fate points.",
+        "ChatBonus": "{name} receives a bonus fate point ({value}/{max}).",
+        "ChatGroup": "The group receives a group fate point ({value}/{max}).",
+        "Page": {
+          "Rule": "Every player starts each session with at least one fate point. Unused fate points carry over; anyone who already has one or more gets no extra one. Bonus fate points for special deeds count towards the personal pool. The group pool is not refilled automatically; group fate points are only gained through special achievements such as finishing an adventure.",
+          "Step1": "When the game master logs in, the module asks: “Start a new session?” – Yes or Later.",
+          "Step2": "All player heroes are preselected in the dialog. Deselect anyone who is absent. After confirming, a chat message sums up who received a fate point.",
+          "Step3": "Bonus fate point: header menu ⋮ of the hero sheet or the HUD tab with the hero's token.",
+          "Step4": "Group fate point: button on this page or in the HUD tab.",
+          "Note1": "The hero's maximum still applies (advantages like Luck raise it). No bonus fate point is awarded above it.",
+          "Note2": "The session start is also available by hand: button on this page or in the HUD tab."
+        }
       }
     },
     "NoConditions": "No conditions.",
@@ -895,7 +998,9 @@
         "aim": "Aim",
         "weakness": "Weakness",
         "distract": "Distract",
-        "passiveDefense": "Defense"
+        "passiveDefense": "Defense",
+        "boundAP": "Bound AP",
+        "bonusSchip": "Bonus"
       }
     },
     "Almanac": {

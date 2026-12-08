@@ -3,7 +3,7 @@ import { systemApi, isFoundry13, contextMenuEntries, MERCHANT_SHEETS } from '../
 import { openPowerSourceDialog, stackedPowerSources } from '../compat/powersource-dialog.js';
 import { getPlannerTab, PLANNER_TAB_ID } from '../compat/steigerungsplaner.js';
 import { bannerPath, canBrowseFiles, cssUrlPath, uploadBannerFromComputer } from '../banner-upload.js';
-import { isRuleActive, runWoundCheck, findTreatWounds, helpAction, toggleStance, aimRound, recognizeWeakPoints, distractFoe, maneuverSheetData, defenseChoices, setDefenseMode } from '../house-rules/rules.js';
+import { isRuleActive, runWoundCheck, findTreatWounds, helpAction, toggleStance, aimRound, recognizeWeakPoints, distractFoe, maneuverSheetData, defenseChoices, setDefenseMode, openBoundAP, boundApSheetData, awardBonusSchip } from '../house-rules/rules.js';
 import { openHouseRules } from '../apps/house-rules.js';
 import { openWallet, isExtraCurrency } from '../apps/wallet.js';
 import { bindItemTooltips } from './item-tooltips.js';
@@ -51,6 +51,8 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
       dsa5hOpenAlmanac: this._openAlmanac,
       dsa5hTheme: this._toggleTheme,
       dsa5hToggleCompanionTab: this._toggleCompanionTab,
+      dsa5hBonusSchip: this._bonusSchip,
+      dsa5hBoundAP: this._boundAP,
       dsa5hFavorite: this._toggleFavorite,
       dsa5hToggleHappyTalents: this._toggleHappyTalents,
       dsa5hToggleExtensions: this._toggleExtensions,
@@ -527,6 +529,8 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
       maneuvers: !limited && isRuleActive('maneuvers') ? maneuverSheetData(this.actor) : null,
       // Passive Verteidigung (#56): Auswahl je Held im Kampf-Reiter, nur für Besitzer.
       autoDefense: !limited && this.actor.isOwner && isRuleActive('passiveDefense') ? { choices: defenseChoices(this.actor) } : null,
+      // Gebundene AP (#69): Stand und Knopf unter Erfahrung (Reiter Eigenschaften), nur Helden.
+      boundAP: !limited && this.actor.type === 'character' && isRuleActive('boundAP') ? boundApSheetData(this.actor) : null,
       body,
       happyTalentsCount: String(tradition.clerical.happyTalents ?? this.actor.system.happyTalents?.value ?? '').split(',').map(s => s.trim()).filter(Boolean).length,
       merchantNotice: this._merchantNotice(),
@@ -1279,6 +1283,10 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
   // auch wenn der Reiter weg ist). Foundry baut das Menü bei jedem Öffnen neu, die Beschriftung folgt dem Flag.
   _getHeaderControls() {
     const controls = super._getHeaderControls();
+    // Sitzungs-Schips (#70): Bonus-Schip im Kopfmenü, nur SL und nur bei Helden.
+    if (this.actor.type === 'character' && isRuleActive('sessionSchips')) {
+      controls.push({ action: 'dsa5hBonusSchip', icon: 'fas fa-hourglass-start', label: 'DSA5HELPERS.HouseRules.sessionSchips.Bonus', visible: () => game.user.isGM });
+    }
     if (typeof this.prepareCompanionTab !== 'function') return controls;
     const hidden = !!this.actor.getFlag?.(MODULE_ID, 'hideCompanionTab');
     controls.push({
@@ -2118,6 +2126,15 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
 
   static _openManeuverRules() {
     openHouseRules('maneuvers');
+  }
+
+  // Sitzungs-Schips (#70) und Gebundene AP (#69): Abläufe in scripts/house-rules/session-schips.js bzw. bound-ap.js.
+  static async _bonusSchip() {
+    await awardBonusSchip(this.actor);
+  }
+
+  static async _boundAP() {
+    await openBoundAP(this.actor);
   }
 
   // Hausregel Helfen: Talent wählen, Probe über den Probendialog des Systems, Hinweis im Chat (help-action.js).

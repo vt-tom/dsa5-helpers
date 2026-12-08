@@ -117,6 +117,8 @@ Hooks.once('init', async () => {
   "modules/dsa5-helpers/templates/house-rules/maneuvers-en.hbs",
   "modules/dsa5-helpers/templates/house-rules/maneuver-toggle.hbs",
   "modules/dsa5-helpers/templates/house-rules/passive-defense.hbs",
+  "modules/dsa5-helpers/templates/house-rules/bound-ap.hbs",
+  "modules/dsa5-helpers/templates/house-rules/session-schips.hbs",
   "modules/dsa5-helpers/templates/actors/dsa5-helpers-character-sheet.hbs",
   "modules/dsa5-helpers/templates/actors/parts/body.hbs",
   "modules/dsa5-helpers/templates/actors/parts/attr-tiles.hbs",

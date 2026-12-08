@@ -12,8 +12,11 @@ import { initSystemSheetEntries, rerenderSystemSheets } from './system-sheet.js'
 import { initManeuvers, toggleStance, aimRound, recognizeWeakPoints, distractFoe, MANEUVER_IDS, SETTING as MANEUVER_SETTING, enabledManeuvers, sheetData as maneuverSheetData } from './maneuvers.js';
 import { initHitConsequences } from './hit-consequences.js';
 import { initPassiveDefense, defenseChoices, setDefenseMode, openDefenseDialog, defenseMode } from './passive-defense.js';
+import { initSessionSchips, openSessionStart, awardBonusSchip, awardGroupSchip } from './session-schips.js';
+import { initBoundAP, openBoundAP, sheetData as boundApSheetData } from './bound-ap.js';
 import { isFoundry13 } from '../compat/runtime.js';
 
+export { openSessionStart, awardBonusSchip, awardGroupSchip, openBoundAP, boundApSheetData };
 export { woundCheck, findTreatWounds, helpAction, toggleStance, aimRound, recognizeWeakPoints, distractFoe, MANEUVER_IDS, enabledManeuvers, maneuverSheetData, defenseChoices, setDefenseMode, openDefenseDialog, defenseMode };
 
 const MODULE_ID = 'dsa5-helpers';
@@ -56,6 +59,24 @@ export const HOUSE_RULES = [
     entries: [
       { sheet: 'combat (block)' },
       { system: 'header', label: 'DSA5HELPERS.HouseRules.passiveDefense.Mode.Menu', actorTypes: ['character', 'npc', 'creature'], run: app => openDefenseDialog(app.actor) },
+    ],
+  },
+  {
+    // Gebundene AP (#69, Spielrunde von TWolli): Konto je Heldin. Modul-Bogen: Reiter Eigenschaften › Erfahrung; Systembogen:
+    // Kopfmenü ⋮ (nur Helden); HUD-Reiter.
+    id: 'boundAP', icon: 'fas fa-link', credit: 'TWolli', page: `modules/${MODULE_ID}/templates/house-rules/bound-ap.hbs`,
+    entries: [
+      { sheet: 'main (experience)' },
+      { system: 'header', label: 'DSA5HELPERS.HouseRules.boundAP.Title', actorTypes: ['character'], run: app => openBoundAP(app.actor) },
+    ],
+  },
+  {
+    // Sitzungs-Schips (#70, Spielrunde von TWolli): Frage beim SL-Login, Sitzungsstart und Gruppen-Schip auf der
+    // Buchseite und im HUD-Reiter; Bonus-Schip im Kopfmenü beider Bögen (nur SL).
+    id: 'sessionSchips', icon: 'fas fa-hourglass-start', credit: 'TWolli', page: `modules/${MODULE_ID}/templates/house-rules/session-schips.hbs`,
+    entries: [
+      { sheet: 'header menu (GM)' },
+      { system: 'header', label: 'DSA5HELPERS.HouseRules.sessionSchips.Bonus', actorTypes: ['character'], when: () => !!globalThis.game?.user?.isGM, run: app => awardBonusSchip(app.actor) },
     ],
   },
 ];
@@ -118,6 +139,8 @@ export function registerHouseRules() {
   initManeuvers(() => isRuleActive('maneuvers'));
   initHitConsequences(() => isRuleActive('maneuvers') && enabledManeuvers().includes('targeted'));
   initPassiveDefense(() => isRuleActive('passiveDefense'));
+  initSessionSchips(() => isRuleActive('sessionSchips'));
+  initBoundAP();
   // Einzelschalter der Grundmanöver: Buch und Bögen neu zeichnen wie bei der Haupteinstellung.
   Hooks.on('updateSetting', setting => {
     if (setting.key !== `${MODULE_ID}.${MANEUVER_SETTING}`) return;

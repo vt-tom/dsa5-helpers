@@ -4,7 +4,7 @@
 // Reiterknopf und einen Abschnitt an. Aufbau Variante B (Nutzer-Entscheidung 2026-10-28, Vergleich im Click-Dummy):
 // links die Hausregel-Aktionen des Tokens als Kacheln mit Symbol und Kurznamen, Zustand als Leuchten bzw. Abzeichen;
 // rechts eine schmale Spalte mit Symbolknöpfen für Einstellungen, Hausregelbuch und Würfelstatistik.
-import { isRuleActive, runWoundCheck, findTreatWounds, helpAction, toggleStance, aimRound, recognizeWeakPoints, distractFoe, enabledManeuvers, maneuverSheetData, defenseMode, openDefenseDialog } from './house-rules/rules.js';
+import { isRuleActive, runWoundCheck, findTreatWounds, helpAction, toggleStance, aimRound, recognizeWeakPoints, distractFoe, enabledManeuvers, maneuverSheetData, defenseMode, openDefenseDialog, openBoundAP, openSessionStart, awardBonusSchip, awardGroupSchip } from './house-rules/rules.js';
 import { openHouseRules } from './apps/house-rules.js';
 import { openDiceStats } from './apps/dice-stats.js';
 import { isEnabled as diceStatsEnabled } from './dice-stats/settings.js';
@@ -16,12 +16,17 @@ const MODULE_ID = 'dsa5-helpers';
  * Einträge des Reiters, je mit Gruppe ('module' | 'rules'). `actor` ist der gewählte Token-Akteur (fehlt im SL-Modus
  * ohne Token). Abhängigkeiten als Parameter für den Test-Harness. Einstellungen und Hausregelbuch gibt es immer.
  */
-export function hudEntries(actor, { active = isRuleActive, maneuvers = enabledManeuvers, diceStats = diceStatsEnabled, treatWounds = findTreatWounds, maneuverState = maneuverSheetData, defense = defenseMode } = {}) {
+export function hudEntries(actor, { active = isRuleActive, maneuvers = enabledManeuvers, diceStats = diceStatsEnabled, treatWounds = findTreatWounds, maneuverState = maneuverSheetData, defense = defenseMode, gm = () => !!game.user?.isGM } = {}) {
   const out = [
     { id: 'settings', group: 'module', icon: 'fas fa-gears', label: 'DSA5HELPERS.Hud.Settings' },
     { id: 'houseRules', group: 'module', icon: 'fas fa-book', label: 'DSA5HELPERS.HouseRules.Title' },
   ];
   if (diceStats()) out.push({ id: 'diceStats', group: 'module', icon: 'fas fa-dice-d20', label: 'DSA5HELPERS.DiceStats.Title' });
+  // Sitzungs-Schips (#70): Sitzungsstart und Gruppen-Schip nur für die SL, auch ohne Token.
+  if (gm() && active('sessionSchips')) {
+    out.push({ id: 'sessionStart', group: 'module', icon: 'fas fa-hourglass-start', label: 'DSA5HELPERS.HouseRules.sessionSchips.Start' });
+    out.push({ id: 'groupSchip', group: 'module', icon: 'fas fa-people-group', label: 'DSA5HELPERS.HouseRules.sessionSchips.Group' });
+  }
   const hero = ['character', 'npc'].includes(actor?.type) && actor.isOwner !== false;
   if (hero && active('helpAction')) out.push({ id: 'help', group: 'rules', icon: 'fas fa-handshake-angle', label: 'DSA5HELPERS.HouseRules.helpAction.Button', short: 'DSA5HELPERS.Hud.Short.help' });
   if (hero && active('woundCheck') && treatWounds(actor)) out.push({ id: 'woundCheck', group: 'rules', icon: 'fas fa-heart-pulse', label: 'DSA5HELPERS.HouseRules.woundCheck.Title', short: 'DSA5HELPERS.Hud.Short.woundCheck' });
@@ -32,6 +37,9 @@ export function hudEntries(actor, { active = isRuleActive, maneuvers = enabledMa
     if (maneuvers().includes('distract')) out.push({ id: 'distract', group: 'rules', icon: 'fas fa-face-dizzy', label: 'DSA5HELPERS.HouseRules.maneuvers.distract.Name', short: 'DSA5HELPERS.Hud.Short.distract', tooltip: 'DSA5HELPERS.HouseRules.maneuvers.distract.HudHint', on: !!st?.distract?.entries?.length });
     if (maneuvers().includes('weakness')) out.push({ id: 'weakness', group: 'rules', icon: 'fas fa-magnifying-glass', label: 'DSA5HELPERS.HouseRules.maneuvers.weakness.Name', short: 'DSA5HELPERS.Hud.Short.weakness', tooltip: 'DSA5HELPERS.HouseRules.maneuvers.weakness.HudHint', on: !!st?.weakness?.entries?.length, badge: st?.weakness?.entries?.length ? String(st.weakness.entries.length) : '' });
   }
+  // Gebundene AP (#69) für eigene Helden, Bonus-Schip (#70) nur SL.
+  if (actor?.type === 'character' && actor.isOwner !== false && active('boundAP')) out.push({ id: 'boundAP', group: 'rules', icon: 'fas fa-link', label: 'DSA5HELPERS.HouseRules.boundAP.Title', short: 'DSA5HELPERS.Hud.Short.boundAP' });
+  if (actor?.type === 'character' && gm() && active('sessionSchips')) out.push({ id: 'bonusSchip', group: 'rules', icon: 'fas fa-hourglass-start', label: 'DSA5HELPERS.HouseRules.sessionSchips.Bonus', short: 'DSA5HELPERS.Hud.Short.bonusSchip' });
   // Passive Verteidigung (#56, Nutzer 2026-10-28): Wahl für den gewählten Token, auch für Kreaturen; Abzeichen = aktuelle Wahl.
   if (actor && actor.type !== 'vehicle' && actor.isOwner !== false && active('passiveDefense')) {
     const mode = defense(actor);
@@ -65,6 +73,10 @@ function run(id, actor, button) {
     case 'weakness': return recognizeWeakPoints(actor, tokenId);
     case 'distract': return distractFoe(actor, tokenId);
     case 'passiveDefense': return openDefenseDialog(actor);
+    case 'boundAP': return openBoundAP(actor);
+    case 'bonusSchip': return awardBonusSchip(actor);
+    case 'sessionStart': return openSessionStart();
+    case 'groupSchip': return awardGroupSchip();
   }
 }
 

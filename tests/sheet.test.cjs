@@ -66,7 +66,7 @@ const dataUrl=code=>'data:text/javascript;base64,'+Buffer.from(code.replace(/['"
 // help-action.js importiert maneuvers.js relativ (hideModifierRows).
 function helpActionUrl(){return dataUrl(read('scripts/house-rules/help-action.js').replace("'./maneuvers.js'",JSON.stringify(dataUrl(read('scripts/house-rules/maneuvers.js')))));}
 function suggestionsUrl(){return dataUrl(read('scripts/skill-suggestions/context.js').replace("'./score.js'",JSON.stringify(dataUrl(read('scripts/skill-suggestions/score.js')))));}
-function houseRulesUrl(){return dataUrl(read('scripts/house-rules/rules.js').replace("'./wound-check.js'",JSON.stringify(dataUrl(read('scripts/house-rules/wound-check.js')))).replace("'./help-action.js'",JSON.stringify(helpActionUrl())).replace("'./system-sheet.js'",JSON.stringify(dataUrl(read('scripts/house-rules/system-sheet.js')))).replace("'./maneuvers.js'",JSON.stringify(dataUrl(read('scripts/house-rules/maneuvers.js')))).replace("'./hit-consequences.js'",JSON.stringify(dataUrl(read('scripts/house-rules/hit-consequences.js')))).replace("'./passive-defense.js'",JSON.stringify(dataUrl(read('scripts/house-rules/passive-defense.js')))));}
+function houseRulesUrl(){return dataUrl(read('scripts/house-rules/rules.js').replace("'./wound-check.js'",JSON.stringify(dataUrl(read('scripts/house-rules/wound-check.js')))).replace("'./help-action.js'",JSON.stringify(helpActionUrl())).replace("'./system-sheet.js'",JSON.stringify(dataUrl(read('scripts/house-rules/system-sheet.js')))).replace("'./maneuvers.js'",JSON.stringify(dataUrl(read('scripts/house-rules/maneuvers.js')))).replace("'./hit-consequences.js'",JSON.stringify(dataUrl(read('scripts/house-rules/hit-consequences.js')))).replace("'./passive-defense.js'",JSON.stringify(dataUrl(read('scripts/house-rules/passive-defense.js')))).replace("'./session-schips.js'",JSON.stringify(dataUrl(read('scripts/house-rules/session-schips.js')))).replace("'./bound-ap.js'",JSON.stringify(dataUrl(read('scripts/house-rules/bound-ap.js')))));}
 function houseRulesAppUrl(){return dataUrl(read('scripts/apps/house-rules.js').replace("'../house-rules/rules.js'",JSON.stringify(houseRulesUrl())));}
 // Echter Anzeigehelfer aus der installierten Rüstkammer II, keine nachgebaute Berechnung.
 function energyZonesUrl(){const dir=path.join(dataRoot,'modules/dsa5-armory2/modules');if(!fs.existsSync(path.join(dir,'energyzones.js')))return 'file:///unavailable-armory-test-module.js';return dataUrl(fs.readFileSync(path.join(dir,'energyzones.js'),'utf8').replace(/['"]\.\/hitlocation\.js['"]/,JSON.stringify(dataUrl(fs.readFileSync(path.join(dir,'hitlocation.js'),'utf8')))));}
@@ -832,7 +832,7 @@ test('Würfelstatistik (#28): Tage älter als 12 Monate werden zusammengefasst, 
 });
 // Hausregelbuch (2026-10-05): relative Importe werden wie bei loadSheet() durch data:-URLs ersetzt.
 const houseRuleModules=async()=>{const wound=dataUrl(read('scripts/house-rules/wound-check.js'));const help=helpActionUrl();const rules=houseRulesUrl();const app=dataUrl(read('scripts/apps/house-rules.js').replace("'../house-rules/rules.js'",JSON.stringify(rules)));return {wound:await import(wound),help:await import(help),rules:await import(rules),app:await import(app)};};
-for(const p of ['templates/house-rules/toggle.hbs','templates/house-rules/wound-check.hbs','templates/house-rules/help-action.hbs','templates/house-rules/passive-defense.hbs'])H.registerPartial('modules/dsa5-helpers/'+p,read(p));
+for(const p of ['templates/house-rules/toggle.hbs','templates/house-rules/wound-check.hbs','templates/house-rules/help-action.hbs','templates/house-rules/passive-defense.hbs','templates/house-rules/bound-ap.hbs','templates/house-rules/session-schips.hbs'])H.registerPartial('modules/dsa5-helpers/'+p,read(p));
 test('Hausregel Wundeinschätzung: QS-Staffel und Veralten wie in Knigges World Script',async()=>{
  const {wound}=await houseRuleModules();const t=(k,d)=>d?k+':'+Object.values(d).join(','):k;const w=(qs,cur,max=40)=>wound.woundText(qs,cur,max,t);
  assert.equal(w(0,10),'Text.none');assert.equal(w(1,40),'Text.unhurt');assert.equal(w(1,39),'Text.hurt');
@@ -987,12 +987,12 @@ test('Hausregelbuch: Liste und Buch, Schalter nur für die SL, Urheber im Buch, 
  global.game={i18n:{localize},settings:{get:(_m,k)=>settings[k],async set(_m,k,v){settings[k]=v;}},get user(){return {isGM};}};
  global.foundry={applications:{api:{ApplicationV2:class{async _prepareContext(){return {};}_onRender(){}render(){this.rendered=(this.rendered??0)+1;}},HandlebarsApplicationMixin:B=>B},instances:new Map()}};
  const {rules,app}=await houseRuleModules();const App=app.getHouseRulesApp();const tpl=H.compile(read('templates/house-rules.hbs'));
- assert.deepEqual(rules.HOUSE_RULES.map(r=>[r.id,r.credit]),[['woundCheck','Knigge'],['helpAction','VTTom'],['maneuvers','Paladose'],['passiveDefense','VTTom']]);
+ assert.deepEqual(rules.HOUSE_RULES.map(r=>[r.id,r.credit]),[['woundCheck','Knigge'],['helpAction','VTTom'],['maneuvers','Paladose'],['passiveDefense','VTTom'],['boundAP','TWolli'],['sessionSchips','TWolli']]);
  const sheet=new App();missing.clear();let html=tpl(await sheet._prepareContext({}));
- assert.equal(elements(html,el=>el.attribs?.class?.split(' ').includes('dsa5h-hr-entry')).length,4);
+ assert.equal(elements(html,el=>el.attribs?.class?.split(' ').includes('dsa5h-hr-entry')).length,6);
  assert(html.includes('Idee: Knigge')&&html.includes('Idee: VTTom')&&html.includes('Idee: Paladose'),'Urheber je Regel');
- assert.equal(elements(html,el=>el.attribs?.role==='switch'&&el.attribs['data-action']==='toggleRule'&&el.attribs['aria-checked']==='false').length,4);
- assert.equal(elements(html,el=>el.attribs?.['data-action']==='openPage').length,4);
+ assert.equal(elements(html,el=>el.attribs?.role==='switch'&&el.attribs['data-action']==='toggleRule'&&el.attribs['aria-checked']==='false').length,6);
+ assert.equal(elements(html,el=>el.attribs?.['data-action']==='openPage').length,6);
  await App.DEFAULT_OPTIONS.actions.toggleRule.call(sheet,{},{dataset:{ruleId:'woundCheck'}});assert.deepEqual(settings.houseRules,{woundCheck:true});assert(rules.isRuleActive('woundCheck'));
  App.DEFAULT_OPTIONS.actions.setView.call(sheet,{},{dataset:{view:'book'}});html=tpl(await sheet._prepareContext({}));
  assert.equal(elements(html,el=>el.attribs?.class?.split(' ').includes('dsa5h-hr-toc')).length,1,'Buch beginnt mit dem Inhaltsverzeichnis');
@@ -1001,10 +1001,17 @@ test('Hausregelbuch: Liste und Buch, Schalter nur für die SL, Urheber im Buch, 
  App.DEFAULT_OPTIONS.actions.openPage.call(sheet,{},{dataset:{page:'1'}});html=tpl(await sheet._prepareContext({}));
  const top=elements(html,el=>el.attribs?.class==='dsa5h-hr-page-top')[0];assert(top&&dom.findAll(el=>el.attribs?.role==='switch',top.children).length===1,'Schalter oben rechts im Seitenkopf');
  assert(html.includes('Knigge'),'Urheber auf der Buchseite');assert.equal(elements(html,el=>el.name==='tr').length,7,'Kopf + 6 QS-Zeilen');
- assert(elements(html,el=>el.attribs?.role==='switch'&&el.attribs['aria-checked']==='true').length===1,'Schalter auch auf der Buchseite');assert(html.includes('Seite 2 von 5'));
+ assert(elements(html,el=>el.attribs?.role==='switch'&&el.attribs['aria-checked']==='true').length===1,'Schalter auch auf der Buchseite');assert(html.includes('Seite 2 von 7'));
  // Passive Verteidigung (#56): Buchseite erklärt die Wahl je Akteur, ohne eigene Schalter (Nutzer 2026-10-28).
  App.DEFAULT_OPTIONS.actions.openPage.call(sheet,{},{dataset:{page:'4'}});html=tpl(await sheet._prepareContext({}));
  assert(html.includes(own.DSA5HELPERS.HouseRules.passiveDefense.Page.Scope.slice(0,40)));assert.equal(elements(html,el=>el.attribs?.role==='switch').length,1,'nur der Regelschalter');
+ // Sitzungs-Schips (#70): Knöpfe Sitzungsstart/Gruppen-Schip nur für die SL und nur bei aktiver Regel; Gebundene AP ohne Knöpfe.
+ const pageActions=h=>elements(h,el=>['startSession','groupSchip'].includes(el.attribs?.['data-action'])).length;
+ App.DEFAULT_OPTIONS.actions.openPage.call(sheet,{},{dataset:{page:'6'}});html=tpl(await sheet._prepareContext({}));assert.equal(pageActions(html),0,'Regel aus: keine Knöpfe');
+ settings.houseRules={...settings.houseRules,sessionSchips:true};html=tpl(await sheet._prepareContext({}));assert.equal(pageActions(html),2,'SL: Sitzungsstart und Gruppen-Schip');
+ isGM=false;html=tpl(await sheet._prepareContext({}));assert.equal(pageActions(html),0,'Spieler: keine Knöpfe');isGM=true;
+ App.DEFAULT_OPTIONS.actions.openPage.call(sheet,{},{dataset:{page:'5'}});html=tpl(await sheet._prepareContext({}));assert(html.includes(own.DSA5HELPERS.HouseRules.boundAP.Page.Rule1.slice(0,40)));
+ settings.houseRules={woundCheck:true};
  App.DEFAULT_OPTIONS.actions.openPage.call(sheet,{},{dataset:{page:'1'}});
  isGM=false;html=tpl(await sheet._prepareContext({}));assert.equal(elements(html,el=>el.attribs?.role==='switch').length,0);assert.equal(elements(html,el=>el.attribs?.class==='dsa5h-hr-state active').length,1);
  await App.DEFAULT_OPTIONS.actions.toggleRule.call(sheet,{},{dataset:{ruleId:'woundCheck'}});assert.deepEqual(settings.houseRules,{woundCheck:true},'Spieler schalten nichts um');
@@ -1141,10 +1148,15 @@ test('Eigenes HUD: Reiter in der DSA-Leiste, oben Einstellungen/Hausregelbuch, d
  const ids=(actor,o)=>list(actor,o).map(e=>e.id);
  assert.deepEqual(ids(hero),['settings','houseRules'],'Einstellungen und Hausregelbuch immer, zuerst');
  const all=list(hero,{active:()=>true,maneuvers:()=>['stance','aim'],diceStats:()=>true,treatWounds:()=>({id:'x'})});
- assert.deepEqual(all.map(e=>e.id+':'+e.group),['settings:module','houseRules:module','diceStats:module','help:rules','woundCheck:rules','stance:rules','aim:rules','passiveDefense:rules']);
+ assert.deepEqual(all.map(e=>e.id+':'+e.group),['settings:module','houseRules:module','diceStats:module','help:rules','woundCheck:rules','stance:rules','aim:rules','boundAP:rules','passiveDefense:rules']);
  assert(all.find(e=>e.id==='passiveDefense').on,'passive Verteidigung: automatische Wahl markiert');
  assert(all.find(e=>e.id==='stance').on,'Haltung aktiv markiert');assert.equal(all.find(e=>e.id==='aim').badge,'1/3','Zielen mit Stand');
- assert.deepEqual(ids(hero,{active:()=>true,maneuvers:()=>['feint']}),['settings','houseRules','help','passiveDefense'],'ohne Heilkunde Wunden, ohne Haltung/Zielen');
+ assert.deepEqual(ids(hero,{active:()=>true,maneuvers:()=>['feint']}),['settings','houseRules','help','boundAP','passiveDefense'],'ohne Heilkunde Wunden, ohne Haltung/Zielen');
+ // Sitzungs-Schips (#70): Sitzungsstart und Gruppen-Schip nur für die SL (auch ohne Token), Bonus-Schip am Helden.
+ assert.deepEqual(ids(hero,{active:id=>id==='sessionSchips'}),['settings','houseRules'],'Spieler sehen keine Schip-Knöpfe');
+ assert.deepEqual(ids(hero,{active:id=>id==='sessionSchips',gm:()=>true}),['settings','houseRules','sessionStart','groupSchip','bonusSchip']);
+ assert.deepEqual(ids(null,{active:id=>id==='sessionSchips',gm:()=>true}),['settings','houseRules','sessionStart','groupSchip'],'ohne Token kein Bonus-Schip');
+ assert.deepEqual(ids({type:'npc'},{active:id=>id==='boundAP'}),['settings','houseRules'],'gebundene AP nur für Helden');
  assert.deepEqual(ids(null,{active:()=>true,diceStats:()=>true}),['settings','houseRules','diceStats'],'ohne Token keine Hausregel-Aktionen');
  assert.deepEqual(ids({type:'creature'},{active:()=>true}),['settings','houseRules','passiveDefense'],'Kreaturen nur mit der passiven Verteidigung (#56)');
  assert.equal(list(hero,{active:id=>id==='passiveDefense',defense:()=>'manual'})[2].on,false,'selbst würfeln = nicht markiert');
@@ -1453,7 +1465,7 @@ test('v13: unsupported modifier integrations stay inactive even with existing wo
  const saved=global.game;
  try {
   global.game={release:{generation:13},settings:{get:()=>({woundCheck:true,helpAction:true,maneuvers:true,passiveDefense:true})}};
-  assert.deepEqual(availableHouseRules().map(rule=>rule.id),['woundCheck','passiveDefense']);
+  assert.deepEqual(availableHouseRules().map(rule=>rule.id),['woundCheck','passiveDefense','boundAP','sessionSchips']);
   assert(isRuleActive('woundCheck'));assert(!isRuleActive('helpAction'));assert(!isRuleActive('maneuvers'));
   assert(isRuleActive('passiveDefense'),'passive Verteidigung läuft seit 0.6.3 auch unter DSA7');
   assert(!isRuleSupported('maneuvers'));
@@ -2048,3 +2060,45 @@ test('Fenster mit automatischer Höhe bleiben im Bildschirm (#108): Einstellunge
  assert.match(css,/\.dsa5-helpers-sheet \.dsa5h-god-pop \{[^}]*max-height: calc\(100dvh - 16px\);[^}]*overflow-y: auto;/);
  assert.match(css,/\.dsa5-helpers-wallet \{\s*max-height: calc\(100dvh - 16px\);/,'Geldbörse (#104) ebenso');
 });
+
+test('Hausregeln Sitzungs-Schips (#70) und Gebundene AP (#69): Rechenlogik, Texte, Einstiege', async () => {
+ const S=await import(dataUrl(read('scripts/house-rules/session-schips.js')));
+ // Sitzungsstart: 0 Schips → 1, wer welche hat, behält sie; ohne Obergrenze kein Schip.
+ assert.deepEqual(S.sessionPlan([{id:'a',value:0,max:3},{id:'b',value:2,max:3},{id:'c',value:0,max:0}]).map(h=>h.gain),[1,0,0]);
+ assert.deepEqual(S.parseGroupSchips('2/5'),{current:2,max:5});assert.deepEqual(S.parseGroupSchips(''),{current:0,max:0});
+ assert.deepEqual(S.heroSchips({id:'x',name:'Alrik',system:{status:{fatePoints:{value:'1',max:4}}}}),{id:'x',name:'Alrik',value:1,max:4});
+ const B=await import(dataUrl(read('scripts/house-rules/bound-ap.js')));
+ // Kalender wie der aventurische: 12 Monate à 30 Tage, dazu die Namenlosen Tage (5, Schalttage), Tag = 86400 s.
+ const months=[...Array(12)].map((_,i)=>({name:'M'+i,days:30})).concat([{name:'Namenlos',days:5}]);
+ const cal={months:{values:months},
+  timeToComponents(t){const day=Math.floor(t/86400);const year=Math.floor(day/365);let d=day%365,m=0;while(d>=months[m].days){d-=months[m].days;m++;}return {year,day:day%365,month:m,dayOfMonth:d,hour:0,minute:0,second:0,leapYear:false};},
+  componentsToTime(c){return ((c.year*365)+(c.day??0))*86400;}};
+ const at=(y,m,d)=>((y*365)+m*30+d)*86400;
+ assert.equal(B.addMonth(cal,at(1047,1,14)),at(1047,2,14),'15. Travia → 15. Boron (gleicher Tag, nächster Monat)');
+ assert.equal(B.addMonth(cal,at(1047,11,14)),at(1048,0,14),'Rahja → Praios des Folgejahrs, Namenlose Tage zählen nicht (im System ohne intercalary)');
+ assert.equal(B.addMonth(null,1000),1000+30*86400,'ohne Kalender 30 Tage');
+ assert.equal(B.loyaltyCost(3,[2,2,2,2]),6);assert.equal(B.loyaltyCost(0,[2]),0);
+ const entries=[
+  {id:'a',category:'companion',ap:20,lostAt:1,unlockAt:100,used:[{ap:5}]},
+  {id:'b',category:'companion',ap:10,lostAt:2,unlockAt:500,used:[]},
+  {id:'c',category:'item',ap:8,lostAt:3,unlockAt:50,used:[]}];
+ const sum=B.summary(entries,200);
+ assert.deepEqual(sum.companion,{bound:25,available:15,nextUnlock:500});assert.deepEqual(sum.item,{bound:8,available:8,nextUnlock:null});
+ assert.deepEqual(B.allocate(entries,'companion',12,200),[{id:'a',ap:12}],'nur freigegebene Verluste');
+ assert.equal(B.allocate(entries,'companion',16,200),null,'zu viel: nichts');
+ assert.deepEqual(B.allocate(entries,'companion',20,600),[{id:'a',ap:15},{id:'b',ap:5}],'älteste zuerst, auf mehrere verteilt');
+ assert.equal(B.allocate(entries,'item',8,10),null,'vor Ablauf der Frist nichts einsetzbar');
+ // Texte in beiden Sprachen, Buchseiten geladen, Einstiege im Modul-Bogen und im HUD.
+ const own=l=>JSON.parse(read(`lang/${l}.json`)).DSA5HELPERS;
+ for(const l of ['de','en']){const h=own(l).HouseRules;
+  for(const key of ['Title','Summary','SummaryLine','SheetLine','Open','Record','Use','Request','Chat','History','Page'])assert(h.boundAP[key],l+' boundAP.'+key);
+  for(const key of ['Title','Summary','Start','Bonus','Group','AskLogin','ChatTitle','Page'])assert(h.sessionSchips[key],l+' sessionSchips.'+key);
+  for(const key of [...read('templates/house-rules/bound-ap.hbs').matchAll(/boundAP\.Page\.(\w+)/g)].map(m=>m[1]))assert(h.boundAP.Page[key],l+' Seite '+key);
+  for(const key of [...read('templates/house-rules/session-schips.hbs').matchAll(/sessionSchips\.Page\.(\w+)/g)].map(m=>m[1]))assert(h.sessionSchips.Page[key],l+' Seite '+key);
+  assert(own(l).Hud.Short.boundAP&&own(l).Hud.Short.bonusSchip,l+' HUD-Kurznamen');}
+ const entry=read('scripts/dsa5-helpers.js');for(const p of ['bound-ap.hbs','session-schips.hbs'])assert(entry.includes('templates/house-rules/'+p),p+' wird geladen');
+ assert(/dsa5h\.boundAP/.test(read('templates/actors/parts/main.hbs')),'Zeile unter Erfahrung');
+ assert(read('scripts/sheets/dsa5-helpers-character-sheet.js').includes("dsa5hBonusSchip: this._bonusSchip"),'Bonus-Schip im Kopfmenü des Modul-Bogens');
+ assert(/data-action="startSession"/.test(read('templates/house-rules/session-schips.hbs'))&&read('scripts/apps/house-rules.js').includes('startSession:'),'Sitzungsstart auf der Buchseite');
+});
+

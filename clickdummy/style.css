@@ -3683,6 +3683,20 @@ button.fav-chip-roll {
   margin-top: 3px;
 }
 
+/* Hausregel Gebundene AP (#69): Zeile unter den AP (Modul: Abschnitt 7, .dsa5h-bound-row). */
+.dsa5h-bound-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 0 8px 8px;
+}
+
+.dsa5h-bound-row small {
+  flex: 1;
+  color: var(--muted);
+}
+
 /* Im Bearbeiten-Modus wirken alle 3 Erfahrungswerte editierbar; im Spielmodus reine Anzeige. */
 .sheet[data-mode="edit"] .xp-field {
   display: inline-block;
@@ -9179,6 +9193,13 @@ button.fav-chip-roll {
 .dsa5-helpers-house-rules .dsa5h-hr-section ol,
 .dsa5-helpers-house-rules .dsa5h-hr-section ul {
   margin: 4px 0;
+}
+
+.dsa5-helpers-house-rules .dsa5h-hr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
 }
 
 .dsa5-helpers-house-rules .dsa5h-hr-section li + li {

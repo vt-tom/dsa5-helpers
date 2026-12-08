@@ -106,6 +106,29 @@ const PAGES = {
       el("section", { class: "dsa5h-hr-section" }, [el("h3", {}, t(H + "Notes")), el("ul", {}, [1, 2, 3].map((n) => el("li", {}, t(P + "Note" + n))))]),
     ];
   },
+  // Gebundene AP (#69) und Sitzungs-Schips (#70): Gegenstücke zu bound-ap.hbs bzw. session-schips.hbs; die Knöpfe
+  // der Sitzungs-Schips (nur SL, aktive Regel) zeigt der Dummy, Abläufe gibt es nur in Foundry.
+  boundAP: () => {
+    const P = H + "boundAP.Page.";
+    return [
+      el("section", { class: "dsa5h-hr-section" }, [1, 2, 3].map((n) => el("p", {}, t(P + "Rule" + n)))),
+      el("section", { class: "dsa5h-hr-section" }, [el("h3", {}, t(H + "HowTo")), el("ol", {}, [1, 2, 3, 4].map((n) => el("li", {}, t(P + "Step" + n))))]),
+      el("section", { class: "dsa5h-hr-section" }, [el("h3", {}, t(H + "Notes")), el("ul", {}, [1, 2, 3].map((n) => el("li", {}, t(P + "Note" + n))))]),
+    ];
+  },
+  sessionSchips: () => {
+    const P = H + "sessionSchips.Page.";
+    const S = H + "sessionSchips.";
+    const actions = state.gm && state.active.sessionSchips ? el("div", { class: "dsa5h-hr-actions" }, [
+      el("button", { type: "button", title: "nur in Foundry" }, t(S + "Start")),
+      el("button", { type: "button", title: "nur in Foundry" }, t(S + "Group")),
+    ]) : null;
+    return [
+      el("section", { class: "dsa5h-hr-section" }, [el("p", {}, t(P + "Rule"))]),
+      el("section", { class: "dsa5h-hr-section" }, [el("h3", {}, t(H + "HowTo")), el("ol", {}, [1, 2, 3, 4].map((n) => el("li", {}, t(P + "Step" + n)))), actions]),
+      el("section", { class: "dsa5h-hr-section" }, [el("h3", {}, t(H + "Notes")), el("ul", {}, [1, 2].map((n) => el("li", {}, t(P + "Note" + n))))]),
+    ];
+  },
   woundCheck: () => {
     const P = H + "woundCheck.Page.";
     return [

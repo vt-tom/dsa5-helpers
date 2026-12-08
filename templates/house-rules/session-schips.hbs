@@ -1,0 +1,26 @@
+{{! Buchseite der Hausregel „Sitzungs-Schips“ (#70). Ablauf in scripts/house-rules/session-schips.js; Knöpfe nur für die SL bei aktiver Regel. }}
+<section class="dsa5h-hr-section">
+  <p>{{localize 'DSA5HELPERS.HouseRules.sessionSchips.Page.Rule'}}</p>
+</section>
+<section class="dsa5h-hr-section">
+  <h3>{{localize 'DSA5HELPERS.HouseRules.HowTo'}}</h3>
+  <ol>
+    <li>{{localize 'DSA5HELPERS.HouseRules.sessionSchips.Page.Step1'}}</li>
+    <li>{{localize 'DSA5HELPERS.HouseRules.sessionSchips.Page.Step2'}}</li>
+    <li>{{localize 'DSA5HELPERS.HouseRules.sessionSchips.Page.Step3'}}</li>
+    <li>{{localize 'DSA5HELPERS.HouseRules.sessionSchips.Page.Step4'}}</li>
+  </ol>
+  {{#if isGM}}{{#if rule.active}}
+  <div class="dsa5h-hr-actions">
+    <button type="button" data-action="startSession"><i class="fas fa-hourglass-start" inert></i> {{localize 'DSA5HELPERS.HouseRules.sessionSchips.Start'}}</button>
+    <button type="button" data-action="groupSchip"><i class="fas fa-people-group" inert></i> {{localize 'DSA5HELPERS.HouseRules.sessionSchips.Group'}}</button>
+  </div>
+  {{/if}}{{/if}}
+</section>
+<section class="dsa5h-hr-section">
+  <h3>{{localize 'DSA5HELPERS.HouseRules.Notes'}}</h3>
+  <ul>
+    <li>{{localize 'DSA5HELPERS.HouseRules.sessionSchips.Page.Note1'}}</li>
+    <li>{{localize 'DSA5HELPERS.HouseRules.sessionSchips.Page.Note2'}}</li>
+  </ul>
+</section>

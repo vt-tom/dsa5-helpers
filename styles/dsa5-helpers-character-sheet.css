@@ -4298,6 +4298,62 @@ body.theme-dark .dsa5-helpers-sheet:not([data-theme="dark"]) {
   gap: 6px;
 }
 
+/* Hausregeln Sitzungs-Schips (#70) und Gebundene AP (#69): Dialoge des Moduls (DialogV2). Dunkle Schrift auf dem
+   Pergament des Systems — sonst erbt der Text bei dunklem Foundry-Design dessen helle Farbe (live 2026-12-08). */
+.dsa5h-rule-dialog,
+.dsa5h-bound-form {
+  color: var(--color-text-dark-primary, #191813);
+}
+
+.dsa5h-session-list,
+.dsa5h-bound-summary,
+.dsa5h-bound-history {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 6px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dsa5h-session-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dsa5h-bound-history li {
+  display: flex;
+  flex-direction: column;
+}
+
+.dsa5h-bound-history small {
+  padding-left: 12px;
+}
+
+.dsa5h-bound-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dsa5h-bound-form label {
+  display: grid;
+  grid-template-columns: 11em 1fr;
+  align-items: center;
+  gap: 6px;
+}
+
+.dsa5h-bound-form fieldset {
+  display: flex;
+  gap: 6px;
+}
+
+.dsa5h-bound-note {
+  font-style: italic;
+}
+
 /* --- Fahrzeugbogen (#93) ---
    Gerüst wie Gruppenbogen (Rail, Kopf, linke Spalte, ein Inhaltsbereich); Seekampf, Besatzung, Ladung, Status und
    Beschreibung sind Vorlagen des Systems (.dsa5h-vehicle-system, Regeln oben bei den Systemvorlagen des Gruppenbogens). */
@@ -4793,6 +4849,20 @@ body.theme-dark .dsa5-helpers-sheet:not([data-theme="dark"]) {
   max-width: 100%;
   font: inherit;
   text-align: center;
+}
+
+/* Hausregel Gebundene AP (#69): Zeile unter den AP, Knopf öffnet Konto und Verlauf. */
+.dsa5-helpers-sheet .dsa5h-content .dsa5h-bound-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 0 8px 8px;
+}
+
+.dsa5-helpers-sheet .dsa5h-content .dsa5h-bound-row small {
+  flex: 1;
+  color: var(--muted);
 }
 
 /* ==========================================================================
@@ -10434,6 +10504,13 @@ body.theme-dark .application .dsa5h-maneuver-panel .dsa5h-maneuver-row.active { 
 .dsa5-helpers-house-rules .dsa5h-hr-section ol,
 .dsa5-helpers-house-rules .dsa5h-hr-section ul {
   margin: 4px 0;
+}
+
+.dsa5-helpers-house-rules .dsa5h-hr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
 }
 
 .dsa5-helpers-house-rules .dsa5h-hr-section li + li {
