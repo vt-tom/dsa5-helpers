@@ -21,6 +21,7 @@ nur die Abschnitte seiner eigenen Linie und die gemeinsamen 0.x-Versionen.
 
 - **[nur v14]** Moduleinstellungen „Heldenbogen“ und „Darstellung und Geräte“ ([#108](https://github.com/vt-tom/dsa5-helpers/issues/108)): Auf kleineren Bildschirmen (etwa am Tablet) ragte das Fenster unten über den Rand; die letzten Einstellungen und „Speichern“ waren nicht erreichbar, und das Fenster ließ sich weder scrollen noch in der Größe ändern. Es passt jetzt auf den Bildschirm, die Liste scrollt, „Speichern“ bleibt sichtbar, und die Größe lässt sich ändern.
 - **[nur v14]** Übersicht der Götterschips im Bogen: Bei vielen Göttern ragte sie über den Bildschirm hinaus; sie scrollt jetzt.
+- Probenfenster: Die Knöpfe unten („Wurf“, „Routine“, „Vergleichsprobe“, „SL-Willkür“) bauten sich beim Öffnen eine halbe Sekunde lang sichtbar um; sie stehen jetzt sofort an ihrem Platz.
 
 ## [8.1.1] — 2026-12-02 (Beta)
 
