@@ -7,7 +7,7 @@ Kennzeichnung: **[v13/v14]** gilt für Foundry v13 und v14, **[nur v14]** bzw. *
 Ab 7.0.0/8.0.0 gibt es getrennte Linien: **8.x für Foundry v14**, **7.x für Foundry v13**. Das installierte Modul zeigt
 nur die Abschnitte seiner eigenen Linie und die gemeinsamen 0.x-Versionen.
 
-## [7.0.3] — unveröffentlicht
+## [7.0.3] — 2026-12-18
 
 Fehlerkorrekturen aus 8.1.2 für Foundry v13.
 
@@ -327,7 +327,7 @@ Erste Version, installierbar über die Manifest-URL.
 - **[v13/v14]** Deutsch und Englisch.
 
 [8.0.0]: https://github.com/vt-tom/dsa5-helpers/compare/v0.6.3...v8.0.0
-[7.0.3]: https://github.com/vt-tom/dsa5-helpers/compare/v7.0.2...v13
+[7.0.3]: https://github.com/vt-tom/dsa5-helpers/compare/v7.0.2...v7.0.3
 [7.0.2]: https://github.com/vt-tom/dsa5-helpers/compare/v7.0.1...v7.0.2
 [7.0.1]: https://github.com/vt-tom/dsa5-helpers/compare/v7.0.0...v7.0.1
 [7.0.0]: https://github.com/vt-tom/dsa5-helpers/compare/v13-0.6.3...v7.0.0
