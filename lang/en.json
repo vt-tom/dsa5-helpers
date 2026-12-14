@@ -118,6 +118,7 @@
     "ConditionLevel": "Level {value} of {max}",
     "FatePointSet": "Set fate points to {value} ({current} of {max} available)",
     "GodSchips": "Divine schips",
+    "GroupSchipsLabel": "Group schips: {current} of {max} available (managed by the GM)",
     "Languages": "Languages",
     "Scripts": "Scripts",
     "LevelOf": "Level {level}",

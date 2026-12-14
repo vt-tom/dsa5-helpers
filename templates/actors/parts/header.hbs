@@ -43,6 +43,11 @@
             {{#if dsa5h.godSchips.length}}
             <button type="button" class="dsa5h-god-more" data-action="dsa5hGodOverview" aria-haspopup="dialog" aria-expanded="false" hidden></button>
             {{/if}}
+            {{!-- Gruppen-Schips (#109) wie im Systembogen: hinter eigenen und Götterschips, nur zur Ansicht (verwaltet die
+                  Spielleitung im Gruppenbogen bzw. Spielleitermenü). --}}
+            {{#if dsa5h.groupSchips}}
+            <span class="dsa5h-group-schips" role="img" data-tooltip="{{localize 'DSA5HELPERS.GroupSchipsLabel' current=dsa5h.groupSchips.current max=dsa5h.groupSchips.max}}" aria-label="{{localize 'DSA5HELPERS.GroupSchipsLabel' current=dsa5h.groupSchips.current max=dsa5h.groupSchips.max}}">{{#each dsa5h.groupSchips.schips as |item|}}<span class="dsa5h-fatepoint {{item.cssClass}}"></span>{{/each}}<small class="dsa5h-group-schips-count">{{dsa5h.groupSchips.current}}/{{dsa5h.groupSchips.max}}</small></span>
+            {{/if}}
           </div>
         </div>
 

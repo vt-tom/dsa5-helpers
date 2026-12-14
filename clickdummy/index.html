@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DSA5-Helpers · Heldenbogen Click-Dummy</title>
-<link rel="stylesheet" href="style.css?v=287">
+<link rel="stylesheet" href="style.css?v=288">
 </head>
 <body>
 
@@ -54,6 +54,8 @@
   <button type="button" id="tooltipToggle" aria-pressed="true">Tooltips an (Benutzer)</button>
   <!-- Issue #89, Götterschips Variante C (2026-11-16), Testdaten: Anzahl der Götter; siehe fatePointsRow()/fitGodSchips(). -->
   <fieldset data-group="godschips"><legend>Götterschips</legend><button type="button" data-v="0" aria-pressed="true">Keine</button><button type="button" data-v="3" aria-pressed="false">3 Götter</button><button type="button" data-v="7" aria-pressed="false">7 Götter (zu breit)</button></fieldset>
+  <!-- #109, Gruppen-Schips wie im Systembogen: System-Einstellung „aktuell/max“ der Spielleitung; siehe appendGroupSchips(). -->
+  <fieldset data-group="groupschips"><legend>Gruppen-Schips</legend><button type="button" data-v="0/0" aria-pressed="true">Keine</button><button type="button" data-v="2/3" aria-pressed="false">2 von 3</button><button type="button" data-v="4/6" aria-pressed="false">4 von 6</button></fieldset>
   <!-- #107: Berechtigungsstufe des Betrachters (Foundry: Besitzer / Beobachter / Eingeschränkt) und Hinweisleiste „Nur Ansicht“ (Option); siehe applyPermission(). -->
   <fieldset data-group="perm"><legend>Berechtigung</legend><button type="button" data-v="owner" aria-pressed="true">Besitzer</button><button type="button" data-v="observer" aria-pressed="false">Beobachter</button><button type="button" data-v="limited" aria-pressed="false">Eingeschränkt</button></fieldset>
   <fieldset data-group="permnotice"><legend>Hinweisleiste Beobachter</legend><button type="button" data-v="on" aria-pressed="true">An</button><button type="button" data-v="off" aria-pressed="false">Aus</button></fieldset>
@@ -172,7 +174,7 @@
 <script src="preview-062.js?v=13"></script>
 <script src="hud-preview.js?v=2" defer></script>
 <script src="item-tooltips.js?v=5" defer></script>
-<script src="script.js?v=194"></script>
+<script src="script.js?v=195"></script>
 <script type="module" src="dice-stats.js?v=7"></script>
 <script type="module" src="house-rules.js?v=8"></script>
 <script type="module" src="wallet.js?v=1"></script>

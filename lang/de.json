@@ -118,6 +118,7 @@
     "ConditionLevel": "Stufe {value} von {max}",
     "FatePointSet": "Schicksalspunkte auf {value} setzen ({current} von {max} verfügbar)",
     "GodSchips": "Götterschips",
+    "GroupSchipsLabel": "Gruppen-Schips: {current} von {max} verfügbar (verwaltet die Spielleitung)",
     "Languages": "Sprachen",
     "Scripts": "Schriften",
     "LevelOf": "Stufe {level}",

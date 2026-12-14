@@ -5,6 +5,8 @@ const DUMMY_V13 = new URLSearchParams(location.search).get("foundry") === "13";
 // die hinteren Götter hinter „+n“; Überfahren (Desktop) bzw. Antippen zeigt die Übersicht aller Götter (fitGodSchips()).
 // Bilder sind Stellvertreter (System-Schip eingefärbt), im Modul bringt „Götter Aventuriens 2“ eigene mit.
 let GOD_COUNT = 0;
+// Gruppen-Schips (#109): System-Einstellung „aktuell/max“, die die Spielleitung verwaltet; 0/0 = nicht genutzt.
+let GROUP_SCHIPS = { current: 0, max: 0 };
 const ALL_GODS = [
   { name: "Praios", hue: 10, value: 2, current: 1 },
   { name: "Rondra", hue: 300, value: 1, current: 1 },
@@ -3463,7 +3465,7 @@ function fatePointsRow() {
     });
     wrap.appendChild(btn);
   }
-  if (!GOD_COUNT) return wrap;
+  if (!GOD_COUNT) return appendGroupSchips(wrap);
   // Je Gott ein Symbol mit „verfügbar/gesamt“; Klick gibt einen aus, Rechtsklick stellt einen wieder her.
   GODS().forEach((g) => {
     const label = `${g.name}-Schips: ${g.current} von ${g.value}. Klick gibt einen aus, Rechtsklick stellt einen wieder her`;
@@ -3483,6 +3485,23 @@ function fatePointsRow() {
   const ro = new ResizeObserver(() => fitGodSchips(wrap));
   ro.observe(wrap);
   godObservers.push([wrap, ro]);
+  return appendGroupSchips(wrap);
+}
+
+// Gruppen-Schips (#109) wie im Systembogen: hinter den eigenen und den Götterschips, nur zur Ansicht (verwaltet von der
+// Spielleitung), durch einen feinen Strich abgesetzt. Ohne Gruppen-Schips in der Welt (max 0) entfällt die Gruppe.
+function appendGroupSchips(wrap) {
+  const { current, max } = GROUP_SCHIPS;
+  if (!max) return wrap;
+  const label = `Gruppen-Schips: ${current} von ${max} verfügbar (verwaltet die Spielleitung)`;
+  const group = el("span", { class: "group-schips", role: "img", title: label, "aria-label": label });
+  for (let i = 0; i < max; i++) {
+    group.appendChild(el("img", { src: `../../../systems/dsa5/icons/${i < current ? "schip" : "gray_schip"}.webp`, alt: "", class: i < current ? "" : "dim" }));
+  }
+  group.appendChild(el("small", { class: "group-schips-count" }, `${current}/${max}`));
+  wrap.appendChild(group);
+  // Ohne Götter misst fitGodSchips() nicht von selbst: hier einmal einpassen (kompakt bei Platzmangel).
+  if (!GOD_COUNT) requestAnimationFrame(() => fitGodSchips(wrap));
   return wrap;
 }
 
@@ -3500,9 +3519,14 @@ function fitGodSchips(wrap) {
   if (!wrap.isConnected) return;
   const gods = [...wrap.querySelectorAll(".god-count")];
   const more = wrap.querySelector(".god-more");
-  gods.forEach((b) => { b.hidden = false; });
-  more.hidden = true;
   const over = () => wrap.scrollWidth > wrap.clientWidth + 1;
+  // Gruppen-Schips (#109): bei Platzmangel zuerst ein Symbol mit „aktuell/max“, erst danach Götter hinter „+n“.
+  const group = wrap.querySelector(".group-schips");
+  gods.forEach((b) => { b.hidden = false; });
+  if (more) more.hidden = true;
+  group?.classList.remove("compact");
+  if (group && over()) group.classList.add("compact");
+  if (!more) return;
   let hidden = 0;
   while (over() && hidden < gods.length) {
     gods[gods.length - 1 - hidden].hidden = true;
@@ -4112,6 +4136,15 @@ function setMode(mode) {
 
 function initGodVariant() {
   document.addEventListener("click", (e) => {
+    const g = e.target.closest?.('fieldset[data-group="groupschips"] button[data-v]');
+    if (g) {
+      const [current, max] = g.dataset.v.split("/").map(Number);
+      GROUP_SCHIPS = { current, max };
+      g.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === g)));
+      renderHeader();
+      renderContent();
+      return;
+    }
     const b = e.target.closest?.('fieldset[data-group="godschips"] button[data-v]');
     if (!b) return;
     GOD_COUNT = Number(b.dataset.v) || 0;

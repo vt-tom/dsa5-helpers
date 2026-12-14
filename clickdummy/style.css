@@ -861,6 +861,41 @@ button {
   outline: 2px solid #e0c080;
 }
 
+/* Gruppen-Schips (#109, appendGroupSchips()): wie im Systembogen hinter den eigenen und den Götterschips, nur zur
+   Ansicht; ein feiner Strich setzt sie ab. Gleicher Abstand wie die Knöpfe (3px Polster um das 23px-Bild). */
+.group-schips {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  margin-left: 3px;
+  padding-left: 3px;
+  border-left: 1px solid rgba(224,192,128,.45);
+  cursor: help;
+}
+
+.group-schips img {
+  box-sizing: content-box;
+  padding: 3px;
+  margin: -3px 0;
+}
+
+/* Zu wenig Platz (fitGodSchips()): ein Symbol mit „aktuell/max“, erst danach verschwinden Götter hinter „+n“. */
+.group-schips-count {
+  display: none;
+  padding-right: 3px;
+  color: #f4e8d6;
+  font-size: var(--fs-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.group-schips.compact .group-schips-count {
+  display: inline;
+}
+
+.group-schips.compact img:not(:first-child) {
+  display: none;
+}
+
 .god-pop {
   position: fixed;
   z-index: 1000;

@@ -16,6 +16,7 @@ nur die Abschnitte seiner eigenen Linie und die gemeinsamen 0.x-Versionen.
 - Probenfenster: Die Knöpfe unten („Wurf“, „Routine“, „Vergleichsprobe“, „SL-Willkür“) bauten sich beim Öffnen eine halbe Sekunde lang sichtbar um; sie stehen jetzt sofort an ihrem Platz.
 - **[nur v14]** Herausgelöster Bogen ([#111](https://github.com/vt-tom/dsa5-helpers/issues/111)): Ging das neue Fenster beim Herauslösen zu schmal auf (gemeldet mit Brave), lag die Reiterleiste rechts außerhalb und erschien erst nach dem Größerziehen. Das Fenster wird jetzt passend verbreitert; lässt der Browser das nicht zu, wird der Bogen schmaler.
 - **[nur v14]** Knopfleiste oben am Bogen ([#112](https://github.com/vt-tom/dsa5-helpers/issues/112)): In Firefox war das ✕ zum Schließen rechts abgeschnitten; die Leiste ist jetzt in allen Browsern gleich breit.
+- **[nur v14]** Gruppen-Schips im Heldenbogen ([#109](https://github.com/vt-tom/dsa5-helpers/issues/109)): Hat die Spielleitung Gruppen-Schips vergeben, zeigt der Kopf sie jetzt wie der Systembogen hinter den eigenen Schips und den Götterschips, nur zur Ansicht. Wo es eng ist (Titelblatt, Smartphone), stehen sie als ein Symbol mit „verfügbar/gesamt“.
 
 ## [8.1.1] — 2026-12-02 (Beta)
 
