@@ -1258,6 +1258,40 @@ body.theme-dark .dsa5-helpers-sheet:not([data-theme="dark"]) {
   outline: 2px solid #e0c080;
 }
 
+/* Gruppen-Schips (#109) wie im Systembogen: hinter eigenen und Götterschips, nur zur Ansicht; ein feiner Strich setzt
+   sie ab. Die Symbole nutzen .dsa5h-fatepoint (Bild, Abblendung, Maße), sind hier aber keine Knöpfe. */
+.dsa5-helpers-sheet .dsa5h-group-schips {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  margin-left: 3px;
+  padding-left: 3px;
+  border-left: 1px solid rgba(224, 192, 128, .45);
+}
+
+.dsa5-helpers-sheet .dsa5h-group-schips .dsa5h-fatepoint {
+  display: inline-block;
+  cursor: help;
+}
+
+/* Zu wenig Platz (fitGodSchips, nachdem die Götter hinter „+n“ verschwunden sind): ein Symbol mit „aktuell/max“ wie bei
+   den Götterschips. Voll, solange noch einer verfügbar ist. */
+.dsa5-helpers-sheet .dsa5h-group-schips-count {
+  display: none;
+  padding-right: 3px;
+  color: #f4e8d6;
+  font-size: var(--fs-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.dsa5-helpers-sheet .dsa5h-group-schips.compact .dsa5h-group-schips-count {
+  display: inline;
+}
+
+.dsa5-helpers-sheet .dsa5h-group-schips.compact .dsa5h-fatepoint:not(:first-child) {
+  display: none;
+}
+
 .dsa5-helpers-sheet .dsa5h-god-pop {
   position: fixed;
   inset: auto;

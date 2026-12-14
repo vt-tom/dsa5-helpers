@@ -77,6 +77,11 @@ body.embedded .device { width: 100vw; height: 100vh; border-radius: 0; box-shado
 .schips button { display: inline-flex; align-items: center; gap: 2px; padding: 0; border: 0; background: none; color: inherit; font-size: 12px; cursor: pointer; }
 .schips button[hidden] { display: none; }
 .schips .god-more { min-width: 30px; height: 22px; padding: 0 6px; border: 1px solid rgba(224, 192, 128, .55); border-radius: 11px; font-weight: 700; }
+/* Gruppen-Schips (#109) wie im Systembogen: hinter eigenen und Götterschips, nur zur Ansicht, feiner Strich davor. */
+.schips .group-schips { display: inline-flex; gap: 4px; padding-left: 4px; border-left: 1px solid rgba(224, 192, 128, .45); }
+.schips .group-schips small { display: none; }
+.schips .group-schips.compact small { display: inline; }
+.schips .group-schips.compact img:not(:first-child) { display: none; }
 .pop .god-row { display: flex; align-items: center; gap: 8px; min-height: 48px; border-top: 1px solid var(--line); }
 .pop .god-row img { width: 24px; height: 24px; }
 .pop .god-row img.used { opacity: .4; }
@@ -252,6 +257,7 @@ body.embedded .device { width: 100vw; height: 100vh; border-radius: 0; box-shado
 <div class="switch">
   <fieldset data-group="device"><legend>Gerät</legend><button data-v="phone" aria-pressed="true">Smartphone</button><button data-v="tablet">Tablet</button></fieldset>
   <fieldset data-group="godschips"><legend>Götterschips</legend><button data-v="0" aria-pressed="true">Keine</button><button data-v="3">3 Götter</button><button data-v="7">7 Götter (zu breit)</button></fieldset>
+  <fieldset data-group="groupschips"><legend>Gruppen-Schips</legend><button data-v="0/0" aria-pressed="true">Keine</button><button data-v="2/3">2 von 3</button><button data-v="4/6">4 von 6</button></fieldset>
 </div>
 <p class="note">Heldenbogen im Stand von 0.6.3. Tippen auf eine Zeile, Karte oder einen Würfel würfelt, langes Drücken öffnet das Blatt des Eintrags (am Tablet auch ein Tipp auf den Namen). Am Smartphone klappt der Kopf beim Scrollen ein. Kugel antippen ändert LeP/AsP/KaP, die KS-Kugel an den AsP öffnet die Kraftspeicher, ein Tipp auf die Anzahl ändert die Menge (Ausrüstung). Probendialog und Wurfergebnis: Menü › Fenster &amp; Dialoge.</p>
 <div id="stage"></div>
@@ -294,7 +300,7 @@ const MONEY = { d: 3, s: 14, h: 6, k: 2 };
 const MONEY_NAMES = { d: 'Dukaten', s: 'Silbertaler', h: 'Heller', k: 'Kreuzer' };
 const EXTRA = [{ name: 'Marawedi', qty: 14 }, { name: 'Oreal', qty: 3 }];
 let walletConfirm = null;
-const state = { godschips: '0', device: 'phone', tab: 'cover', group: 'Körper', collapsed: false, pop: null, extOpen: new Set(), pq: '', pf: 'all', pg: true, pv: 'tiles' };
+const state = { godschips: '0', groupschips: '0/0', device: 'phone', tab: 'cover', group: 'Körper', collapsed: false, pop: null, extOpen: new Set(), pq: '', pf: 'all', pg: true, pv: 'tiles' };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const panel = (title, inner, small = '') => `<section class="panel"><h3>${title}${small ? `<small>${small}</small>` : ''}</h3>${inner}</section>`;
 const probe = p => `<span class="probe">${p.split('/').map(k => `<span style="background-image:url('${DIE(k)}')">${k}</span>`).join('')}</span>`;
@@ -387,11 +393,16 @@ const ALL_GODS = [{ name: 'Praios', hue: 10, value: 2, current: 1 }, { name: 'Ro
 const GODS = () => ALL_GODS.slice(0, Number(state.godschips) || 0);
 const godImg = (g, full) => `<img src="${SYS}/icons/schip.webp" alt="" class="${full ? '' : 'used'}" style="filter:hue-rotate(${g.hue}deg) saturate(1.8)${full ? '' : ' grayscale(1)'}">`;
 const ownSchips = () => [0, 1, 2].map(i => `<img src="${SYS}/icons/schip.webp" alt="" class="${i > 1 ? 'used' : ''}">`).join('');
-const schips = () => `<span class="schips">${ownSchips()}${GODS().map((g, gi) => `<button type="button" data-god-count="${gi}" aria-label="${g.name}-Schips ${g.current} von ${g.value}, tippen gibt einen aus, lange drücken stellt einen wieder her">${godImg(g, g.current > 0)}<small>${g.current}/${g.value}</small></button>`).join('')}${GODS().length ? `<button type="button" class="god-more" data-gods hidden aria-haspopup="dialog" aria-expanded="${state.pop?.kind === 'gods'}"></button>` : ''}</span>`;
+// Gruppen-Schips (#109): System-Einstellung „aktuell/max“ der Spielleitung (state.groupschips), nur zur Ansicht.
+const groupSchips = () => { const [cur, max] = state.groupschips.split('/').map(Number); if (!max) return ''; const label = `Gruppen-Schips: ${cur} von ${max} verfügbar (verwaltet die Spielleitung)`; return `<span class="group-schips" role="img" aria-label="${label}" title="${label}">${Array.from({ length: max }, (_, i) => `<img src="${SYS}/icons/schip.webp" alt="" class="${i < cur ? '' : 'used'}">`).join('')}<small>${cur}/${max}</small></span>`; };
+const schips = () => `<span class="schips">${ownSchips()}${GODS().map((g, gi) => `<button type="button" data-god-count="${gi}" aria-label="${g.name}-Schips ${g.current} von ${g.value}, tippen gibt einen aus, lange drücken stellt einen wieder her">${godImg(g, g.current > 0)}<small>${g.current}/${g.value}</small></button>`).join('')}${GODS().length ? `<button type="button" class="god-more" data-gods hidden aria-haspopup="dialog" aria-expanded="${state.pop?.kind === 'gods'}"></button>` : ''}${groupSchips()}</span>`;
 // Zu breit: hintere Götter ausblenden, „+n“ zeigt wie viele (eigene Schips bleiben). Modul: Messung nach dem Rendern.
 function fitGods() {
   document.querySelectorAll('.device .schips').forEach(row => {
     const gods = [...row.querySelectorAll('[data-god-count]')], more = row.querySelector('.god-more');
+    // Gruppen-Schips (#109): bei Platzmangel zuerst ein Symbol mit „aktuell/max“, erst danach Götter hinter „+n“.
+    const group = row.querySelector('.group-schips');
+    if (group && row.scrollWidth > row.clientWidth + 1) group.classList.add('compact');
     if (!more) return;
     let hidden = 0;
     while (row.scrollWidth > row.clientWidth + 1 && hidden < gods.length) {

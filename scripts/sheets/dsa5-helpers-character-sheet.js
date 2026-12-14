@@ -463,6 +463,9 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
       statusTiles: phone ? ['inpain', 'encumbered'].map(id => ({ id, value: (context.conditions ?? []).find(c => c.descriptor === id)?.value ?? 0 })) : [],
       currentTab: this._currentTab,
       godSchips: groupGodSchips(prepare.extraSchips, this.actor),
+      // Gruppen-Schips (#109) wie im Systembogen (schipspart.hbs): System-Einstellung dsa5.groupschips „aktuell/max“,
+      // nur zur Ansicht; nur am Heldenbogen, ohne Gruppen-Schips in der Welt (max 0) leer.
+      groupSchips: this.actor.type === 'character' ? groupSchipsView(prepare.groupschips) : null,
       money: this._moneyPanel(prepare),
       // Kopf „Wappenbanner“ (2026-10-19): Bannerbild und Porträtform je Held als Actor-Flags.
       // Pfad CSS-sicher (#87): Apostroph im Dateinamen ließ das Banner leer.
@@ -1317,13 +1320,16 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
     this._godObserver?.disconnect();
     const row = this.element?.querySelector('.dsa5h-fate-points');
     const more = row?.querySelector('.dsa5h-god-more');
+    // Gruppen-Schips (#109) werden mit eingepasst (fitGodSchips), auch ohne Götter.
+    if (more || row?.querySelector('.dsa5h-group-schips')) {
+      fitGodSchips(row);
+      this._godObserver = new ResizeObserver(() => fitGodSchips(row));
+      this._godObserver.observe(row);
+    }
     if (!more) {
       if (godOverviewOpenFor(this)) closeGodOverview();
       return;
     }
-    fitGodSchips(row);
-    this._godObserver = new ResizeObserver(() => fitGodSchips(row));
-    this._godObserver.observe(row);
     if (godOverviewOpenFor(this)) renderGodOverview(this);
     more.addEventListener('mouseenter', () => {
       if (globalThis.matchMedia?.('(hover: hover)').matches && !godOverviewOpenFor(this)) openGodOverview(this, more, false);
@@ -2166,3 +2172,9 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
 }
 // Anonyme Klasse beibehalten: bestehende Akteure speichern die Bogen-ID dsa5-helpers.
 export const Dsa5HelpersCharacterSheet = createCharacterSheet();
+
+/** Gruppen-Schips (#109) aus prepare.groupschips des Systems: Symbole samt „aktuell/max“ für Kopf und Beschriftung. */
+function groupSchipsView(schips = []) {
+  if (!Array.isArray(schips) || !schips.length) return null;
+  return { schips, current: schips.filter(entry => entry.cssClass === 'fullSchip').length, max: schips.length };
+}

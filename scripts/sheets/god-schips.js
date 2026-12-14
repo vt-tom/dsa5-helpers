@@ -51,17 +51,24 @@ export function fitGodSchips(row) {
   if (!row?.isConnected) return;
   const gods = [...row.querySelectorAll('.dsa5h-god-schip')];
   const more = row.querySelector('.dsa5h-god-more');
-  if (!more) return;
+  // Gruppen-Schips (#109): reicht der Platz nicht, zuerst ein Symbol mit „aktuell/max“ statt aller Symbole, erst danach
+  // verschwinden Götter hinter „+n“.
+  const group = row.querySelector('.dsa5h-group-schips');
+  const tooWide = () => row.scrollWidth > row.clientWidth + 1;
   gods.forEach(button => { button.hidden = false; });
-  more.hidden = true;
-  let hidden = 0;
-  while (row.scrollWidth > row.clientWidth + 1 && hidden < gods.length) {
-    gods[gods.length - 1 - hidden].hidden = true;
-    hidden += 1;
-    more.hidden = false;
-    more.textContent = `+${hidden}`;
+  if (more) more.hidden = true;
+  group?.classList.remove('compact');
+  if (group && tooWide()) group.classList.add('compact');
+  if (more) {
+    let hidden = 0;
+    while (tooWide() && hidden < gods.length) {
+      gods[gods.length - 1 - hidden].hidden = true;
+      hidden += 1;
+      more.hidden = false;
+      more.textContent = `+${hidden}`;
+    }
+    more.setAttribute('aria-label', game.i18n.format('DSA5HELPERS.GodSchipsMore', { count: hidden }));
   }
-  more.setAttribute('aria-label', game.i18n.format('DSA5HELPERS.GodSchipsMore', { count: hidden }));
 }
 
 let overview = null;
