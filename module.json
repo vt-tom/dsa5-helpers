@@ -28,7 +28,7 @@
         "type": "system",
         "compatibility": {
           "minimum": "8.1.5",
-          "verified": "8.2.3"
+          "verified": "8.2.7"
         }
       }
     ]
