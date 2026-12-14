@@ -182,9 +182,10 @@
   gap: 0 !important;
 }
 
-/* --button-size fest: Foundrys Symbolknöpfe nehmen sie als Mindestbreite (24px, so sah die Plakette immer aus); der
+/* --button-size fest: Foundrys Symbolknöpfe nehmen sie als Flex-Basis (24px, so sah die Plakette immer aus); der
    DSA5-8.2-Skin „Aventurisch“ setzt sie auf 22px und machte die Plakette schmaler. --button-text-color fest, weil
-   „Drachenleder“ die Symbole sonst bronze färbt. */
+   „Drachenleder“ die Symbole sonst bronze färbt. Breite = Flex-Basis (Issue #112): Mit width 22px bei Basis 24px
+   rechnete Firefox die Plakette je Knopf 2px zu schmal (Chrome nicht), ihr overflow:hidden schnitt das ✕ ab. */
 .dsa5-helpers-sheet .window-header .header-control {
   --button-size: 24px;
   --button-text-color: var(--headink);
@@ -192,7 +193,7 @@
   border-radius: 4px;
   opacity: 1;
   background-color: var(--button-background-color, transparent);
-  width: 22px !important;
+  width: var(--button-size) !important;
   height: 20px !important;
   min-height: 0 !important;
   padding: 0 !important;
