@@ -20,6 +20,10 @@ nur die Abschnitte seiner eigenen Linie und die gemeinsamen 0.x-Versionen.
 Erste stabile Version der Linie 8.1 für **Foundry v14**. Sie enthält alles aus den Betas 8.1.0 und 8.1.1; wer von 8.0.3
 kommt, findet die Neuerungen in deren Abschnitten unten.
 
+### Geändert
+
+- **[nur v14]** Mit DSA5 8.2.7 geprüft.
+
 ### Behoben
 
 - **[nur v14]** Moduleinstellungen „Heldenbogen“ und „Darstellung und Geräte“ ([#108](https://github.com/vt-tom/dsa5-helpers/issues/108)): Auf kleineren Bildschirmen (etwa am Tablet) ragte das Fenster unten über den Rand; die letzten Einstellungen und „Speichern“ waren nicht erreichbar, und das Fenster ließ sich weder scrollen noch in der Größe ändern. Es passt jetzt auf den Bildschirm, die Liste scrollt, „Speichern“ bleibt sichtbar, und die Größe lässt sich ändern.

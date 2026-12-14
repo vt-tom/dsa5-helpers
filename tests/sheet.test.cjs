@@ -1243,7 +1243,9 @@ test('#47: real armory display data, capability gate, independent edit controls 
   for(const key of keys)actor.system.status.energyZones[key]={value:0,max:0,failed:false,resistPenalty:0};
   const stored=JSON.stringify(actor.system.status.energyZones);
   ctx=await sheet._prepareContext({});
-  assert.equal(ctx.dsa5h.body.zones[0].energy.value,2,'first-use display matches the real zone editor');
+  // Erstgebrauch: genau die Werte von Rüstkammer II (bis 8.2.5 volle Zone, ab 8.2.6 der gespeicherte Wert).
+  const {default:RealZones}=await import(require('node:url').pathToFileURL(path.join(dataRoot,'modules/dsa5-armory2/modules/energyzones.js')).href);
+  assert.equal(ctx.dsa5h.body.zones[0].energy.value,RealZones.getZoneDisplayData(actor).head.value,'first-use display matches the real zone editor');
   assert.equal(ctx.dsa5h.body.zones[0].energy.max,3,'capacity is provided by Rüstkammer II, not the stored zero');
   assert.equal(JSON.stringify(actor.system.status.energyZones),stored,'display never initializes or saves actor fields');
   actor.system.status.energyZones.head.value=1;
@@ -1865,7 +1867,7 @@ test('Tooltips im Bogen (#52): Karte des Systems an Namen und Zuständen, Einste
  assert(/scope: 'user'/.test(js)&&/default: false/.test(js),'Benutzer-Einstellung, Standard aus (Opt-in)');
  assert(js.includes("game.settings.get(MODULE_ID, TOOLTIP_SETTING)"),'zur Laufzeit geprüft (sofort, ohne Neuladen)');
  assert(js.includes('GlobalToolTipHandler')&&(js.match(/innerHTML\s*=/g)||[]).length===1&&js.includes('enrichHTML')&&js.includes('appendDetails'),'Karte des Systems; Regel und Beschreibung nur aus den Daten des Items, bereinigt');
- if(fs.existsSync(systemBundle)){const b=fs.readFileSync(systemBundle,'utf8');assert(b.includes('GlobalToolTipHandler:pa')||/GlobalToolTipHandler:\w+/.test(b),'Systemvertrag: dsa5.apps.GlobalToolTipHandler');assert(b.includes('static async handleTooltip(e,t)'),'Systemvertrag: handleTooltip(event, actor)');}
+ if(fs.existsSync(systemBundle)){const b=fs.readFileSync(systemBundle,'utf8');assert(b.includes('GlobalToolTipHandler:pa')||/GlobalToolTipHandler:[\w$]+/.test(b),'Systemvertrag: dsa5.apps.GlobalToolTipHandler');assert(b.includes('static async handleTooltip(e,t)'),'Systemvertrag: handleTooltip(event, actor)');}
  for(const p of ['scripts/sheets/dsa5-helpers-character-sheet.js','scripts/sheets/dsa5-helpers-group-sheet.js'])assert(read(p).includes('bindItemTooltips(this);'),p);
  assert(js.includes("SKILLdescr")&&js.includes("Combatskilldescr")&&js.includes("querySelector('.dsa-item-card')"),'Talent-Beschreibung aus der Übersetzung des Systems, Zusatz innerhalb der Karte');
  const {SHEET_SETTINGS,DISPLAY_SETTINGS}=await import(dataUrl(read('scripts/apps/sheet-settings.js')));
