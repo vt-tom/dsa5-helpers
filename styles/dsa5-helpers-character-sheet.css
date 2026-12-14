@@ -253,6 +253,12 @@
   filter: none;
 }
 
+/* Dunkles Modul-Design: Das schwarze Symbol verschwand auf dem dunklen Grund (8.1.2), daher hell. */
+.dsa5-helpers-sheet[data-theme="dark"] > .window-resize-handle {
+  filter: invert(1);
+  opacity: .7;
+}
+
 .dsa5-helpers-sheet > .window-resize-handle::before {
   content: none;
 }

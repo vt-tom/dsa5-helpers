@@ -16,6 +16,7 @@ Fehlerkorrekturen aus 8.1.2 für Foundry v13.
 - **[v13/v14]** Gruppen-Schips im Heldenbogen ([#109](https://github.com/vt-tom/dsa5-helpers/issues/109)): Hat die Spielleitung Gruppen-Schips vergeben, zeigt der Kopf sie jetzt wie der Systembogen hinter den eigenen Schips, nur zur Ansicht. Wo es eng ist (Titelblatt), stehen sie als ein Symbol mit „verfügbar/gesamt“.
 - **[v13/v14]** Knopfleiste oben am Bogen ([#112](https://github.com/vt-tom/dsa5-helpers/issues/112)): In Firefox war das ✕ zum Schließen rechts abgeschnitten; die Leiste ist jetzt in allen Browsern gleich breit.
 - **[v13/v14]** Probenfenster: Die Knöpfe unten („Wurf“, „Routine“, „Vergleichsprobe“, „SL-Willkür“) bauten sich beim Öffnen eine halbe Sekunde lang sichtbar um; sie stehen jetzt sofort an ihrem Platz.
+- **[v13/v14]** Größe ändern im dunklen Bogen: Der Griff unten rechts war schwarz auf dunklem Grund und dadurch unsichtbar; im dunklen Modul-Design ist er jetzt hell.
 
 ## [7.0.2] — 2026-11-19
 
