@@ -20,6 +20,7 @@ kommt, findet die Neuerungen in deren Abschnitten unten.
 - **[nur v14]** Herausgelöster Bogen ([#111](https://github.com/vt-tom/dsa5-helpers/issues/111)): Ging das neue Fenster beim Herauslösen zu schmal auf (gemeldet mit Brave), lag die Reiterleiste rechts außerhalb und erschien erst nach dem Größerziehen. Das Fenster wird jetzt passend verbreitert; lässt der Browser das nicht zu, wird der Bogen schmaler.
 - **[v13/v14]** Knopfleiste oben am Bogen ([#112](https://github.com/vt-tom/dsa5-helpers/issues/112)): In Firefox war das ✕ zum Schließen rechts abgeschnitten; die Leiste ist jetzt in allen Browsern gleich breit.
 - **[v13/v14]** Gruppen-Schips im Heldenbogen ([#109](https://github.com/vt-tom/dsa5-helpers/issues/109)): Hat die Spielleitung Gruppen-Schips vergeben, zeigt der Kopf sie jetzt wie der Systembogen hinter den eigenen Schips und den Götterschips, nur zur Ansicht. Wo es eng ist (Titelblatt, Smartphone), stehen sie als ein Symbol mit „verfügbar/gesamt“.
+- **[v13/v14]** Größe ändern im dunklen Bogen: Der Griff unten rechts war schwarz auf dunklem Grund und dadurch unsichtbar; im dunklen Modul-Design ist er jetzt hell.
 
 ## [8.1.1] — 2026-12-02 (Beta)
 
