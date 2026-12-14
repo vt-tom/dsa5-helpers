@@ -111,6 +111,7 @@
     "ConditionIncrease": "Increase {name}",
     "ConditionLevel": "Level {value} of {max}",
     "FatePointSet": "Set fate points to {value} ({current} of {max} available)",
+    "GroupSchipsLabel": "Group schips: {current} of {max} available (managed by the GM)",
     "FavoriteOf": "{name}: toggle favorite",
     "RollNamed": "Roll {name}",
     "RollAttribute": "Roll {name} check",

@@ -210,7 +210,8 @@ button {
   border: none;
   color: rgba(244,232,214,.9);
   font-size: 12px;
-  width: 22px;
+  /* 24px wie im Modul (Foundrys --button-size, Issue #112). */
+  width: 24px;
   height: 20px;
   display: inline-flex;
   align-items: center;

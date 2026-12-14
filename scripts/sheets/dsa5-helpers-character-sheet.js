@@ -399,6 +399,9 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
       // Traglast wie im Ausrüstungs-Reiter.
       statusTiles: phone ? ['inpain', 'encumbered'].map(id => ({ id, value: (context.conditions ?? []).find(c => c.descriptor === id)?.value ?? 0 })) : [],
       currentTab: this._currentTab,
+      // Gruppen-Schips (#109) wie im Systembogen (schipspart.hbs): System-Einstellung dsa5.groupschips „aktuell/max“,
+      // nur zur Ansicht; nur am Heldenbogen, ohne Gruppen-Schips in der Welt (max 0) leer.
+      groupSchips: this.actor.type === 'character' ? groupSchipsView(prepare.groupschips) : null,
       // Kopf „Wappenbanner“ (2026-10-19): Bannerbild und Porträtform je Held als Actor-Flags.
       // Pfad CSS-sicher (#87): Apostroph im Dateinamen ließ das Banner leer.
       banner: cssUrlPath(this.actor.getFlag?.(MODULE_ID, 'bannerImg') || ''),
@@ -490,6 +493,22 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
     this.element.classList.remove('vertical-tabs');
   }
 
+  // Gruppen-Schips (#109): reicht der Platz nicht (Titelblatt-Leiste), ein Symbol mit „aktuell/max“ statt aller Symbole.
+  // Nach jedem Rendern und bei jeder Größenänderung neu gemessen; die Zeile wandert mit dem Reiter.
+  _observeGroupSchips() {
+    this._groupSchipObserver?.disconnect();
+    const row = this.element?.querySelector('.dsa5h-fate-points');
+    const group = row?.querySelector('.dsa5h-group-schips');
+    if (!group) return;
+    const fit = () => {
+      group.classList.remove('compact');
+      if (row.scrollWidth > row.clientWidth + 1) group.classList.add('compact');
+    };
+    fit();
+    this._groupSchipObserver = new ResizeObserver(fit);
+    this._groupSchipObserver.observe(row);
+  }
+
   async _onRender(context, options) {
     this._closePowerSources();
     await super._onRender(context, options);
@@ -497,6 +516,7 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
     this._updateModeButton(context.dsa5h.mode);
     this.element.dataset.theme = game.settings.get(MODULE_ID, 'theme');
     this._applyCurrentTab();
+    this._observeGroupSchips();
     // Kraftspeicher-Rundmenü nur per Klick oder Pfeil nach unten, nicht beim Überfahren (#73: verdeckte sonst den Bogen).
     const sourceAnchor = this.element.querySelector('.dsa5h-power-satellite');
     sourceAnchor?.addEventListener('keydown', event => {
@@ -1891,3 +1911,9 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
 }
 // Anonyme Klasse beibehalten: bestehende Akteure speichern die Bogen-ID dsa5-helpers.
 export const Dsa5HelpersCharacterSheet = createCharacterSheet();
+
+/** Gruppen-Schips (#109) aus prepare.groupschips des Systems: Symbole samt „aktuell/max“ für Kopf und Beschriftung. */
+function groupSchipsView(schips = []) {
+  if (!Array.isArray(schips) || !schips.length) return null;
+  return { schips, current: schips.filter(entry => entry.cssClass === 'fullSchip').length, max: schips.length };
+}

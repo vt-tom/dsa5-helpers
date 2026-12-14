@@ -111,6 +111,7 @@
     "ConditionIncrease": "{name} erhöhen",
     "ConditionLevel": "Stufe {value} von {max}",
     "FatePointSet": "Schicksalspunkte auf {value} setzen ({current} von {max} verfügbar)",
+    "GroupSchipsLabel": "Gruppen-Schips: {current} von {max} verfügbar (verwaltet die Spielleitung)",
     "FavoriteOf": "{name}: Favorit umschalten",
     "RollNamed": "{name} würfeln",
     "RollAttribute": "Probe auf {name} würfeln",

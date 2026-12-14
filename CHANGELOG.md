@@ -7,6 +7,16 @@ Kennzeichnung: **[v13/v14]** gilt für Foundry v13 und v14, **[nur v14]** bzw. *
 Ab 7.0.0/8.0.0 gibt es getrennte Linien: **8.x für Foundry v14**, **7.x für Foundry v13**. Das installierte Modul zeigt
 nur die Abschnitte seiner eigenen Linie und die gemeinsamen 0.x-Versionen.
 
+## [7.0.3] — unveröffentlicht
+
+Fehlerkorrekturen aus 8.1.2 für Foundry v13.
+
+### Behoben
+
+- **[v13/v14]** Gruppen-Schips im Heldenbogen ([#109](https://github.com/vt-tom/dsa5-helpers/issues/109)): Hat die Spielleitung Gruppen-Schips vergeben, zeigt der Kopf sie jetzt wie der Systembogen hinter den eigenen Schips, nur zur Ansicht. Wo es eng ist (Titelblatt), stehen sie als ein Symbol mit „verfügbar/gesamt“.
+- **[v13/v14]** Knopfleiste oben am Bogen ([#112](https://github.com/vt-tom/dsa5-helpers/issues/112)): In Firefox war das ✕ zum Schließen rechts abgeschnitten; die Leiste ist jetzt in allen Browsern gleich breit.
+- **[v13/v14]** Probenfenster: Die Knöpfe unten („Wurf“, „Routine“, „Vergleichsprobe“, „SL-Willkür“) bauten sich beim Öffnen eine halbe Sekunde lang sichtbar um; sie stehen jetzt sofort an ihrem Platz.
+
 ## [7.0.2] — 2026-11-19
 
 Fehlerkorrektur aus 8.0.2 für Foundry v13.
@@ -317,6 +327,7 @@ Erste Version, installierbar über die Manifest-URL.
 - **[v13/v14]** Deutsch und Englisch.
 
 [8.0.0]: https://github.com/vt-tom/dsa5-helpers/compare/v0.6.3...v8.0.0
+[7.0.3]: https://github.com/vt-tom/dsa5-helpers/compare/v7.0.2...v13
 [7.0.2]: https://github.com/vt-tom/dsa5-helpers/compare/v7.0.1...v7.0.2
 [7.0.1]: https://github.com/vt-tom/dsa5-helpers/compare/v7.0.0...v7.0.1
 [7.0.0]: https://github.com/vt-tom/dsa5-helpers/compare/v13-0.6.3...v7.0.0

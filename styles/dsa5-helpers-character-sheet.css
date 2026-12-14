@@ -181,9 +181,10 @@
   gap: 0 !important;
 }
 
-/* --button-size fest: Foundrys Symbolknöpfe nehmen sie als Mindestbreite (24px, so sah die Plakette immer aus); der
+/* --button-size fest: Foundrys Symbolknöpfe nehmen sie als Flex-Basis (24px, so sah die Plakette immer aus); der
    DSA5-8.2-Skin „Aventurisch“ setzt sie auf 22px und machte die Plakette schmaler. --button-text-color fest, weil
-   „Drachenleder“ die Symbole sonst bronze färbt. */
+   „Drachenleder“ die Symbole sonst bronze färbt. Breite = Flex-Basis (Issue #112): Mit width 22px bei Basis 24px
+   rechnete Firefox die Plakette je Knopf 2px zu schmal (Chrome nicht), ihr overflow:hidden schnitt das ✕ ab. */
 .dsa5-helpers-sheet .window-header .header-control {
   --button-size: 24px;
   --button-text-color: var(--headink);
@@ -191,7 +192,7 @@
   border-radius: 4px;
   opacity: 1;
   background-color: var(--button-background-color, transparent);
-  width: 22px !important;
+  width: var(--button-size) !important;
   height: 20px !important;
   min-height: 0 !important;
   padding: 0 !important;
@@ -998,6 +999,45 @@
 .dsa5-helpers-sheet .dsa5h-fatepoint.emptySchip {
   background-image: url('../../../systems/dsa5/icons/gray_schip.webp');
   opacity: .45;
+}
+
+/* Gruppen-Schips (#109) wie im Systembogen: hinter den eigenen, nur zur Ansicht; ein feiner Strich setzt sie ab. Die
+   Symbole nutzen .dsa5h-fatepoint (Bild, Abblendung, Maße), sind hier aber keine Knöpfe. Die Zeile darf schrumpfen,
+   damit _observeGroupSchips() Platzmangel messen kann. */
+.dsa5-helpers-sheet .dsa5h-fate-points {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.dsa5-helpers-sheet .dsa5h-group-schips {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  margin-left: 3px;
+  padding-left: 3px;
+  border-left: 1px solid rgba(224, 192, 128, .45);
+}
+
+.dsa5-helpers-sheet .dsa5h-group-schips .dsa5h-fatepoint {
+  display: inline-block;
+  cursor: help;
+}
+
+/* Zu wenig Platz: ein Symbol mit „aktuell/max“. Voll, solange noch einer verfügbar ist. */
+.dsa5-helpers-sheet .dsa5h-group-schips-count {
+  display: none;
+  padding-right: 3px;
+  color: #f4e8d6;
+  font-size: var(--fs-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.dsa5-helpers-sheet .dsa5h-group-schips.compact .dsa5h-group-schips-count {
+  display: inline;
+}
+
+.dsa5-helpers-sheet .dsa5h-group-schips.compact .dsa5h-fatepoint:not(:first-child) {
+  display: none;
 }
 
 /* --- Band: Spezies · Kultur · Profession & Heldenerschaffung --- */
@@ -2555,6 +2595,13 @@
   gap: 8px;
   margin-top: -6px;
   padding: 0 10px;
+}
+
+/* Die Schips-Zeile darf schrumpfen (wie in 8.x), damit lange Gruppen-Schips (#109) den Regenerations-Knopf nicht
+   hinausschieben; _observeGroupSchips() zeigt sie dann kompakt. */
+.dsa5-helpers-sheet .dsa5h-cover-fate {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .dsa5-helpers-sheet .dsa5h-cover-fate .dsa5h-fate-points {
