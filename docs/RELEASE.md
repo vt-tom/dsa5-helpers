@@ -25,6 +25,12 @@ Manifest-URL je Kanal: `https://github.com/vt-tom/dsa5-helpers/releases/download
   Das Beta-ZIP zeigt auf den Beta-Kanal der Linie, das stabile auf den stabilen; Foundry übernimmt die URL aus dem ZIP.
 - Jedes Release einer Linie aktualisiert `foundry-v<gen>-beta`; ein normales Release zusätzlich `foundry-v<gen>`. Ein
   Pre-release mit `v8.…`/`v7.…`-Tag erreicht also nur die Tester; „Beta zum normalen Release machen“ (unten) gilt weiter.
+- Ein Kanal wird nur ersetzt, wenn die neue Version höher ist (oder gleich, beim Umstellen Beta → normal). Seit
+  02.12.2026 im Job (Funktion `newer`), Stand `release/8.1.0`: Vorher holte 8.0.3 den Beta-Kanal von 8.1.0 auf 8.0.3
+  zurück. Ein Bugfix-Branch, der vor dieser Änderung entstand (`release/8.0.3` und älter), hat die Prüfung nicht; nach
+  dem Release dann `curl …/download/foundry-v14-beta/module.json` prüfen und notfalls das `module.json` der höheren
+  Beta wieder hochladen: `gh release download v8.1.0 -p module.json` und `gh release upload foundry-v14-beta module.json
+  --clobber` (ebenso `beta`).
 - Fehlende Kanal-Releases legt der Job beim ersten Lauf selbst an (`--prerelease --latest=false`).
 - Das Paket enthält eine gefilterte `CHANGELOG.md` ohne die Abschnitte der anderen Linie (`changelog_for`), damit das
   Changelog-Fenster einem v14-Nutzer keine 7.x-Abschnitte zeigt und umgekehrt. Im Repo bleibt ein gemeinsames CHANGELOG.
@@ -56,9 +62,41 @@ Manifest-URL je Kanal: `https://github.com/vt-tom/dsa5-helpers/releases/download
 - **8.0.x veröffentlichen:** Ablauf wie unten („8.0.0 und 7.0.0 veröffentlichen“) mit `release/8.0.<n>`, Version und Tag
   `8.0.<n>`; betrifft der Fehler auch v13, Schritt 3 mit `git merge --no-ff release/8.0.<n>` in `v13` und Tag `v7.0.<n>`
   (Version im v13-Paket rechnet `package-module.py` aus dem Tag). Danach `main` nachziehen, Bugfix nach `release/8.1.0`
-  übernehmen und den nächsten Bugfix-Branch `release/8.0.<n+1>` aus dem neuen Tag anlegen.
-- **8.1.0 veröffentlichen:** wie Schritt 1, 2 und 4 unten mit `release/8.1.0`; Schritt 3 (v13) entfällt. Danach den
-  Bugfix-Branch `release/8.1.1` aus `v8.1.0` anlegen; `release/8.0.<n>` wird nicht weitergeführt.
+  übernehmen und den nächsten Bugfix-Branch `release/8.0.<n+1>` aus dem neuen Tag anlegen (8.0.3 am 02.12.2026 so
+  veröffentlicht, ohne v13; ein `release/8.0.4` wird erst bei Bedarf angelegt und bekommt vorher die `newer`-Prüfung).
+- **8.1.0 veröffentlichen (Nutzerentscheidung 12.11.2026: zuerst als Beta):** Schritt 1 wie unten mit `release/8.1.0`, dann
+  `gh release create v8.1.0 --verify-tag --prerelease --latest=false --title "v8.1.0 für Foundry v14 (Beta)" --notes-file notes-8.md`
+  → nur `foundry-v14-beta` (und alter Kanal `beta`) bekommen 8.1.0. Ist die Beta gut: `gh release edit v8.1.0
+  --prerelease=false --latest`, der Job baut dann `foundry-v14`; erst danach Schritt 4 (`main`) und den Bugfix-Branch
+  `release/8.1.1` aus `v8.1.0` anlegen. Korrekturen während der Beta als neue Pre-release `v8.1.1`. Schritt 3 (v13)
+  entfällt; `release/8.0.<n>` wird nach dem normalen 8.1.0 nicht weitergeführt.
+- **Beta-Linie mit neuer Bugfix-Nummer stabil machen (8.1.2 und 7.0.3, Nutzerentscheidung 08.12.2026):** Statt die letzte
+  Beta (`v8.1.1`) umzustellen, erscheint die nächste Nummer gleich als normales Release; `v8.1.0`/`v8.1.1` bleiben Pre-releases.
+  Fixes, die auch v13 betreffen, einzeln per `git cherry-pick` auf `v13` (nie `release/8.1.x` mergen) und mit v13 testen
+  (`FOUNDRY_DATA_PATH=D:/FoundryVTT/user-data-paths/v13/Data FOUNDRY_APP_PATH=D:/FoundryVTT/foundry-nodejs-v13 node tests/sheet.test.cjs`).
+  Notizen liegen in `.deploy/release-notes/` (nicht im Repo); für 8.1.2 fassen sie 8.1.0 bis 8.1.2 zusammen, weil stabile
+  Nutzer von 8.0.3 kommen. Beta-Manifest-URL nie in die Notizen.
+  ```sh
+  # 1. v14 – 8.1.2 als normales Release (wird Latest; newer-Prüfung: 8.1.2 > 8.1.1, Beta-Kanal zieht mit)
+  git checkout release/8.1.2 && git status && node tests/sheet.test.cjs && python tests/package_module_test.py
+  git push origin release/8.1.2
+  git tag -a v8.1.2 -m "v8.1.2" && git push origin v8.1.2
+  gh release create v8.1.2 --verify-tag --latest --title "v8.1.2 für Foundry v14" --notes-file .deploy/release-notes/notes-8.1.2.md
+  gh run list --workflow release.yml --limit 1
+  curl -sL https://github.com/vt-tom/dsa5-helpers/releases/download/foundry-v14/module.json        # 8.1.2
+  curl -sL https://github.com/vt-tom/dsa5-helpers/releases/download/foundry-v14-beta/module.json   # 8.1.2
+  curl -sL https://github.com/vt-tom/dsa5-helpers/releases/latest/download/module.json            # wie foundry-v14
+  # 2. v13 – 7.0.3, nie Latest
+  git checkout v13 && git push origin v13
+  git tag -a v7.0.3 -m "v7.0.3" && git push origin v7.0.3
+  gh release create v7.0.3 --verify-tag --latest=false --title "v7.0.3 für Foundry v13" --notes-file .deploy/release-notes/notes-7.0.3.md
+  curl -sL https://github.com/vt-tom/dsa5-helpers/releases/download/foundry-v13/module.json        # 7.0.3
+  curl -sL https://github.com/vt-tom/dsa5-helpers/releases/latest/download/module.json            # weiterhin 8.1.2!
+  # 3. main nachziehen, release/8.2.0 hat 8.1.2 schon (prüfen: git branch --contains v8.1.2)
+  git checkout main && git merge --no-ff release/8.1.2 && git push origin main
+  ```
+  Danach Issues des Meilensteins als „completed“ mit Link zum Release schließen, Meilensteine 8.1.1 und 8.1.2 schließen,
+  Offenes in den nächsten Meilenstein; den nächsten Bugfix-Branch `release/8.1.3` erst bei Bedarf aus `v8.1.2` anlegen.
 
 #### 8.0.0 und 7.0.0 veröffentlichen (am 12.11.2026 so durchgeführt)
 

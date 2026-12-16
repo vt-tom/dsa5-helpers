@@ -1,7 +1,12 @@
 import { initSkillSuggestions } from './skill-suggestions/tracking.js';
 import { initDetachedRail } from './sheets/detached-rail.js';
 import { Dsa5HelpersCharacterSheet as ImportedCharacterSheet, createCharacterSheet } from './sheets/dsa5-helpers-character-sheet.js';
-import { clearCharacterBuilderFlag } from './compat/runtime.js';
+import { Dsa5HelpersCreatureSheet as ImportedCreatureSheet, createCreatureSheet } from './sheets/dsa5-helpers-creature-sheet.js';
+import { Dsa5HelpersNpcSheet as ImportedNpcSheet, createNpcSheet } from './sheets/dsa5-helpers-npc-sheet.js';
+import { createGroupSheet } from './sheets/dsa5-helpers-group-sheet.js';
+import { createVehicleSheet } from './sheets/dsa5-helpers-vehicle-sheet.js';
+import { initGroupRequests } from './sheets/group-requests.js';
+import { clearCharacterBuilderFlag, isFoundry13 } from './compat/runtime.js';
 import { getChangelogApp, showChangelogIfUpdated } from './apps/changelog.js';
 import { initSteigerungsplaner } from './compat/steigerungsplaner.js';
 import { registerDiceStatsSettings, readyDiceStats } from './dice-stats/settings.js';
@@ -11,11 +16,14 @@ import { initHud } from './hud.js';
 import { registerAlmanacTabs } from './sheets/almanac.js';
 import { getHouseRulesApp, openHouseRules } from './apps/house-rules.js';
 import { initSheetSwitcher } from './sheet-switcher.js';
+import { registerMerchantSheets } from './sheets/dsa5-helpers-merchant-sheet.js';
+import { initMerchantReturn } from './compat/merchant-return.js';
 import { initBagDrag } from './compat/bag-drag.js';
 import { initMobile, mobileMode } from './mobile/mobile.js';
 import { initRollDialogs } from './mobile/roll-dialog.js';
 import { registerBannerSettings, initBannerSocket } from './banner-upload.js';
 import { getSheetSettingsApp, getDisplaySettingsApp } from './apps/sheet-settings.js';
+import { registerItemTooltipSetting } from './sheets/item-tooltips.js';
 
 // Freitext-Traditionsfelder (system.tradition.magical/.clerical) haben im System keine feste Werteliste (siehe
 // lang/de.json "traditionMagical": "z. B. Gildenmagier, Hexen." / "traditionClerical": "z. B. Praioskirche.") —
@@ -45,6 +53,13 @@ Hooks.once('init', async () => {
   // (config: false). Für alle offen (#75): Spieler sehen darin nur die Talent-Vorschläge, Welt-Einstellungen nur die SL.
   game.settings.registerMenu('dsa5-helpers', 'sheetSettings', { name: 'DSA5HELPERS.Settings.SheetMenu.Title', label: 'DSA5HELPERS.Settings.SheetMenu.Label', hint: 'DSA5HELPERS.Settings.SheetMenu.Hint', icon: 'fas fa-id-card', type: getSheetSettingsApp(), restricted: false });
   game.settings.register('dsa5-helpers', 'defaultSheet', { name: 'DSA5HELPERS.Settings.DefaultSheet.Name', hint: 'DSA5HELPERS.Settings.DefaultSheet.Hint', scope: 'world', config: false, restricted: true, type: Boolean, default: false, requiresReload: true });
+  // Standard-Bogen für Kreaturen (#54, Nutzerwunsch 2026-11-13): wie beim Helden nur über makeDefault, nur v14 hat den Kreaturbogen.
+  game.settings.register('dsa5-helpers', 'defaultCreatureSheet', { name: 'DSA5HELPERS.Settings.DefaultCreatureSheet.Name', hint: 'DSA5HELPERS.Settings.DefaultCreatureSheet.Hint', scope: 'world', config: false, restricted: true, type: Boolean, default: false, requiresReload: true });
+  // Standard-Bögen für NSC, Gruppen und Fahrzeuge (Nutzerwunsch 2026-11-18, wie bei Helden und Kreaturen: für alle Bögen eine
+  // Option). Angewendet bei „ready“ (applyDefaultSheets), denn diese Bögen stehen erst dann bereit; nur v14.
+  for (const [key, name] of [['defaultNpcSheet', 'DefaultNpcSheet'], ['defaultGroupSheet', 'DefaultGroupSheet'], ['defaultVehicleSheet', 'DefaultVehicleSheet']]) {
+    game.settings.register('dsa5-helpers', key, { name: `DSA5HELPERS.Settings.${name}.Name`, hint: `DSA5HELPERS.Settings.${name}.Hint`, scope: 'world', config: false, restricted: true, type: Boolean, default: false, requiresReload: true });
+  }
   // Bannerbild ohne Dateibrowser (Issue #46): Standardordner der SL für Bilder der Spieler.
   registerBannerSettings();
   // Drei Modi (Issue #34): dürfen Spieler den Bearbeiten-Modus nutzen (Werte ohne AP ändern)? Die SL darf immer.
@@ -71,12 +86,17 @@ Hooks.once('init', async () => {
   initMobile();
   // Probendialoge im Modul-Design (mobil und Desktop, Issue #63)
   initRollDialogs(mobileMode);
+  // Tooltips im Bogen (#52): Benutzer-Einstellung unter „Heldenbogen einrichten“.
+  registerItemTooltipSetting();
   // Bogen-Umschalter in der Titelleiste aller Heldenbögen, auch des Systembogens.
   initSheetSwitcher();
+  initMerchantReturn();
   // Reiterleiste bleibt im herausgelösten Bogenfenster sichtbar (#105).
   initDetachedRail();
   initBagDrag();
   initSkillSuggestions();
+  // Anfragen der Spieler an die SL aus dem Gruppenbogen (#55): Chatkarte mit Ausführen/Ablehnen.
+  initGroupRequests();
   if (!Dsa5HelpersCharacterSheet) { console.error('DSA5 Helpers | DSA5 character sheet unavailable.'); return; }
   Handlebars.registerHelper('dsa5hPercent', (value, max) => Number(max) > 0 ? Math.max(0, Math.min(100, Math.round(Number(value) / Number(max) * 100))) : 0);
   Handlebars.registerHelper('dsa5hFormatNum', value => String(value ?? 0).replace(/\B(?=(\d{3})+(?!\d))/g, ' '));
@@ -99,7 +119,40 @@ Hooks.once('init', async () => {
   "modules/dsa5-helpers/templates/house-rules/passive-defense.hbs",
   "modules/dsa5-helpers/templates/actors/dsa5-helpers-character-sheet.hbs",
   "modules/dsa5-helpers/templates/actors/parts/body.hbs",
+  "modules/dsa5-helpers/templates/actors/parts/attr-tiles.hbs",
+  "modules/dsa5-helpers/templates/actors/parts/auto-defense.hbs",
+  "modules/dsa5-helpers/templates/actors/parts/creature-card.hbs",
+  "modules/dsa5-helpers/templates/actors/parts/creature-combat.hbs",
+  "modules/dsa5-helpers/templates/actors/parts/creature-combat-stats.hbs",
+  "modules/dsa5-helpers/templates/actors/parts/creature-cover.hbs",
+  "modules/dsa5-helpers/templates/actors/parts/creature-main.hbs",
+  "modules/dsa5-helpers/templates/actors/parts/creature-notes.hbs",
   "modules/dsa5-helpers/templates/actors/parts/energy-zone.hbs",
+  "modules/dsa5-helpers/templates/actors/parts/npc-cover.hbs",
+  "modules/dsa5-helpers/templates/actors/dsa5-helpers-group-sheet.hbs",
+  "modules/dsa5-helpers/templates/actors/group/members.hbs",
+  "modules/dsa5-helpers/templates/actors/group/overview.hbs",
+  "modules/dsa5-helpers/templates/actors/group/skills.hbs",
+  "modules/dsa5-helpers/templates/actors/group/gm.hbs",
+  "modules/dsa5-helpers/templates/actors/group/camp.hbs",
+  "modules/dsa5-helpers/templates/actors/dsa5-helpers-vehicle-sheet.hbs",
+  "modules/dsa5-helpers/templates/actors/vehicle/overview.hbs",
+  "modules/dsa5-helpers/templates/actors/vehicle/actions.hbs",
+  "modules/dsa5-helpers/templates/actors/vehicle/crew-strip.hbs",
+  "modules/dsa5-helpers/templates/actors/merchant/shop.hbs",
+  "modules/dsa5-helpers/templates/actors/merchant/shop-tab.hbs",
+  "modules/dsa5-helpers/templates/actors/merchant/merchant-admin.hbs",
+  "systems/dsa5/templates/actors/merchant/parts/shop-purse.hbs",
+  "systems/dsa5/templates/actors/merchant/parts/shop-trade-log.hbs",
+  "systems/dsa5/templates/actors/merchant/parts/shop-presentation-body.hbs",
+  "systems/dsa5/templates/actors/merchant/merchant-stock.hbs",
+  "systems/dsa5/templates/actors/merchant/merchant-shop-config.hbs",
+  "systems/dsa5/templates/actors/merchant/merchant-access.hbs",
+  "systems/dsa5/templates/system/dsatabs.hbs",
+  "modules/dsa5-helpers/templates/actors/group/notes.hbs",
+  // Inventar und Reise des Gruppenbogens zeigen vorerst die Vorlagen des Systems in unserem Rahmen.
+  "systems/dsa5/templates/actors/group/group-inventory.hbs",
+  "systems/dsa5/templates/actors/group/group-travel.hbs",
   "modules/dsa5-helpers/templates/actors/parts/body-hand.hbs",
   "modules/dsa5-helpers/templates/actors/parts/ammo-pick.hbs",
   "modules/dsa5-helpers/templates/actors/parts/cast-list.hbs",
@@ -145,11 +198,60 @@ Hooks.once('init', async () => {
   "systems/dsa5/templates/actors/parts/horse.hbs"
 ]);
   foundry.applications.apps.DocumentSheetConfig.registerSheet(foundry.documents.Actor, 'dsa5-helpers', Dsa5HelpersCharacterSheet, { types: ['character'], makeDefault: game.settings.get('dsa5-helpers', 'defaultSheet'), label: 'DSA5HELPERS.SheetLabel' });
+  // Kreaturbogen (Issue #54): zusätzlich wählbar, per Einstellung Standard; erbt vom Kreaturbogen des Systems.
+  const Dsa5HelpersCreatureSheet = ImportedCreatureSheet ?? createCreatureSheet();
+  if (Dsa5HelpersCreatureSheet) foundry.applications.apps.DocumentSheetConfig.registerSheet(foundry.documents.Actor, 'dsa5-helpers', Dsa5HelpersCreatureSheet, { types: ['creature'], makeDefault: game.settings.get('dsa5-helpers', 'defaultCreatureSheet'), label: 'DSA5HELPERS.CreatureSheetLabel' });
+  // NSC- und Gruppenbogen (Issues #53/#55): zusätzlich wählbar über den Bogen-Umschalter bzw. „Bogen konfigurieren“.
+  const Dsa5HelpersNpcSheet = ImportedNpcSheet ?? createNpcSheet();
+  if (Dsa5HelpersNpcSheet) foundry.applications.apps.DocumentSheetConfig.registerSheet(foundry.documents.Actor, 'dsa5-helpers', Dsa5HelpersNpcSheet, { types: ['npc'], makeDefault: false, label: 'DSA5HELPERS.NpcSheetLabel' });
   // Reiter „Steigerungsplaner“, falls Lyynix' Planer aktiv ist (Issue #17).
   await initSteigerungsplaner();
 });
 
-Hooks.once('ready', () => {
+// Gruppenbogen (#55): Der Gruppenbogen des Systems (GroupActorSheet) steht nicht in game.dsa5.sheets. Foundry v14 sammelt
+// Registrierungen aus init/setup und trägt sie erst vor „ready“ ein (DocumentSheetConfig.initializeSheets, live geprüft
+// 13.11.2026) – die Klasse ist also erst hier erreichbar; ab game.ready registriert Foundry sofort.
+export function registerGroupSheet() {
+  const Dsa5HelpersGroupSheet = createGroupSheet(CONFIG.Actor.sheetClasses?.group?.['dsa5.GroupActorSheet']?.cls);
+  if (Dsa5HelpersGroupSheet) foundry.applications.apps.DocumentSheetConfig.registerSheet(foundry.documents.Actor, 'dsa5-helpers', Dsa5HelpersGroupSheet, { types: ['group'], makeDefault: false, label: 'DSA5HELPERS.GroupSheetLabel' });
+  else console.warn('DSA5 Helpers | Gruppenbogen des Systems nicht gefunden, eigener Gruppenbogen nicht verfügbar.');
+}
+
+// Fahrzeugbogen (#93, nur v14): wie der Gruppenbogen erst bei „ready“. Die Vorlagen des Systembogens (Bordwaffen,
+// Besatzung, Ausrüstung, Status, Beschreibung) bindet unser Bogen ein; sie werden hier geladen, damit ihre Teilvorlagen
+// auch dann bereitstehen, wenn der Systembogen nie geöffnet wurde.
+export async function registerVehicleSheet() {
+  if (isFoundry13()) return;
+  const SystemVehicleSheet = CONFIG.Actor.sheetClasses?.vehicle?.['dsa5.ActorSheetdsa5Vehicle']?.cls;
+  const Dsa5HelpersVehicleSheet = createVehicleSheet(SystemVehicleSheet);
+  if (!Dsa5HelpersVehicleSheet) return console.warn('DSA5 Helpers | Fahrzeugbogen des Systems nicht gefunden, eigener Fahrzeugbogen nicht verfügbar.');
+  const templates = Object.values(SystemVehicleSheet.PARTS ?? {}).flatMap(part => [part?.template, ...(part?.templates ?? [])]).filter(Boolean);
+  await foundry.applications.handlebars.loadTemplates(templates);
+  foundry.applications.apps.DocumentSheetConfig.registerSheet(foundry.documents.Actor, 'dsa5-helpers', Dsa5HelpersVehicleSheet, { types: ['vehicle'], makeDefault: false, label: 'DSA5HELPERS.VehicleSheetLabel' });
+}
+
+// Standard-Bogen je Akteurtyp (Nutzerentscheidung 2026-11-18): auf Tablet und Smartphone immer unser Bogen, sonst nach der
+// Welt-Einstellung des Typs. Wirkt nur im Register dieses Clients (CONFIG), ausdrücklich gewählte Bögen am Akteur bleiben.
+const DEFAULT_SHEET_SETTINGS = { character: 'defaultSheet', creature: 'defaultCreatureSheet', npc: 'defaultNpcSheet', group: 'defaultGroupSheet', vehicle: 'defaultVehicleSheet' };
+export function applyDefaultSheets() {
+  if (isFoundry13()) return;
+  for (const [type, setting] of Object.entries(DEFAULT_SHEET_SETTINGS)) {
+    const sheets = CONFIG.Actor.sheetClasses?.[type];
+    if (!sheets) continue;
+    const ours = Object.entries(sheets).find(([id]) => id.startsWith('dsa5-helpers.') && !id.includes('Merchant'))?.[0];
+    let wanted = !!mobileMode;
+    try { wanted ||= !!game.settings.get('dsa5-helpers', setting); } catch { /* Einstellung fehlt */ }
+    if (!ours || !wanted) continue;
+    for (const [id, entry] of Object.entries(sheets)) entry.default = id === ours;
+  }
+}
+
+Hooks.once('ready', async () => {
+  registerGroupSheet();
+  await registerVehicleSheet();
+  applyDefaultSheets();
+  // Händler- und Schatzbögen (#77/#78): wie der Gruppenbogen erst hier, die Klassen des Systems stehen vorher nicht bereit.
+  await registerMerchantSheets();
   initBannerSocket();
   showChangelogIfUpdated();
   readyDiceStats();

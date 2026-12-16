@@ -186,10 +186,21 @@ jobs:
 
       - name: Kanäle aktualisieren
         run: |
+          # Nur ersetzen, wenn die neue Version höher ist als die im Kanal. Sonst holt z. B. ein Bugfix 8.0.3 den
+          # Beta-Kanal von der Beta 8.1.0 zurück, und Neuinstallationen bekämen die ältere Version (Vorfall 02.12.2026).
+          newer() {  # <Kanal-Tag>
+            current=$(gh release download "$1" -p module.json -O - 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get("version", ""))' 2>/dev/null || true)
+            if [ -z "$current" ] || [ "$current" = "$VERSION" ]; then return 0; fi
+            [ "$(printf '%s\n%s\n' "$current" "$VERSION" | sort -V | tail -n 1)" = "$VERSION" ]
+          }
           channel() {  # <Kanal-Tag> <Titel> <module.json>
             if ! gh release view "$1" >/dev/null 2>&1; then
               gh release create "$1" --prerelease --latest=false --target "$GITHUB_SHA" --title "$2" \
                 --notes "Nicht über diese Seite installieren: in Foundry die Manifest-URL eintragen – https://github.com/$REPO/releases/download/$1/module.json"
+            fi
+            if ! newer "$1"; then
+              echo "::notice::$1 behält seine höhere Version, $VERSION wird dort nicht eingetragen."
+              return 0
             fi
             gh release upload "$1" "$3" --clobber
           }
@@ -199,6 +210,6 @@ jobs:
             channel "foundry-v$GEN" "Kanal Foundry v$GEN" stable/module.json
           fi
           # Überführung der 0.x-Installationen: der alte Beta-Kanal war nur für v14 (Foundry ≥ 14.364).
-          if [ "$GEN" = 14 ] && gh release view beta >/dev/null 2>&1; then
+          if [ "$GEN" = 14 ] && gh release view beta >/dev/null 2>&1 && newer beta; then
             gh release upload beta beta/module.json --clobber
           fi

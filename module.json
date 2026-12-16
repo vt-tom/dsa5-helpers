@@ -2,7 +2,7 @@
   "id": "dsa5-helpers",
   "title": "DSA5 Helpers",
   "description": "Ein alternativer, überarbeiteter Charakterbogen für DSA5 — zusätzlich zum bestehenden Systembogen wählbar.",
-  "version": "8.0.3",
+  "version": "8.1.2",
   "authors": [
     {
       "name": "Tom"
@@ -28,7 +28,7 @@
         "type": "system",
         "compatibility": {
           "minimum": "8.1.5",
-          "verified": "8.2.3"
+          "verified": "8.2.7"
         }
       }
     ]

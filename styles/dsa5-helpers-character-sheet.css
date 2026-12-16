@@ -181,9 +181,10 @@
   gap: 0 !important;
 }
 
-/* --button-size fest: Foundrys Symbolknöpfe nehmen sie als Mindestbreite (24px, so sah die Plakette immer aus); der
+/* --button-size fest: Foundrys Symbolknöpfe nehmen sie als Flex-Basis (24px, so sah die Plakette immer aus); der
    DSA5-8.2-Skin „Aventurisch“ setzt sie auf 22px und machte die Plakette schmaler. --button-text-color fest, weil
-   „Drachenleder“ die Symbole sonst bronze färbt. */
+   „Drachenleder“ die Symbole sonst bronze färbt. Breite = Flex-Basis (Issue #112): Mit width 22px bei Basis 24px
+   rechnete Firefox die Plakette je Knopf 2px zu schmal (Chrome nicht), ihr overflow:hidden schnitt das ✕ ab. */
 .dsa5-helpers-sheet .window-header .header-control {
   --button-size: 24px;
   --button-text-color: var(--headink);
@@ -191,7 +192,7 @@
   border-radius: 4px;
   opacity: 1;
   background-color: var(--button-background-color, transparent);
-  width: 22px !important;
+  width: var(--button-size) !important;
   height: 20px !important;
   min-height: 0 !important;
   padding: 0 !important;
@@ -250,6 +251,12 @@
   border-radius: 0;
   background: transparent url('../../../ui/resize-handle.webp') no-repeat center / contain;
   filter: none;
+}
+
+/* Dunkles Modul-Design: Das schwarze Symbol verschwand auf dem dunklen Grund (8.1.2), daher hell. */
+.dsa5-helpers-sheet[data-theme="dark"] > .window-resize-handle {
+  filter: invert(1);
+  opacity: .7;
 }
 
 .dsa5-helpers-sheet > .window-resize-handle::before {
@@ -435,6 +442,187 @@
   --hr-gradient: none;
 }
 
+/* Dunkles Foundry-Design (body.theme-dark): Das System setzt dort seine Design-Variablen (--dsa-*) am body dunkel, die
+   Systemvorlagen in unseren Bögen (Händler-Zugang, Seekampf, Gruppeninventar, Reise …) erben sie und würden dunkel
+   gezeichnet, während unser Bogen hell bleibt (dunkel auf dunkel). Ein helles Gegenstück je Fenster kennt das System
+   nicht; daher hier die Grundwerte aus :root von DSA5 8.2.3 für jede Variable, die das System im dunklen Design
+   überschreibt (ohne Item-Karten und Drachenleder-Leder, die es in :root nicht gibt). Dunkles Modul-Design: Block danach. */
+body.theme-dark .dsa5-helpers-sheet:not([data-theme="dark"]) {
+  --dsa-surface: var(--dsa-palette-paper-100);
+  --dsa-surface-raised: var(--dsa-palette-paper-50);
+  --dsa-surface-sunken: var(--dsa-palette-paper-200);
+  --dsa-surface-hover: rgba(176, 141, 74, 0.14);
+  --dsa-surface-selected: rgba(176, 141, 74, 0.24);
+  --dsa-frame: rgba(122, 92, 38, 0.42);
+  --dsa-text: var(--dsa-palette-ink-900);
+  --dsa-text-secondary: var(--dsa-palette-ink-700);
+  --dsa-text-muted: var(--dsa-palette-ink-500);
+  --dsa-text-subtle: var(--dsa-palette-ink-300);
+  --dsa-text-on-accent: #fffaf0;
+  --dsa-border: rgba(84, 62, 34, 0.24);
+  --dsa-border-strong: rgba(84, 62, 34, 0.48);
+  --dsa-divider: rgba(84, 62, 34, 0.13);
+  --dsa-accent: var(--dsa-palette-gold-500);
+  --dsa-accent-strong: var(--dsa-palette-gold-700);
+  --dsa-accent-soft: rgba(176, 141, 74, 0.16);
+  --dsa-primary: var(--dsa-palette-red-600);
+  --dsa-primary-strong: var(--dsa-palette-red-800);
+  --dsa-primary-soft: rgba(154, 31, 26, 0.12);
+  --dsa-link-color: var(--dsa-palette-rust-600);
+  --dsa-success: var(--dsa-palette-green-600);
+  --dsa-success-soft: rgba(47, 107, 60, 0.14);
+  --dsa-warning: var(--dsa-palette-amber-600);
+  --dsa-warning-soft: rgba(168, 112, 26, 0.16);
+  --dsa-info: var(--dsa-palette-blue-600);
+  --dsa-info-soft: rgba(44, 90, 134, 0.14);
+  --dsa-danger-strong: var(--dsa-palette-red-600);
+  --dsa-danger-soft: rgba(154, 31, 26, 0.12);
+  --dsa-row-odd: rgba(110, 82, 42, 0.055);
+  --dsa-row-hover: rgba(176, 141, 74, 0.16);
+  --dsa-input-bg: rgba(255, 252, 245, 0.7);
+  --dsa-input-bg-focus: #fffdf8;
+  --dsa-input-border: rgba(84, 62, 34, 0.28);
+  --dsa-input-text: var(--dsa-palette-ink-900);
+  --dsa-input-placeholder: var(--dsa-palette-ink-300);
+  --dsa-inset-shadow: inset 0 1px 3px rgba(60, 40, 15, 0.18);
+  --dsa-bevel-light: rgba(255, 255, 255, 0.55);
+  --dsa-bevel-shade: rgba(90, 60, 20, 0.12);
+  --dsa-chrome-bg: linear-gradient(180deg, #33281e 0%, #1d1611 100%);
+  --dsa-chrome-solid: #241b14;
+  --dsa-chrome-trim: var(--dsa-palette-gold-500);
+  --dsa-chrome-trim-soft: rgba(176, 141, 74, 0.45);
+  --dsa-chrome-border: #2a2017;
+  --dsa-hero-solid: #e5e0d7;
+  --dsa-hero-bg: linear-gradient(180deg, #e5e0d7 0%, #ece6db 60%, #f1eadf 100%);
+  --dsa-hero-text: var(--dsa-palette-ink-900);
+  --dsa-hero-text-muted: var(--dsa-palette-ink-500);
+  --dsa-hero-image-opacity: 0.85;
+  --dsa-hero-image-filter: saturate(0.9);
+  --dsa-hero-image-blend: normal;
+  --dsa-hero-badge-bg: rgba(250, 247, 241, 0.86);
+  --dsa-header-default: var(--dsa-palette-tan-500);
+  --dsa-header-text: var(--dsa-palette-ink-900);
+  --dsa-header-tint: 50%;
+  --dsa-chat-paper: radial-gradient(ellipse at 50% 35%, transparent 55%, rgba(122, 92, 38, 0.1) 100%), linear-gradient(180deg, var(--dsa-palette-paper-50) 0%, var(--dsa-palette-paper-100) 100%);
+  --dsa-sidebar-bg: linear-gradient(90deg, rgba(122, 92, 38, 0.1) 0, transparent 14px), var(--dsa-palette-paper-100);
+  --dsa-die-filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+  --dsa-die-ch-filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+  --dsa-shadow-sm: 0 1px 2px rgba(40, 28, 14, 0.12);
+  --dsa-shadow-md: 0 2px 6px rgba(40, 28, 14, 0.18);
+  --dsa-bar-track: rgba(60, 45, 30, 0.22);
+  --dsa-gem-socket: rgba(42, 22, 69, 0.18);
+  --dsa-gem-setting: var(--dsa-palette-gold-500);
+  --dsa-gem-glow: rgba(176, 125, 224, 0.55);
+  --dsa-gem-accent: var(--dsa-palette-astral-600);
+  --dsa-banner-height: 112px;
+  --dsa-banner-fade-start: 40%;
+  --dsa-banner-opacity: 0.55;
+  --dsa-banner-filter: sepia(0.25) saturate(0.8);
+  --dsa-banner-halo: #e1d3c6;
+  --dsa-radius-pill: 999px;
+  --dsa-text-on-chrome: #f1e4c8;
+  --dsa-chrome-control-hover: rgba(217, 185, 111, 0.22);
+  --dsa-shadow-window: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 8px 28px rgba(0, 0, 0, 0.55);
+  --dsa-bar-lep: linear-gradient(90deg, #6d0d0b 0%, #b8201a 100%);
+  --dsa-bar-asp: linear-gradient(90deg, #12417c 0%, #2f7fd0 100%);
+  --dsa-bar-kap: linear-gradient(90deg, #1e5c27 0%, #5aa33a 100%);
+  --dsa-bar-temp: linear-gradient(90deg, #a35800 0%, #f08c2a 100%);
+}
+
+/* Dunkles Modul-Design (data-theme="dark", Rückmeldung 2026-12-02): Gegenstück zu den beiden Blöcken davor. Foundry
+   färbt Beschriftungen, Hinweise und Reiter der Systemvorlagen (Händler-Zugang u. a.) über seine Variablen am Fenster,
+   und das Skript gibt dem Bogen fest Foundrys helles Thema – dunkle Schrift auf unserem dunklen Papier. Hier Foundrys
+   Werte für dunkles Thema (foundry2.css, .themed.theme-dark) und die dunklen Werte des Systems (DSA5 8.2.3,
+   body.theme-dark) für dieselben Variablen, unabhängig vom Foundry-Design. --hr-gradient bleibt wie hell aus. */
+.dsa5-helpers-sheet.application[data-theme="dark"] {
+  --color-header-background: rgba(0, 0, 0, 0.5);
+  --color-border: var(--color-cool-4);
+  --color-text-primary: var(--color-light-2);
+  --color-text-secondary: var(--color-light-3);
+  --color-text-emphatic: var(--color-light-1);
+  --color-text-subtle: var(--color-light-5);
+  --color-form-label: var(--color-light-4);
+  --color-form-label-hover: var(--color-light-2);
+  --color-form-hint: var(--color-light-5);
+  --color-form-hint-hover: var(--color-light-4);
+  --color-fieldset-border: var(--color-light-6);
+  --color-tabs-border: var(--color-light-5);
+  --color-data-border: var(--color-cool-3);
+  --color-data-background: var(--color-cool-4);
+  --table-background-color: var(--color-cool-5-50);
+  --table-header-bg-color: var(--color-cool-4);
+  --table-header-border-color: var(--color-cool-4);
+  --table-row-color-even: rgba(255, 255, 255, 0.1);
+  --table-row-color-odd: transparent;
+  --table-row-color-highlight: var(--color-cool-3);
+  --hr-gradient: none;
+  --dsa-surface: var(--dsa-palette-obsidian-800);
+  --dsa-surface-raised: var(--dsa-palette-obsidian-700);
+  --dsa-surface-sunken: var(--dsa-palette-obsidian-900);
+  --dsa-surface-hover: rgba(216, 178, 122, 0.09);
+  --dsa-surface-selected: rgba(216, 178, 122, 0.17);
+  --dsa-frame: rgba(216, 178, 122, 0.26);
+  --dsa-text: var(--dsa-palette-bone-100);
+  --dsa-text-secondary: var(--dsa-palette-bone-300);
+  --dsa-text-muted: var(--dsa-palette-bone-500);
+  --dsa-text-subtle: var(--dsa-palette-bone-700);
+  --dsa-text-on-accent: #17120b;
+  --dsa-border: rgba(226, 214, 192, 0.14);
+  --dsa-border-strong: rgba(226, 214, 192, 0.28);
+  --dsa-divider: rgba(226, 214, 192, 0.07);
+  --dsa-accent: var(--dsa-palette-bronze-300);
+  --dsa-accent-strong: #ecd09b;
+  --dsa-accent-soft: rgba(216, 178, 122, 0.13);
+  --dsa-primary: var(--dsa-palette-red-400);
+  --dsa-primary-strong: #e2604f;
+  --dsa-primary-soft: rgba(200, 64, 47, 0.18);
+  --dsa-link-color: var(--dsa-palette-rust-300);
+  --dsa-success: #6fb47c;
+  --dsa-success-soft: rgba(111, 180, 124, 0.16);
+  --dsa-warning: #e0a548;
+  --dsa-warning-soft: rgba(224, 165, 72, 0.16);
+  --dsa-info: #74a9dc;
+  --dsa-info-soft: rgba(116, 169, 220, 0.16);
+  --dsa-danger-strong: #ef6a5a;
+  --dsa-danger-soft: rgba(239, 106, 90, 0.16);
+  --dsa-row-odd: rgba(226, 214, 192, 0.03);
+  --dsa-row-hover: rgba(216, 178, 122, 0.1);
+  --dsa-input-bg: rgba(0, 0, 0, 0.3);
+  --dsa-input-bg-focus: rgba(0, 0, 0, 0.45);
+  --dsa-input-border: rgba(226, 214, 192, 0.15);
+  --dsa-input-text: var(--dsa-palette-bone-100);
+  --dsa-input-placeholder: var(--dsa-palette-bone-700);
+  --dsa-inset-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55);
+  --dsa-bevel-light: rgba(255, 255, 255, 0.06);
+  --dsa-bevel-shade: rgba(0, 0, 0, 0.35);
+  --dsa-chrome-bg: linear-gradient(180deg, #17181b 0%, #0b0c0e 100%);
+  --dsa-chrome-solid: #111215;
+  --dsa-chrome-trim: var(--dsa-palette-bronze-500);
+  --dsa-chrome-trim-soft: rgba(181, 138, 76, 0.4);
+  --dsa-chrome-border: #000;
+  --dsa-hero-solid: var(--dsa-palette-obsidian-950);
+  --dsa-hero-bg: linear-gradient(180deg, #0c0d0f 0%, #141519 100%);
+  --dsa-hero-text: var(--dsa-palette-bone-100);
+  --dsa-hero-text-muted: var(--dsa-palette-bone-500);
+  --dsa-hero-image-opacity: 0.9;
+  --dsa-hero-image-filter: saturate(0.85);
+  --dsa-hero-image-blend: normal;
+  --dsa-hero-badge-bg: rgba(12, 13, 15, 0.78);
+  --dsa-header-default: var(--dsa-palette-tan-600);
+  --dsa-header-text: var(--dsa-palette-bone-100);
+  --dsa-header-tint: 36%;
+  --dsa-chat-paper: radial-gradient(ellipse at 50% 35%, transparent 55%, rgba(0, 0, 0, 0.35) 100%), linear-gradient(180deg, var(--dsa-palette-obsidian-700) 0%, var(--dsa-palette-obsidian-800) 100%);
+  --dsa-sidebar-bg: linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0, transparent 14px), rgba(24, 25, 29, 0.96);
+  --dsa-die-filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7));
+  --dsa-die-ch-filter: drop-shadow(0 0 1px rgba(255, 240, 210, 0.7));
+  --dsa-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --dsa-shadow-md: 0 2px 6px rgba(0, 0, 0, 0.55);
+  --dsa-bar-track: rgba(0, 0, 0, 0.45);
+  --dsa-gem-socket: rgba(0, 0, 0, 0.4);
+  --dsa-gem-setting: var(--dsa-palette-gold-300);
+  --dsa-gem-glow: rgba(228, 210, 247, 0.45);
+}
+
 :where(body.dsa5-modern) .dsa5-helpers-sheet :is(input, select, textarea):not(:is(color-picker, file-picker, formula-input, document-tags, string-tags) *) {
   --input-background-color: rgba(0, 0, 0, .1);
   --input-border-color: var(--color-dark-6);
@@ -561,6 +749,18 @@
 
 .dsa5-helpers-sheet nav.dsa5h-rail button.dsa5h-rail-btn:focus-visible .dsa5h-rail-label {
   display: block;
+}
+
+/* Herausgelöstes Fenster (#105, Klasse aus detached-rail.js): Das Browserfenster endet direkt hinter der Leiste, das
+   Etikett rechts davon würde abgeschnitten. Dort links neben der Leiste über dem Bogen; die Leiste kommt dafür vor den
+   Bogen (sonst z-index -1). */
+.dsa5-helpers-sheet.dsa5h-detached .window-content nav.dsa5h-rail {
+  z-index: 6;
+}
+
+.dsa5-helpers-sheet.dsa5h-detached .dsa5h-rail-label {
+  left: auto;
+  right: calc(100% + 14px);
 }
 
 @media (hover: hover) {
@@ -1063,10 +1263,46 @@
   outline: 2px solid #e0c080;
 }
 
+/* Gruppen-Schips (#109) wie im Systembogen: hinter eigenen und Götterschips, nur zur Ansicht; ein feiner Strich setzt
+   sie ab. Die Symbole nutzen .dsa5h-fatepoint (Bild, Abblendung, Maße), sind hier aber keine Knöpfe. */
+.dsa5-helpers-sheet .dsa5h-group-schips {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  margin-left: 3px;
+  padding-left: 3px;
+  border-left: 1px solid rgba(224, 192, 128, .45);
+}
+
+.dsa5-helpers-sheet .dsa5h-group-schips .dsa5h-fatepoint {
+  display: inline-block;
+  cursor: help;
+}
+
+/* Zu wenig Platz (fitGodSchips, nachdem die Götter hinter „+n“ verschwunden sind): ein Symbol mit „aktuell/max“ wie bei
+   den Götterschips. Voll, solange noch einer verfügbar ist. */
+.dsa5-helpers-sheet .dsa5h-group-schips-count {
+  display: none;
+  padding-right: 3px;
+  color: #f4e8d6;
+  font-size: var(--fs-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.dsa5-helpers-sheet .dsa5h-group-schips.compact .dsa5h-group-schips-count {
+  display: inline;
+}
+
+.dsa5-helpers-sheet .dsa5h-group-schips.compact .dsa5h-fatepoint:not(:first-child) {
+  display: none;
+}
+
 .dsa5-helpers-sheet .dsa5h-god-pop {
   position: fixed;
   inset: auto;
   min-width: 200px;
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
   margin: 0;
   padding: 6px 0;
   border: 1px solid rgba(224, 192, 128, .55);
@@ -1158,6 +1394,14 @@
 
 .dsa5-helpers-sheet .dsa5h-ident-sep {
   color: rgba(224, 192, 128, .5);
+}
+
+/* Kreaturbogen (#54): Größe und Anzahl als reiner Text neben der Kreaturklasse. */
+.dsa5-helpers-sheet .dsa5h-ident-text {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .dsa5-helpers-sheet .dsa5h-badge {
@@ -1824,6 +2068,24 @@
   margin: 0;
 }
 
+/* --- Hinweisleiste (Händler-/Schatzmodus, #54) --- */
+
+.dsa5-helpers-sheet .dsa5h-notice {
+  flex: none;
+  margin: 8px 16px 0;
+  padding: 6px 10px;
+  border-left: 3px solid var(--accent);
+  border-radius: 3px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: var(--fs-small);
+  line-height: 1.35;
+}
+
+.dsa5-helpers-sheet .dsa5h-limited > .dsa5h-notice {
+  margin: 0 0 12px;
+}
+
 /* --- Raster & Panels --- */
 
 .dsa5-helpers-sheet .dsa5h-content .grid-2 {
@@ -2104,6 +2366,19 @@
 
 /* Immer sichtbar statt nur bei Hover/Fokus (Nutzer-Feedback: das plötzliche Einblenden beim Hover ließ die Chip-
    Breite springen und dadurch die ganze Zeile umbrechen, sobald sie schon fast voll war — "Umbrucheffekt"). */
+/* Beherrschungsgrad der Sprachen (Issue #95): Plakette hinter dem Namen, Tooltip nennt ihn ausgeschrieben */
+.dsa5-helpers-sheet .dsa5h-content .dsa5h-chip-level {
+  flex: none;
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: help;
+}
+
 .dsa5-helpers-sheet .dsa5h-content .chip-actions {
   display: flex;
   align-items: center;
@@ -2578,6 +2853,63 @@
   animation: dsa5h-just-changed .9s ease-out;
 }
 
+/* --- Tooltips im Bogen (#52) ---
+   Die Karte kommt vom System (GlobalToolTipHandler, scripts/sheets/item-tooltips.js) und liegt außerhalb des Bogens
+   (#tooltip im body), daher ohne Bogen-Tokens. Die Klasse dsa5h-tt setzt nur unser Bogen: Inhalt in der Höhe begrenzt,
+   Hinweis darunter, wenn Text abgeschnitten ist. Angeheftet (Mittelklick) ist der Inhalt scrollbar. */
+#tooltip.dsa5h-tt,
+.locked-tooltip.dsa5h-tt {
+  max-height: none;
+}
+
+#tooltip.dsa5h-tt > :first-child,
+.locked-tooltip.dsa5h-tt > :first-child {
+  max-height: 60vh;
+  overflow: hidden;
+}
+
+.locked-tooltip.dsa5h-tt {
+  pointer-events: auto !important;
+}
+
+.locked-tooltip.dsa5h-tt > :first-child {
+  overflow-y: auto;
+}
+
+.dsa5h-tt .dsa5h-tt-more {
+  margin: 0;
+  padding: 3px 8px;
+  border-top: 1px solid #8a7058;
+  border-radius: 0 0 4px 4px;
+  background: #16110d;
+  color: #e1d3c6;
+  font-size: 12px;
+  font-style: italic;
+  text-align: center;
+}
+
+.locked-tooltip.dsa5h-tt .dsa5h-tt-more {
+  display: none;
+}
+
+/* Regel und Beschreibung unter der Karte des Systems (Talente, Sonderfertigkeiten, Vor- und Nachteile) */
+.dsa5h-tt .dsa5h-tt-details {
+  margin-top: 6px;
+  padding: 6px 10px 8px;
+  border-top: 1px solid #8a7058;
+}
+
+.dsa5h-tt .dsa5h-tt-details h2 {
+  margin: 4px 0 2px;
+  font-size: 12px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.dsa5h-tt .dsa5h-tt-details p {
+  margin: 0 0 4px;
+}
+
 /* ==========================================================================
    7. Titelblatt
    ========================================================================== */
@@ -2597,8 +2929,8 @@
 .dsa5-helpers-sheet[data-tab="cover"] .dsa5h-main {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
-  grid-template-rows: auto auto auto 1fr;
-  grid-template-areas: "sidebar head" "sidebar attrbar" "sidebar tabtitle" "sidebar content";
+  grid-template-rows: auto auto auto auto 1fr;
+  grid-template-areas: "sidebar head" "sidebar attrbar" "sidebar notice" "sidebar tabtitle" "sidebar content";
   min-height: 0;
 }
 
@@ -2628,6 +2960,10 @@
 
 .dsa5-helpers-sheet[data-tab="cover"] .dsa5h-attr-overlay {
   grid-area: attrbar;
+}
+
+.dsa5-helpers-sheet[data-tab="cover"] .dsa5h-main > .dsa5h-notice {
+  grid-area: notice;
 }
 
 .dsa5-helpers-sheet[data-tab="cover"] .dsa5h-tab-title {
@@ -2826,6 +3162,14 @@
   font-weight: bold;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+/* Sprachen und Schriften (#99): umbrechen statt abschneiden, rechtsbündig wie die einzeiligen Werte. */
+.dsa5-helpers-sheet .dsa5h-side-details .dsa5h-side-wrap dd {
+  overflow: visible;
+  white-space: normal;
+  text-align: right;
+  overflow-wrap: anywhere;
 }
 
 .dsa5-helpers-sheet .dsa5h-side-empty {
@@ -3214,6 +3558,1046 @@
   font-weight: 700;
 }
 
+/* --- Gruppenbogen (#55): Kopf, linke Spalte, Kacheln, Spielleitung, Lager ---
+   Gerüst des Heldenbogens (dsa5-helpers-group-sheet.hbs). Kopf ohne Kugeln und Schips; links Kasse, Gruppen-Schips,
+   Probe anfordern, Reisetempo und Summen; rechts die Mitglieder als Kacheln S/M/L (Click-Dummy actor-types.js). */
+.dsa5h-group .dsa5h-group-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.dsa5h-group .dsa5h-tab-title .dsa5h-group-title-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 8px;
+}
+
+.dsa5h-group .dsa5h-group-size {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.dsa5h-group .dsa5h-group-size button,
+.dsa5h-group .dsa5h-group-edit {
+  min-height: var(--hit-sm);
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--field);
+  color: var(--ink);
+  font-family: 'GentiumBasic', serif;
+  font-size: var(--fs-small);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dsa5h-group .dsa5h-group-size button[aria-pressed="true"],
+.dsa5h-group .dsa5h-group-edit[aria-pressed="true"],
+.dsa5h-group .dsa5h-group-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--paper);
+}
+
+/* Linke Spalte (dunkel wie der Kopf) */
+.dsa5h-group .dsa5h-cover-sidebar .dsa5h-group-overview {
+  display: flex;
+  flex-direction: column;
+}
+
+.dsa5h-group .dsa5h-group-side-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(224, 192, 128, .2);
+  color: var(--headink);
+}
+
+.dsa5h-group .dsa5h-group-side-label {
+  color: #d6bd8a;
+  font-size: var(--fs-meta);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* Schicksal und Verdammnis in der linken Spalte (#55, Variante A): je Mitglied eine Zeile mit Götter-Schips, hintere
+   Götter verschwinden hinter „+n“ (fitGodSchips, Messung am Zeilenelement). */
+.dsa5h-group .dsa5h-group-fate-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dsa5h-group .dsa5h-group-fate-name {
+  flex: none;
+  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-small);
+}
+
+.dsa5h-group .dsa5h-group-fate-schips {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.dsa5h-group .dsa5h-group-fate-schips .dsa5h-god-schip {
+  height: 22px;
+  margin: 0;
+  cursor: default;
+}
+
+.dsa5h-group .dsa5h-group-fate-schips .dsa5h-god-more {
+  height: 22px;
+  margin: 0;
+  cursor: help;
+}
+
+.dsa5h-group .dsa5h-group-fate .dsa5h-group-btn {
+  align-self: flex-start;
+}
+
+.dsa5h-group .dsa5h-group-side-link {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dotted rgba(244, 232, 214, .6);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dsa5h-group .dsa5h-group-purse {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.dsa5h-group .dsa5h-group-coin {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.dsa5h-group .dsa5h-group-coin img {
+  width: 18px;
+  height: 18px;
+  border: 0;
+}
+
+.dsa5h-group .dsa5h-group-coin input {
+  width: 46px;
+  height: var(--hit-sm);
+  padding: 0 2px;
+  border: 1px solid rgba(224, 192, 128, .35);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, .08);
+  color: var(--headink);
+  font-weight: 700;
+  text-align: center;
+}
+
+.dsa5h-group .dsa5h-group-schips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+
+.dsa5h-group .dsa5h-group-schips .dsa5h-step {
+  width: var(--hit-sm);
+  height: var(--hit-sm);
+  color: var(--headink);
+}
+
+.dsa5h-group .dsa5h-group-attr-rolls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.dsa5h-group .dsa5h-group-attr-die {
+  width: var(--hit-md);
+  height: var(--hit-md);
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  color: #fff;
+  font-family: 'GentiumBasic', serif;
+  font-size: 10px;
+  font-weight: 700;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .6);
+  cursor: pointer;
+  transition: transform .15s ease;
+}
+
+.dsa5h-group .dsa5h-group-gm-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  color: var(--accent);
+  font: 400 var(--fs-meta) 'GentiumBasic', Georgia, serif;
+  letter-spacing: 0;
+  text-transform: none;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.dsa5h-group .dsa5h-group-side-block .dsa5h-group-gm-tag {
+  border-color: #d6bd8a;
+  color: #d6bd8a;
+}
+
+/* Kacheln: drei Größen, je Größe alle gleich hoch */
+.dsa5h-group .dsa5h-group-tiles {
+  display: grid;
+  gap: 8px;
+}
+
+.dsa5h-group .dsa5h-group-tiles.size-s {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.dsa5h-group .dsa5h-group-tiles.size-m {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dsa5h-group .dsa5h-group-tiles.size-l {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.dsa5h-group .dsa5h-group-tile {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+}
+
+/* Rasterelemente dürfen schmaler als ihr Inhalt werden, sonst ragen volle Kacheln aus ihrer Spalte. */
+.dsa5h-group .dsa5h-group-tile,
+.dsa5h-group .dsa5h-group-tile > * {
+  min-width: 0;
+}
+
+.dsa5h-group .dsa5h-group-tile.size-s {
+  justify-items: center;
+  gap: 5px;
+  padding: 8px 6px;
+  font-size: var(--fs-small);
+}
+
+.dsa5h-group .dsa5h-group-tile.size-l {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 12px;
+}
+
+.dsa5h-group .dsa5h-group-member {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dsa5h-group .dsa5h-group-portrait {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #b99a5c;
+  border-radius: 50%;
+  background: #e8dcc6 center / cover no-repeat;
+}
+
+.dsa5h-group .dsa5h-group-portrait.round {
+  width: 48px;
+  height: 48px;
+}
+
+.dsa5h-group .dsa5h-group-portrait.large {
+  width: 84px;
+  height: 100px;
+  border-width: 2px;
+  border-radius: 4px;
+}
+
+.dsa5h-group .dsa5h-group-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dsa5h-group .dsa5h-group-name.center {
+  align-items: center;
+  max-width: 100%;
+  text-align: center;
+}
+
+.dsa5h-group .dsa5h-group-name b {
+  overflow: hidden;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dsa5h-group .dsa5h-group-name small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dsa5h-group .dsa5h-group-tile.size-l .dsa5h-group-name b {
+  font: 19px/1.15 'Andalus', serif;
+  white-space: normal;
+}
+
+.dsa5h-group .dsa5h-group-pool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  color: var(--ink);
+}
+
+.dsa5h-group .dsa5h-group-pool.empty {
+  color: var(--muted);
+}
+
+.dsa5h-group .dsa5h-group-pool-num {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dsa5h-group .dsa5h-group-pool-num input {
+  width: 40px;
+  height: var(--hit-sm);
+  padding: 0 2px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--field);
+  color: var(--ink);
+  font-weight: 700;
+  text-align: center;
+}
+
+.dsa5h-group .dsa5h-group-pool-num small {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.dsa5h-group .dsa5h-group-pool-bar {
+  width: 100%;
+  max-width: 70px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.dsa5h-group .dsa5h-group-pool-bar i {
+  display: block;
+  height: 100%;
+}
+
+.dsa5h-group .dsa5h-group-pool.wounds .dsa5h-group-pool-bar i {
+  background: #b8291e;
+}
+
+.dsa5h-group .dsa5h-group-pool.astralenergy .dsa5h-group-pool-bar i {
+  background: #2f5fbf;
+}
+
+.dsa5h-group .dsa5h-group-pool.karmaenergy .dsa5h-group-pool-bar i {
+  background: #c39a2c;
+}
+
+.dsa5h-group .dsa5h-group-tile-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+}
+
+.dsa5h-group .dsa5h-group-tile-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dsa5h-group .dsa5h-group-tile-pools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.dsa5h-group .dsa5h-group-tile-pools.hidden-values {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+}
+
+.dsa5h-group .dsa5h-group-tile-pools small {
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.dsa5h-group .dsa5h-group-tile-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 22px;
+}
+
+/* Platzhalter „–“ im Fuß nimmt nur seine Breite, sonst drückt er die Schips-Zeile auf null. */
+.dsa5h-group .dsa5h-group-tile-foot > .dsa5h-group-pool {
+  flex: none;
+  width: auto;
+}
+
+/* Schips in einer Zeile, nie umbrechen (Rückmeldung 2026-11-17): Zustände sind nur noch eine Zähl-Plakette. */
+.dsa5h-group .dsa5h-group-member-schips {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.dsa5h-group .dsa5h-group-member-schips .dsa5h-fatepoint {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  margin: 0;
+  background-size: 20px 20px;
+}
+
+.dsa5h-group .dsa5h-group-member-schips .dsa5h-fatepoint:is(span) {
+  cursor: default;
+}
+
+.dsa5h-group .dsa5h-group-mini-pools {
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.dsa5h-group .dsa5h-group-mini.astralenergy {
+  color: #2f5fbf;
+}
+
+.dsa5h-group .dsa5h-group-mini.karmaenergy {
+  color: #9a7618;
+}
+
+.dsa5h-group[data-theme="dark"] .dsa5h-group-mini.astralenergy {
+  color: #7fa4ea;
+}
+
+.dsa5h-group[data-theme="dark"] .dsa5h-group-mini.karmaenergy {
+  color: #e2b84a;
+}
+
+.dsa5h-group .dsa5h-group-cond {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: var(--fs-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dsa5h-group .dsa5h-group-cond.on {
+  color: var(--ink);
+}
+
+.dsa5h-group .dsa5h-group-cond-count {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: none;
+  color: var(--ink);
+  font-size: var(--fs-meta);
+  cursor: pointer;
+}
+
+.dsa5h-group .dsa5h-group-conds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: var(--fs-small);
+}
+
+.dsa5h-group .dsa5h-group-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px 1px 2px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+
+.dsa5h-group .dsa5h-group-chip img {
+  width: 18px;
+  height: 18px;
+  border: 0;
+}
+
+/* Bearbeiten-Modus: Platz für ⋮ und × oben rechts, damit sie nicht über „Bogen öffnen“ bzw. dem Namen liegen. */
+.dsa5h-group .dsa5h-group-tile.size-l.has-tools .dsa5h-group-tile-head {
+  padding-right: 54px;
+}
+
+.dsa5h-group .dsa5h-group-tile.size-m.has-tools .dsa5h-group-member {
+  padding-right: 54px;
+}
+
+.dsa5h-group .dsa5h-group-tile-tools {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: flex;
+  gap: 2px;
+}
+
+.dsa5h-group .dsa5h-group-tile-tools button {
+  width: var(--hit-sm);
+  height: var(--hit-sm);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.dsa5h-group .dsa5h-group-drop {
+  margin: 10px 0 0;
+  padding: 10px;
+  border: 2px dashed var(--line);
+  border-radius: 4px;
+  text-align: center;
+  font-style: italic;
+}
+
+.dsa5h-group .dsa5h-group-hint {
+  margin: 0 0 8px;
+  font-size: var(--fs-small);
+}
+
+/* Knöpfe der Spielleitung, Freigaben, Lager */
+.dsa5h-group .dsa5h-group-btn-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+}
+
+.dsa5h-group .dsa5h-group-btn {
+  min-height: var(--hit-md);
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--field);
+  color: var(--ink);
+  font-family: 'GentiumBasic', serif;
+  font-size: var(--fs-small);
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.dsa5h-group .dsa5h-group-camp {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px 10px;
+}
+
+.dsa5h-group .dsa5h-group-camp-card {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-content: start;
+  gap: 0 10px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--ink);
+  font-family: 'GentiumBasic', serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dsa5h-group .dsa5h-group-camp-card > img,
+.dsa5h-group .dsa5h-group-camp-card > i {
+  grid-row: span 3;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  font-size: 28px;
+  text-align: center;
+}
+
+.dsa5h-group .dsa5h-group-camp-card small {
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.dsa5h-group .dsa5h-group-camp-who {
+  color: var(--accent);
+  font-size: var(--fs-meta);
+}
+
+.dsa5h-group .dsa5h-group-camp-card.ask .dsa5h-group-camp-who {
+  color: var(--ink);
+  text-decoration: underline dotted;
+}
+
+.dsa5h-group .dsa5h-group-camp-card[aria-disabled="true"] {
+  opacity: .7;
+  cursor: default;
+}
+
+.dsa5h-group .dsa5h-group-request-row {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 6px;
+}
+
+.dsa5h-group .dsa5h-group-request-note {
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-small);
+  font-style: italic;
+}
+
+/* Inventar und Reise: Vorlagen des Systems im Rahmen des Bogens; .tab wäre sonst ohne „active“ versteckt. */
+:is(.dsa5h-group, .dsa5h-vehicle) :is(.dsa5h-group-system, .dsa5h-vehicle-system) > .tab {
+  display: block;
+  overflow: visible;
+}
+
+/* Überschriften der Systemvorlagen sind für dunkle Designs hell gesetzt; im hellen Bogen dunkel wie unsere Panels. */
+:is(.dsa5h-group, .dsa5h-vehicle) :is(.dsa5h-group-system, .dsa5h-vehicle-system) .table-title,
+:is(.dsa5h-group, .dsa5h-vehicle) :is(.dsa5h-group-system, .dsa5h-vehicle-system) .table-title .dsadesignbutton,
+:is(.dsa5h-group, .dsa5h-vehicle) :is(.dsa5h-group-system, .dsa5h-vehicle-system) .table-title a {
+  color: var(--ink);
+}
+
+:is(.dsa5h-group, .dsa5h-vehicle) :is(.dsa5h-group-system, .dsa5h-vehicle-system) .groupbox > .table-title {
+  background: var(--title);
+}
+
+/* Reise-Tabelle und weitere Zeilen der Systemvorlagen (#101): mit dunklen Foundry-Designs kämen Zeilen- und Textfarben
+   des Themes durch (dunkel auf dunkel); Zeilen, Text und Eingabefelder folgen den Tokens des Bogens. */
+:is(.dsa5h-group, .dsa5h-vehicle) :is(.dsa5h-group-system, .dsa5h-vehicle-system) .row-section {
+  background: transparent;
+  color: var(--ink);
+}
+
+:is(.dsa5h-group, .dsa5h-vehicle) :is(.dsa5h-group-system, .dsa5h-vehicle-system) .row-section.tableOdd:nth-child(odd) {
+  background: var(--panel);
+}
+
+:is(.dsa5h-group, .dsa5h-vehicle) :is(.dsa5h-group-system, .dsa5h-vehicle-system) .row-section :is(b, span, label, div, i) {
+  color: var(--ink);
+}
+
+/* Beschriftungen von Formularfeldern und Namen in Mitgliederkarten (Besatzung): sonst dunkel auf dunkel im dunklen Bogen. */
+:is(.dsa5h-group, .dsa5h-vehicle) :is(.dsa5h-group-system, .dsa5h-vehicle-system) :is(.form-group > label, .vehicle-stat-field label, h1, h2, h3, h4):not(.table-title *, .healthbar *) {
+  color: var(--ink);
+}
+
+:is(.dsa5h-group, .dsa5h-vehicle) :is(.dsa5h-group-system, .dsa5h-vehicle-system) input:is([type="number"], [type="text"]),
+:is(.dsa5h-group, .dsa5h-vehicle) :is(.dsa5h-group-system, .dsa5h-vehicle-system) select {
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--ink);
+  min-height: var(--hit-sm);
+}
+
+.dsa5h-group .dsa5h-group-note .editor,
+.dsa5h-group .dsa5h-group-note prose-mirror {
+  min-height: 160px;
+  padding: 6px 10px;
+}
+
+.dsa5h-group .dsa5h-group-size button:focus-visible,
+.dsa5h-group .dsa5h-group-edit:focus-visible,
+.dsa5h-group .dsa5h-group-btn:focus-visible,
+.dsa5h-group .dsa5h-group-name:focus-visible,
+.dsa5h-group .dsa5h-group-side-link:focus-visible,
+.dsa5h-group .dsa5h-group-camp-card:focus-visible,
+.dsa5h-group .dsa5h-group-attr-die:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.dsa5h-group .dsa5h-group-cond-count:focus-visible,
+.dsa5h-group .dsa5h-group-member-schips button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.dsa5h-group .dsa5h-group-attr-die:focus-visible {
+  transform: scale(1.3);
+}
+
+@media (hover: hover) {
+  .dsa5h-group .dsa5h-group-attr-die:hover {
+    transform: scale(1.3);
+  }
+
+  .dsa5h-group .dsa5h-group-name:hover b,
+  .dsa5h-group .dsa5h-group-side-link:hover {
+    text-decoration: underline;
+  }
+
+  .dsa5h-group .dsa5h-group-camp-card:not([aria-disabled="true"]):hover,
+  .dsa5h-group .dsa5h-group-btn:not([aria-pressed="true"]):hover {
+    border-color: var(--accent);
+  }
+
+  .dsa5h-group .dsa5h-group-tile-tools button:hover {
+    color: var(--ink);
+  }
+
+  .dsa5h-group .dsa5h-group-cond-count:hover {
+    border-color: var(--accent);
+  }
+}
+
+/* Anfrage an die SL: Dialog des Moduls (DialogV2) und Chatkarte */
+.dsa5h-ask-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dsa5h-ask-body textarea {
+  width: 100%;
+  min-height: 70px;
+  resize: vertical;
+}
+
+.dsa5h-request-card .dsa5h-request-note {
+  font-style: italic;
+}
+
+.dsa5h-request-card .dsa5h-request-actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* --- Fahrzeugbogen (#93) ---
+   Gerüst wie Gruppenbogen (Rail, Kopf, linke Spalte, ein Inhaltsbereich); Seekampf, Besatzung, Ladung, Status und
+   Beschreibung sind Vorlagen des Systems (.dsa5h-vehicle-system, Regeln oben bei den Systemvorlagen des Gruppenbogens). */
+.dsa5h-vehicle .dsa5h-cover-sidebar .dsa5h-vehicle-overview {
+  display: flex;
+  flex-direction: column;
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(224, 192, 128, .2);
+  color: var(--headink);
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-side-label {
+  color: #d6bd8a;
+  font-size: var(--fs-meta);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-bar-track {
+  position: relative;
+  height: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(224, 192, 128, .45);
+  border-radius: 11px;
+  background: rgba(0, 0, 0, .35);
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #7a5a2e;
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-bar.crew .dsa5h-vehicle-bar-fill {
+  background: #3f6a8a;
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-bar-track b {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 100%;
+  font-size: var(--fs-small);
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-bar-track input {
+  width: 44px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-align: right;
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-stats {
+  display: grid;
+  margin: 0;
+  padding: 6px 10px 10px;
+  gap: 2px;
+  color: var(--headink);
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-stats > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--fs-small);
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-stats dt {
+  color: #d6bd8a;
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-stats dd {
+  margin: 0;
+  color: var(--headink);
+  font-weight: 700;
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-type input {
+  min-width: 120px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-type input::placeholder {
+  color: var(--headmuted);
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-intro {
+  margin: 0 0 8px;
+  font-size: var(--fs-small);
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-actions button {
+  min-height: var(--hit-md);
+  padding: 2px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-crew-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 10px;
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-crew-op {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-crew-op small {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-portrait {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #b99a5c;
+  border-radius: 50%;
+  background: #e8dcc6 center / cover no-repeat;
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-travel {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px 10px;
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 4px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--field);
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-stat b {
+  font-size: var(--fs-panel-title);
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-stat small {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 10px 8px;
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-mode {
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--field);
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-mode.off {
+  opacity: .45;
+  text-decoration: line-through;
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-cargo-track {
+  height: 10px;
+  margin: 8px 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--field);
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-cargo-track > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-link {
+  margin: 0 10px 8px;
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+}
+
+/* Smartphone und schmales Fenster (.dsa5h-vehicle-compact, _applyCompact()): Übersicht oben im Titelblatt auf hellem Grund. */
+.dsa5h-vehicle.dsa5h-vehicle-compact [data-vehicle-overview-slot] .dsa5h-vehicle-overview {
+  --headink: var(--ink);
+  margin: 0 0 10px;
+}
+
+.dsa5h-vehicle.dsa5h-vehicle-compact [data-vehicle-overview-slot] .dsa5h-vehicle-bar {
+  border-bottom-color: var(--line);
+}
+
+.dsa5h-vehicle.dsa5h-vehicle-compact [data-vehicle-overview-slot] :is(.dsa5h-vehicle-side-label, .dsa5h-vehicle-stats dt) {
+  color: var(--accent);
+}
+
+.dsa5h-vehicle.dsa5h-vehicle-compact [data-vehicle-overview-slot] .dsa5h-vehicle-bar-track {
+  border-color: var(--line);
+  background: var(--field);
+}
+
+.dsa5h-vehicle .dsa5h-vehicle-bar-track:focus-within,
+.dsa5h-vehicle .dsa5h-vehicle-actions button:focus-visible,
+.dsa5h-vehicle .dsa5h-vehicle-crew-op:focus-visible,
+.dsa5h-vehicle .dsa5h-vehicle-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+@media (hover: hover) {
+  .dsa5h-vehicle .dsa5h-vehicle-actions button:hover,
+  .dsa5h-vehicle .dsa5h-vehicle-link:hover {
+    background: var(--field);
+  }
+}
+
 /* ==========================================================================
    8. Eigenschaften
    ========================================================================== */
@@ -3366,6 +4750,51 @@
   min-height: 18px;
 }
 
+/* --- Kreatur (#54): Werkzeuge im Panel-Titel, Schalter in Wertezeilen --- */
+
+.dsa5-helpers-sheet .dsa5h-content .dsa5h-panel-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dsa5-helpers-sheet .dsa5h-content :is(.dsa5h-panel-tool, .dsa5h-defense-toggle) {
+  min-width: var(--hit-sm);
+  min-height: var(--hit-sm);
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dsa5-helpers-sheet .dsa5h-content .dsa5h-defense-toggle {
+  margin-left: 6px;
+}
+
+.dsa5-helpers-sheet .dsa5h-content .dsa5h-defense-toggle[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.dsa5-helpers-sheet .dsa5h-content :is(.dsa5h-panel-tool, .dsa5h-defense-toggle):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.dsa5-helpers-sheet .dsa5h-content .dsa5h-indent {
+  padding-left: 14px;
+}
+
+@media (hover: hover) {
+  .dsa5-helpers-sheet .dsa5h-content :is(.dsa5h-panel-tool, .dsa5h-defense-toggle):hover {
+    border-color: var(--accent);
+  }
+}
+
 /* --- Abenteuerpunkte --- */
 
 .dsa5-helpers-sheet .dsa5h-content .xp-grid {
@@ -3409,6 +4838,26 @@
 /* ==========================================================================
    9. Talente
    ========================================================================== */
+
+/* --- Gruppenbogen (#55): Talente der Gruppe --- */
+.dsa5h-group .dsa5h-content .dsa5h-group-skill-row {
+  grid-template-columns: minmax(0, 1.4fr) 60px minmax(0, 1fr) minmax(0, 2fr);
+}
+
+/* Feste Breite für die Knöpfe der SL: mit „auto“ wäre die Spalte im Kopf leer und schmal, die Spalten verrutschten. */
+.dsa5h-group .dsa5h-content .dsa5h-group-skill-row.gm {
+  grid-template-columns: minmax(0, 1.3fr) 50px minmax(0, 1fr) minmax(0, 1.5fr) 184px;
+}
+
+.dsa5h-group .dsa5h-group-roll-btns {
+  display: flex;
+  gap: 4px;
+}
+
+.dsa5h-group .dsa5h-group-roll-btns .dsa5h-group-btn {
+  min-height: var(--hit-sm);
+  padding: 0 7px;
+}
 
 /* --- Talentgruppen & Zeilen --- */
 
@@ -3667,6 +5116,52 @@
 /* ==========================================================================
    10. Kampf
    ========================================================================== */
+
+/* --- Kreatur (#54): Kampfwerte als Reihe, natürliche Rüstung --- */
+
+.dsa5-helpers-sheet .dsa5h-content .dsa5h-creature-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+}
+
+.dsa5-helpers-sheet .dsa5h-content .dsa5h-creature-stat {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+}
+
+.dsa5-helpers-sheet .dsa5h-content .dsa5h-creature-stat strong {
+  display: grid;
+  place-items: center;
+  height: 34px;
+  font-size: var(--fs-big);
+}
+
+.dsa5-helpers-sheet .dsa5h-content .dsa5h-creature-stat small {
+  font-size: var(--fs-meta);
+  color: var(--muted);
+  text-align: center;
+}
+
+.dsa5-helpers-sheet .dsa5h-die-dodge {
+  background-image: url('../../../systems/dsa5/icons/dice/d20ge.svg');
+}
+
+.dsa5-helpers-sheet .dsa5h-content .dsa5h-creature-armor-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.dsa5-helpers-sheet .dsa5h-content .dsa5h-creature-armor-row img {
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+}
 
 /* --- Kampftechnik-Verweis --- */
 
@@ -5645,6 +7140,11 @@
    11. Magie & Religion
    ========================================================================== */
 
+/* Kreaturbogen (#54): wie im Systembogen (creature-magic.hbs/creature-religion.hbs) ohne Traditionsleiste. */
+.dsa5-helpers-sheet.dsa5h-creature .dsa5h-tradition-header {
+  display: none;
+}
+
 /* --- Traditionsleiste --- */
 
 /* Niedriger als vorher (war padding:10px rundum + 5px Label-Abstand) — Nutzer-Feedback 2026-09-19: "sollte nicht
@@ -6396,6 +7896,237 @@
   background: none;
 }
 
+/* --- Laden und Schatz (Issues #77/#78, Variante C „Ware und Beutel“, Vorlage merchant/shop.hbs) --- */
+.dsa5-helpers-sheet .dsa5h-shop-window,
+.dsa5-helpers-sheet .dsa5h-merchant-admin {
+  min-width: 0;
+}
+
+/* Container für die Breitenregel „Ware und Beutel untereinander“ (Abschnitt 18) */
+.dsa5-helpers-sheet .dsa5h-shop-window {
+  container-type: inline-size;
+  /* Im Fenster scrollen statt über den Rand hinauszuragen (lange Beutel, live 2026-11-18 mit 20 Gegenständen). */
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.dsa5-helpers-sheet .dsa5h-shop {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  color: var(--ink);
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-parties {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+  padding: 10px;
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-party {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-party > img {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-party > div {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-party small {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-small,
+.dsa5-helpers-sheet .dsa5h-shop-act,
+.dsa5-helpers-sheet .dsa5h-shop-seg button,
+.dsa5-helpers-sheet .dsa5h-shop-chip {
+  min-height: var(--hit-sm);
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--field);
+  color: var(--ink);
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-small {
+  flex: none;
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-chip {
+  border-radius: 14px;
+}
+
+.dsa5-helpers-sheet .dsa5h-shop :is(.dsa5h-shop-seg button, .dsa5h-shop-chip)[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--onaccent, #fff);
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-toolbar-row input[type="search"] {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-seg {
+  display: inline-flex;
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-seg button + button {
+  border-left-width: 0;
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-col h3 {
+  margin: 0 0 2px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--field);
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-row[hidden] {
+  display: none;
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-row > img {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  object-fit: contain;
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-row.featured {
+  border-color: var(--accent);
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-row.poor .dsa5h-shop-price {
+  color: #a8501a;
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-small);
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-name small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-qty,
+.dsa5-helpers-sheet .dsa5h-shop-price {
+  color: var(--muted);
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-price {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-epic {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-epic > img {
+  max-width: 50%;
+  border: 0;
+}
+
+.dsa5-helpers-sheet .dsa5h-shop-garadan {
+  width: 48px;
+  height: 48px;
+  background: center / contain no-repeat;
+}
+
+.dsa5-helpers-sheet :is(.dsa5h-shop-small, .dsa5h-shop-act, .dsa5h-shop-seg button, .dsa5h-shop-chip):focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+@media (hover: hover) {
+  .dsa5-helpers-sheet :is(.dsa5h-shop-small, .dsa5h-shop-act, .dsa5h-shop-seg button, .dsa5h-shop-chip):hover {
+    border-color: var(--accent);
+  }
+}
+
 /* ==========================================================================
    13. Status
    ========================================================================== */
@@ -7072,6 +8803,18 @@
   .dsa5-helpers-sheet .dsa5h-attr-tiles {
     grid-template-columns: repeat(4, 1fr) !important;
   }
+
+  /* Leiste oben (z. B. schmales herausgelöstes Fenster, #105): kein Etikett neben dem Knopf, es läge hinter den
+     Nachbarknöpfen – wie im Click-Dummy (Schmal, .rail-label). Der Reitertitel steht über dem Inhalt. */
+  .dsa5-helpers-sheet nav.dsa5h-rail .dsa5h-rail-label {
+    display: none !important;
+  }
+}
+
+@container (max-width: 640px) {
+  .dsa5-helpers-sheet .dsa5h-shop-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @container (max-width: 700px) {
@@ -7139,14 +8882,64 @@
   }
 }
 
+/* --- Gruppenbogen (#55) auf dem Smartphone und im schmalen Fenster (.dsa5h-group-compact, _applyCompact()) ---
+   Die Übersicht (Kasse, Schips, Proben, Reisetempo) steht oben im Titelblatt auf hellem Grund, mittlere Kacheln
+   einspaltig, Talentzeilen zweizeilig (Übrige und Knöpfe der SL darunter). */
+.dsa5h-group.dsa5h-group-compact [data-group-overview-slot] .dsa5h-group-overview {
+  --headink: var(--ink);
+  --headmuted: var(--muted);
+  margin: 0 0 10px;
+}
+
+.dsa5h-group.dsa5h-group-compact [data-group-overview-slot] .dsa5h-group-side-block {
+  border-bottom-color: var(--line);
+}
+
+.dsa5h-group.dsa5h-group-compact [data-group-overview-slot] .dsa5h-group-side-label,
+.dsa5h-group.dsa5h-group-compact [data-group-overview-slot] .dsa5h-group-side-block .dsa5h-group-gm-tag {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.dsa5h-group.dsa5h-group-compact [data-group-overview-slot] .dsa5h-group-coin input {
+  border-color: var(--line);
+  background: var(--field);
+}
+
+.dsa5h-group.dsa5h-group-compact [data-group-overview-slot] .dsa5h-group-side-link {
+  border-bottom-color: var(--muted);
+}
+
+.dsa5h-group.dsa5h-group-compact .dsa5h-group-tiles.size-m {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.dsa5h-group.dsa5h-group-compact .dsa5h-content .dsa5h-group-skill-row,
+.dsa5h-group.dsa5h-group-compact .dsa5h-content .dsa5h-group-skill-row.gm {
+  grid-template-columns: minmax(0, 1fr) 52px minmax(0, 1fr);
+  row-gap: 2px;
+}
+
+.dsa5h-group.dsa5h-group-compact .dsa5h-content .row.dsa5h-group-skill-row > :nth-child(n+4) {
+  grid-column: 1 / -1;
+}
+
+.dsa5h-group.dsa5h-group-compact .dsa5h-content .row-head.dsa5h-group-skill-row > :nth-child(n+4) {
+  display: none;
+}
+
+.dsa5h-group.dsa5h-group-compact .dsa5h-group-camp {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 /* --- Schmales Fenster: Titelblatt einspaltig (.dsa5h-narrow, _applyNarrow(), Nutzer-Entscheidung 2026-10-20) ---
    Unter 560 px Inhalt wie auf dem Smartphone: Kopf oben wie auf den anderen Reitern, die Leiste (nur noch der Kasten
    „Statuseffekte | Persönliche Daten“) steht im Titelblatt-Reiter unter den Favoriten, auf hellem Grund. Früher zwei
    Container-Regeln auf .dsa5h-main selbst, die nie griffen (und gegriffen schlechter aussahen). */
 .dsa5-helpers-sheet.dsa5h-narrow[data-tab="cover"] .dsa5h-main {
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto auto minmax(0, 1fr);
-  grid-template-areas: "head" "attrbar" "tabtitle" "content";
+  grid-template-rows: auto auto auto auto minmax(0, 1fr);
+  grid-template-areas: "head" "attrbar" "notice" "tabtitle" "content";
 }
 
 .dsa5-helpers-sheet.dsa5h-narrow[data-tab="cover"] [data-tab-panel="cover"] > .dsa5h-cover-sidebar {
@@ -7648,7 +9441,36 @@ body.theme-dark .application .dsa5h-maneuver-panel .dsa5h-maneuver-row.active { 
 
 /* Abstand zum Zierrahmen unten (DSA5-Design „Immersive“): der Knopf klebte sonst am Rahmen (Rückmeldung 2026-10-20). */
 .dsa5-helpers-sheet-settings .dsa5h-sheet-settings > .form-footer {
+  flex: none;
   margin: 16px 0 18px;
+}
+
+/* Issue #108: Das Fenster wuchs mit der Zahl der Einstellungen über den Bildschirm hinaus (Foundry begrenzt Fenster mit
+   automatischer Höhe nicht), unten waren Einstellungen und Speichern nicht erreichbar. Jetzt höchstens Bildschirmhöhe,
+   die Liste scrollt, Speichern bleibt sichtbar. */
+.dsa5-helpers-sheet-settings {
+  max-height: calc(100dvh - 16px);
+}
+
+.dsa5-helpers-sheet-settings .window-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.dsa5-helpers-sheet-settings .dsa5h-sheet-settings {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.dsa5-helpers-sheet-settings .dsa5h-sheet-settings-fields {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
 }
 
 /* ==========================================================================

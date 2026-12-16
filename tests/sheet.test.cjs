@@ -70,7 +70,7 @@ function houseRulesUrl(){return dataUrl(read('scripts/house-rules/rules.js').rep
 function houseRulesAppUrl(){return dataUrl(read('scripts/apps/house-rules.js').replace("'../house-rules/rules.js'",JSON.stringify(houseRulesUrl())));}
 // Echter Anzeigehelfer aus der installierten Rüstkammer II, keine nachgebaute Berechnung.
 function energyZonesUrl(){const dir=path.join(dataRoot,'modules/dsa5-armory2/modules');if(!fs.existsSync(path.join(dir,'energyzones.js')))return 'file:///unavailable-armory-test-module.js';return dataUrl(fs.readFileSync(path.join(dir,'energyzones.js'),'utf8').replace(/['"]\.\/hitlocation\.js['"]/,JSON.stringify(dataUrl(fs.readFileSync(path.join(dir,'hitlocation.js'),'utf8')))));}
-async function loadSheet(){if(Sheet)return Sheet;global.ResizeObserver??=class{observe(){}};global.document??={fonts:{ready:Promise.resolve()}};global.game={release:{generation:targetGeneration},i18n:{localize,has:key=>(lookup(own,key)??lookup(de,key))!==undefined},settings:{get:()=> 'light'}};global.dsa5={sheets:{ActorSheetdsa5Character:class{tabGroups={};_getHeaderControls(){return [{action:'system'}];}async _prepareContext(){return this.context;}showLimited(){return !!this.limited;}async prepareCompanionTab(){this.companionPrepared=true;}}}};if(targetGeneration===13)delete global.dsa5.sheets.ActorSheetdsa5Character.prototype.prepareCompanionTab;({Dsa5HelpersCharacterSheet:Sheet,createCharacterSheet:createSheet}=await import(dataUrl(read('scripts/sheets/dsa5-helpers-character-sheet.js').replace("'../compat/powersource-dialog.js'",JSON.stringify(dataUrl(read('scripts/compat/powersource-dialog.js')))).replace("foundry.utils.getRoute('modules/dsa5-armory2/modules/energyzones.js')",JSON.stringify(energyZonesUrl())).replace("'../skill-suggestions/context.js'",JSON.stringify(suggestionsUrl())).replace("'../compat/steigerungsplaner.js'",JSON.stringify(dataUrl(read('scripts/compat/steigerungsplaner.js')))).replace("'../house-rules/rules.js'",JSON.stringify(houseRulesUrl())).replace("'./almanac.js'",JSON.stringify(dataUrl(read('scripts/sheets/almanac.js')))).replace("'./god-schips.js'",JSON.stringify(dataUrl(read('scripts/sheets/god-schips.js')))).replace("'../banner-upload.js'",JSON.stringify(dataUrl(read('scripts/banner-upload.js')))).replace("'../apps/house-rules.js'",JSON.stringify(houseRulesAppUrl())))));return Sheet;}
+async function loadSheet(){if(Sheet)return Sheet;global.ResizeObserver??=class{observe(){}};global.document??={fonts:{ready:Promise.resolve()}};global.game={release:{generation:targetGeneration},i18n:{localize,has:key=>(lookup(own,key)??lookup(de,key))!==undefined},settings:{get:()=> 'light'}};global.dsa5={sheets:{ActorSheetdsa5Character:class{tabGroups={};_getHeaderControls(){return [{action:'system'}];}async _prepareContext(){return this.context;}showLimited(){return !!this.limited;}async prepareCompanionTab(){this.companionPrepared=true;}}}};if(targetGeneration===13)delete global.dsa5.sheets.ActorSheetdsa5Character.prototype.prepareCompanionTab;({Dsa5HelpersCharacterSheet:Sheet,createCharacterSheet:createSheet}=await import(dataUrl(read('scripts/sheets/dsa5-helpers-character-sheet.js').replace("'../compat/powersource-dialog.js'",JSON.stringify(dataUrl(read('scripts/compat/powersource-dialog.js')))).replace("foundry.utils.getRoute('modules/dsa5-armory2/modules/energyzones.js')",JSON.stringify(energyZonesUrl())).replace("'../skill-suggestions/context.js'",JSON.stringify(suggestionsUrl())).replace("'../compat/steigerungsplaner.js'",JSON.stringify(dataUrl(read('scripts/compat/steigerungsplaner.js')))).replace("'../house-rules/rules.js'",JSON.stringify(houseRulesUrl())).replace("'./almanac.js'",JSON.stringify(dataUrl(read('scripts/sheets/almanac.js')))).replace("'./god-schips.js'",JSON.stringify(dataUrl(read('scripts/sheets/god-schips.js')))).replace("'./item-tooltips.js'",JSON.stringify(dataUrl(read('scripts/sheets/item-tooltips.js')))).replace("'../banner-upload.js'",JSON.stringify(dataUrl(read('scripts/banner-upload.js')))).replace("'../apps/house-rules.js'",JSON.stringify(houseRulesAppUrl())))));return Sheet;}
 async function prepare(){const C=await loadSheet(),f=fixture(),sheet=new C();Object.assign(sheet,{context:f.context,actor:f.actor,isEditable:true});return {sheet,context:await sheet._prepareContext({}),actor:f.actor};}
 function elements(html,predicate){return dom.findAll(predicate,parseDocument(html).children);}
 test('all templates and CSS parse',()=>{for(const p of modulePaths)H.precompile(read(p));postcss.parse(read('styles/dsa5-helpers-character-sheet.css'));});
@@ -123,7 +123,7 @@ test('mobile (#64): own rolls as a bottom sheet, tablet setting, card buttons fo
  assert(read('styles/dsa5-helpers-mobile.css').includes(':is(#chat, #chat-notifications, .dsa5h-m-roll-card) .chat-message {'),'Kartenstil wie im Chat');
 });
 // Issue #7: Hover-Effekte nur in @media (hover: hover), damit sie auf Touch-Geräten nicht hängen bleiben (Modul und Click-Dummy).
-test('click dummy: every page loads the page menu and is listed there, with every link pointing at an existing page',()=>{const dir=path.join(root,'clickdummy');const pages=fs.readdirSync(dir,{recursive:true}).map(p=>p.split(path.sep).join('/')).filter(p=>p.endsWith('.html')&&!p.endsWith('.dc.html')&&!p.includes('vendor/'));const menu=read('clickdummy/pages.js');const listed=new Set([...menu.matchAll(/\["([\w/.-]+\.html)[?#"]/g)].map(m=>m[1]));for(const p of pages){assert.match(read('clickdummy/'+p),/<script src="(\.\.\/)?pages\.js(\?v=\d+)?"><\/script>/,p+' does not load pages.js');assert(listed.has(p),p+' missing in pages.js');}for(const p of listed)assert(pages.includes(p),'pages.js lists missing page '+p);});
+test('click dummy: every page loads the page menu and is listed there, with every link pointing at an existing page',()=>{const dir=path.join(root,'clickdummy');const pages=fs.readdirSync(dir,{recursive:true}).map(p=>p.split(path.sep).join('/')).filter(p=>p.endsWith('.html')&&!p.endsWith('.dc.html')&&!p.includes('vendor/'));const menu=read('clickdummy/pages.js');const listed=new Set([...menu.matchAll(/"([\w/.-]+\.html)[?#"]/g)].map(m=>m[1]));for(const p of pages){assert.match(read('clickdummy/'+p),/<script src="(\.\.\/)?pages\.js(\?v=\d+)?"><\/script>/,p+' does not load pages.js');assert(listed.has(p),p+' missing in pages.js');}for(const p of listed)assert(pages.includes(p),'pages.js lists missing page '+p);});
 test('every :hover rule sits inside @media (hover: hover)',()=>{for(const file of ['styles/dsa5-helpers-character-sheet.css','styles/dsa5-helpers-roll-dialog.css','clickdummy/style.css']){const bad=[];postcss.parse(read(file)).walkRules(rule=>{if(!/:hover\b/.test(rule.selector))return;let ok=false;for(let p=rule.parent;p&&p.type==='atrule';p=p.parent)if(p.name==='media'&&/\(\s*hover\s*:\s*hover\s*\)/.test(p.params))ok=true;if(!ok)bad.push(rule.selector.replace(/\s+/g,' '));});assert.deepEqual(bad,[],file+': :hover outside @media (hover: hover)');}});
 test('full hero renders all ten tabs, real item bindings and no duplicate form names',async()=>{const {context}=await prepare();const html=render(context);const panels=elements(html,el=>el.attribs?.['data-tab-panel']);assert.equal(panels.length,targetGeneration===13?9:10);assert(html.includes('data-action="rollAggregatedProbe"'));assert(html.includes('data-which="3"'));assert(!html.includes('data-item-id="bag-child"'),'bag contents belong to the DSA5 item sheet, not a sheet-side dialog');assert(html.includes('OWNER_SECRET'));assert(html.includes('GM_SECRET'));const names=elements(html,el=>el.attribs?.name).map(el=>el.attribs.name);assert.equal(names.length,new Set(names).size,'duplicate form field names');assert(!html.includes('TabInProgress'));});
 test('limited rendering excludes private actor data',async()=>{const {sheet}=await prepare();sheet.limited=true;const context=await sheet._prepareContext({});const html=render(context);assert(!html.includes('OWNER_SECRET'));assert(!html.includes('GM_SECRET'));assert(!html.includes('data-tab-panel'));assert(html.includes('Public biography'));assert.equal(Sheet.LIMITEDPARTS,Sheet.PARTS);});
@@ -202,8 +202,8 @@ test('play mode disables FW correction, preserves rolls',async()=>{const {sheet}
 test('favorites use actor flags, remove missing items and enforce ownership',async()=>{const {sheet,actor,context}=await prepare();assert.equal(context.dsa5h.favorites.missing,undefined);assert.equal(context.dsa5h.favoriteGroups.length,2);await Sheet.DEFAULT_OPTIONS.actions.dsa5hFavorite.call(sheet,{}, {dataset:{itemId:'skill'}});assert.deepEqual(actor.saved.value,['weapon']);delete actor.saved;sheet.isEditable=false;await Sheet.DEFAULT_OPTIONS.actions.dsa5hFavorite.call(sheet,{}, {dataset:{itemId:'spell'}});assert.equal(actor.saved,undefined);});
 test('empty character still renders every tab',async()=>{const {sheet}=await prepare();sheet.context.prepare={};sheet.context.conditions=[];const html=render(await sheet._prepareContext({}));assert.equal(elements(html,el=>el.attribs?.['data-tab-panel']).length,targetGeneration===13?9:10);assert(html.includes(localize('DSA5HELPERS.NoFavorites')));});
 test('companion context is prepared for the custom root',async()=>{const {sheet}=await prepare();assert.equal(!!sheet.companionPrepared,targetGeneration>=14);});
-test('every static action exists in module, Foundry or DSA5 action tables',()=>{const sources=[read('scripts/sheets/dsa5-helpers-character-sheet.js'),...systemJs(['actor/actor-sheet.js','actor/character-sheet.js',...(targetGeneration>=14?['actor/companions/companion-handler-class.js']:[])]),fs.readFileSync(path.join(app,'client/applications/api/document-sheet.mjs'),'utf8')].join('\n');for(const p of modulePaths)for(const [,action]of read(p).matchAll(/data-action="([\w-]+)"/g))assert(new RegExp('\\b'+action+'\\s*:').test(sources),action+' has no registered handler');});
-test('form field paths are present in installed system templates',()=>{const gather=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?gather(path.join(dir,e.name)):e.name.endsWith('.hbs')?[fs.readFileSync(path.join(dir,e.name),'utf8')]:[]);const refs=gather(path.join(dataRoot,'systems/dsa5/templates')).join('\n');const bundle=fs.existsSync(systemBundle)?fs.readFileSync(systemBundle,'utf8'):'';const inSchema=field=>{if(field==='systemFields.happyTalents.fields.value')return /happyTalents:new \w+\(\{value:new \w+\(\{initial:""/.test(bundle);const m=field.match(/^systemFields\.(tradition|guidevalue|energyfactor)\.fields\.(magical|clerical)$/);return !!m&&new RegExp(m[1]+':new \\w+\\(\\{magical:new \\w+\\(\\{initial:[^}]*label:"'+m[1]+'"[^}]*\\}\\),clerical:').test(bundle);};for(const source of modulePaths.map(read))for(const [field]of source.matchAll(/systemFields\.[\w.]+/g))assert(refs.includes(field)||inSchema(field)||(/^systemFields\.(tradition|guidevalue|energyfactor|happyTalents)\./.test(field)&&source.includes(field.split('.').slice(0,2).join('.')+')}}')||source.includes(field.split('.').slice(0,2).join('.')+'}}')),'unverified system schema path: '+field);});
+test('every static action exists in module, Foundry or DSA5 action tables',()=>{const sources=[read('scripts/sheets/dsa5-helpers-character-sheet.js'),read('scripts/sheets/dsa5-helpers-npc-sheet.js'),...systemJs(['actor/actor-sheet.js','actor/character-sheet.js',...(targetGeneration>=14?['actor/companions/companion-handler-class.js']:[])]),fs.readFileSync(path.join(app,'client/applications/api/document-sheet.mjs'),'utf8')].join('\n');for(const p of modulePaths)for(const [,action]of read(p).matchAll(/data-action="([\w-]+)"/g))assert(new RegExp('\\b'+action+'\\s*:').test(sources),action+' has no registered handler');});
+test('form field paths are present in installed system templates',()=>{const gather=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?gather(path.join(dir,e.name)):e.name.endsWith('.hbs')?[fs.readFileSync(path.join(dir,e.name),'utf8')]:[]);const refs=gather(path.join(dataRoot,'systems/dsa5/templates')).join('\n');const bundle=fs.existsSync(systemBundle)?fs.readFileSync(systemBundle,'utf8'):'';const inSchema=field=>{if(field==='systemFields.happyTalents.fields.value')return /happyTalents:new \w+\(\{value:new \w+\(\{initial:""/.test(bundle);const m=field.match(/^systemFields\.(tradition|guidevalue|energyfactor|happyTalents)\.fields\.(magical|clerical)$/);return !!m&&new RegExp(m[1]+':new \\w+\\(\\{magical:new \\w+\\(\\{initial:[^}]*label:"'+m[1]+'"[^}]*\\}\\),clerical:').test(bundle);};for(const source of modulePaths.map(read))for(const [field]of source.matchAll(/systemFields\.[\w.]+/g))assert(refs.includes(field)||inSchema(field)||(/^systemFields\.(tradition|guidevalue|energyfactor|happyTalents)\./.test(field)&&source.includes(field.split('.').slice(0,2).join('.')+')}}')||source.includes(field.split('.').slice(0,2).join('.')+'}}')),'unverified system schema path: '+field);});
 test('localization keys used by nonempty hero resolve',async()=>{missing.clear();const {context}=await prepare();render(context);const unresolved=[...missing].filter(k=>k && !['Swords','Test coin'].includes(k));assert.deepEqual(unresolved,[]);});
 
 test('spell extensions are matched like SpellExtension.forSource (#84)',async()=>{
@@ -536,6 +536,7 @@ test('changelog window and settings: template, localization and registration ord
  assert.equal(elements(full,el=>el.attribs?.['data-action']==='jumpTo').length,2);assert.deepEqual(details.map(d=>'open' in d.attribs),[true,false],'only the newest version starts open');assert.deepEqual([...missing],[]);
  const entry=read('scripts/dsa5-helpers.js');for(const key of ['defaultSheet','lastSeenVersion'])assert(entry.indexOf(`'${key}'`)<entry.indexOf('if (!Dsa5HelpersCharacterSheet)'),key+' must be registered even without the DSA5 sheet');
  assert(/makeDefault: game\.settings\.get\('dsa5-helpers', 'defaultSheet'\)/.test(entry));
+assert(/types: \['creature'\], makeDefault: game\.settings\.get\('dsa5-helpers', 'defaultCreatureSheet'\)/.test(entry),'creature sheet default via setting');assert(entry.indexOf("'defaultCreatureSheet'")<entry.indexOf('registerSheet('),'defaultCreatureSheet registered before sheets');assert(/key: 'defaultCreatureSheet', kind: 'checkbox', when: \(\) => !isFoundry13\(\)/.test(read('scripts/apps/sheet-settings.js')),'creature default in sheet menu, v14 only');for(const lang of ['de','en']){const l=JSON.parse(read(`lang/${lang}.json`)).DSA5HELPERS;assert(l.Settings.DefaultCreatureSheet.Name&&l.Settings.DefaultCreatureSheet.Hint,lang+' DefaultCreatureSheet');}
  for(const lang of ['de','en']){const l=JSON.parse(read(`lang/${lang}.json`)).DSA5HELPERS;for(const k of ['Title','Open','Hint','Updated','ShowAll','OnGitHub','Missing','Versions'])assert(l.Changelog[k],lang+' Changelog.'+k);assert(l.Settings.DefaultSheet.Name&&l.Settings.DefaultSheet.Hint);}
 });
 test('Steigerungsplaner (#17): advanceWrapper is inherited, planner tab only with the planner module',async()=>{
@@ -1230,7 +1231,9 @@ test('#47: real armory display data, capability gate, independent edit controls 
   for(const key of keys)actor.system.status.energyZones[key]={value:0,max:0,failed:false,resistPenalty:0};
   const stored=JSON.stringify(actor.system.status.energyZones);
   ctx=await sheet._prepareContext({});
-  assert.equal(ctx.dsa5h.body.zones[0].energy.value,2,'first-use display matches the real zone editor');
+  // Erstgebrauch: genau die Werte von Rüstkammer II (bis 8.2.5 volle Zone, ab 8.2.6 der gespeicherte Wert).
+  const {default:RealZones}=await import(require('node:url').pathToFileURL(path.join(dataRoot,'modules/dsa5-armory2/modules/energyzones.js')).href);
+  assert.equal(ctx.dsa5h.body.zones[0].energy.value,RealZones.getZoneDisplayData(actor).head.value,'first-use display matches the real zone editor');
   assert.equal(ctx.dsa5h.body.zones[0].energy.max,3,'capacity is provided by Rüstkammer II, not the stored zero');
   assert.equal(JSON.stringify(actor.system.status.energyZones),stored,'display never initializes or saves actor fields');
   actor.system.status.energyZones.head.value=1;
@@ -1314,6 +1317,58 @@ test('v13: factory resolves game.dsa5 after init and keeps existing sheet id, om
   assert(!html.includes('data-tradition-kind="ceremonial"'));
   assert.deepEqual(sheet._getHeaderControls(),[]);
  } finally {global.game=savedGame;global.dsa5=savedSystem;}
+});
+
+test('Schatz/Händler: Rückweg führt auf den vorherigen Bogen (#54)', async () => {
+ const savedFoundry=global.foundry;
+ const get=(o,k)=>k.split('.').reduce((a,p)=>a?.[p],o);
+ const set=(o,k,v)=>{const ps=k.split('.');let a=o;for(const p of ps.slice(0,-1))a=a[p]??={};a[ps.at(-1)]=v;};
+ class ForcedDeletion {}
+ global.foundry={utils:{getProperty:get,setProperty:set,hasProperty:(o,k)=>get(o,k)!==undefined||k.split('.').slice(0,-1).reduce((a,p)=>a?.[p],o)?.hasOwnProperty(k.split('.').at(-1))},data:{operators:{ForcedDeletion}}};
+ try {
+  const {applyMerchantReturn}=await esm('scripts/compat/merchant-return.js');
+  const actor=(type,core,stored)=>({type,getFlag:(scope,key)=>scope==='core'?core:(key==='sheetBeforeMerchant'?stored:undefined)});
+  // Hinweg (dsa5-core „In Schatz umwandeln“): bisherigen Bogen merken, '' = Standard-Bogen
+  let ch={flags:{core:{sheetClass:'dsa5.CreatureMerchantSheetDSA5'}},system:{merchant:{merchantType:'loot'}}};
+  assert.equal(applyMerchantReturn(actor('creature','dsa5-helpers.Dsa5HelpersCreatureSheet'),ch),'remember');
+  assert.equal(ch.flags['dsa5-helpers'].sheetBeforeMerchant,'dsa5-helpers.Dsa5HelpersCreatureSheet');
+  ch={flags:{core:{sheetClass:'dsa5.CreatureMerchantSheetDSA5'}}};applyMerchantReturn(actor('creature',undefined),ch);assert.equal(ch.flags['dsa5-helpers'].sheetBeforeMerchant,'');
+  // Rückweg: System setzt fest den Systembogen → gemerkter Bogen, Merkzettel gelöscht
+  ch={flags:{core:{sheetClass:'dsa5.ActorSheetdsa5Creature'}},system:{merchant:{merchantType:'none'}}};
+  assert.equal(applyMerchantReturn(actor('creature','dsa5.CreatureMerchantSheetDSA5','dsa5-helpers.Dsa5HelpersCreatureSheet'),ch),'restore');
+  assert.equal(ch.flags.core.sheetClass,'dsa5-helpers.Dsa5HelpersCreatureSheet');assert(ch.flags['dsa5-helpers'].sheetBeforeMerchant instanceof ForcedDeletion);
+  // Ohne Merkzettel: Standard-Bogen nur, wenn unserer Standard ist
+  ch={flags:{core:{sheetClass:'dsa5.ActorSheetdsa5Creature'}}};assert.equal(applyMerchantReturn(actor('creature','dsa5.CreatureMerchantSheetDSA5'),ch,{},true),'restore');assert.equal(ch.flags.core.sheetClass,'');
+  ch={flags:{core:{sheetClass:'dsa5.ActorSheetdsa5Creature'}}};assert.equal(applyMerchantReturn(actor('creature','dsa5.CreatureMerchantSheetDSA5'),ch,{},false),undefined);assert.equal(ch.flags.core.sheetClass,'dsa5.ActorSheetdsa5Creature');
+  // Ausdrückliche Wahl über unseren Umschalter bleibt, Merkzettel wird trotzdem gelöscht
+  ch={flags:{core:{sheetClass:'dsa5.ActorSheetdsa5Creature'}}};assert.equal(applyMerchantReturn(actor('creature','dsa5.CreatureMerchantSheetDSA5','x'),ch,{dsa5hSheetChoice:true}),undefined);
+  assert.equal(ch.flags.core.sheetClass,'dsa5.ActorSheetdsa5Creature');assert(ch.flags['dsa5-helpers'].sheetBeforeMerchant instanceof ForcedDeletion);
+  // Helden ebenso, andere Typen und Updates ohne Bogenwechsel nicht
+  ch={flags:{core:{sheetClass:'dsa5.ActorSheetdsa5Character'}}};assert.equal(applyMerchantReturn(actor('character','dsa5.CharacterMerchantSheetDSA5',''),ch),'restore');assert.equal(ch.flags.core.sheetClass,'');
+  // NSC (#53, eigener Bogen seit 13.11.2026) ebenso
+  ch={flags:{core:{sheetClass:'dsa5.ActorSheetdsa5NPC'}}};assert.equal(applyMerchantReturn(actor('npc','dsa5.MerchantSheetDSA5','dsa5-helpers.Dsa5HelpersNpcSheet'),ch),'restore');assert.equal(ch.flags.core.sheetClass,'dsa5-helpers.Dsa5HelpersNpcSheet');
+  assert.equal(applyMerchantReturn(actor('vehicle','x','y'),{flags:{core:{sheetClass:'dsa5.ActorSheetdsa5Vehicle'}}}),undefined);
+  assert.equal(applyMerchantReturn(actor('creature','dsa5.CreatureMerchantSheetDSA5','x'),{name:'Wolf'}),undefined);
+  // Systemvertrag DSA5 8.2.1 und dsa5-core: Klassennamen, Rückweg auf den Systembogen, Reihenfolge _preUpdate → Hook
+  // Händler-Automatik erst ab DSA5 8 (v14); 7.x wählt den Händlerbogen nur von Hand.
+  if(Number(JSON.parse(fs.readFileSync(path.join(dataRoot,'systems/dsa5/system.json'),'utf8')).version.split('.')[0])>=8){
+   const bundle=fs.readFileSync(systemBundle,'utf8');
+   assert(bundle.includes('creature:"CreatureMerchantSheetDSA5"')&&bundle.includes('creature:"ActorSheetdsa5Creature"'));
+   assert(/applySheetClassToChange\(this,\w\),super\._preUpdate/.test(bundle),'System stellt den Bogen in Actor._preUpdate um');
+   const loot=fs.readFileSync(path.join(dataRoot,'modules/dsa5-core/modules/loothelper.js'),'utf8');assert(loot.includes('"flags.core.sheetClass": `dsa5.${LootHelper.defaultSheetClasse[actor.type]}`'));
+   const backend=fs.readFileSync(path.join(app,'client/data/client-backend.mjs'),'utf8');assert(/await doc\._preUpdate\(changes, options, user\)[\s\S]{0,120}Hooks\.call\(`preUpdate\$\{type\}`/.test(backend));
+  }
+  // Umschalter: keine Händlerbögen, ausdrückliche Wahl als Option
+  const sw=read('scripts/sheet-switcher.js');assert(sw.includes('EXCLUDED = Object.values(MERCHANT_SHEETS)')&&sw.includes('{ dsa5hSheetChoice: true }'));
+  assert(read('scripts/dsa5-helpers.js').includes('initMerchantReturn();'));
+  // Hinweis im Helfer-Bogen bei Händler-/Schatzmodus (Nutzerentscheidung 2026-11-13): voller und eingeschränkter Bogen
+  const sheetSrc=read('scripts/sheets/dsa5-helpers-character-sheet.js');assert(sheetSrc.includes('merchantNotice: this._merchantNotice()')&&/loot: 'MERCHANT\.typeLoot'/.test(sheetSrc));
+  const tpl=read('templates/actors/dsa5-helpers-character-sheet.hbs');assert.equal((tpl.match(/<p class="dsa5h-notice" role="note">\{\{dsa5h\.merchantNotice\}\}<\/p>/g)||[]).length,2);
+  assert(tpl.indexOf('dsa5h.merchantNotice',tpl.indexOf('dsa5h-attr-overlay'))<tpl.indexOf('dsa5h-tab-title'),'Hinweis nach den Eigenschaftswürfeln, vor dem Reiter-Titel');
+  const sysLang=JSON.parse(fs.readFileSync(path.join(dataRoot,'systems/dsa5/lang/de.json'),'utf8'));for(const k of ['typeMerchant','typeLoot','typeEpic'])assert(sysLang.MERCHANT?.[k]??sysLang[`MERCHANT.${k}`],k);
+  for(const l of ['de','en']){const n=JSON.parse(read(`lang/${l}.json`)).DSA5HELPERS.MerchantNotice;assert(['{type}','{configure}','{sheet}'].every(k=>n.Owner.includes(k))&&n.Viewer.includes('{type}'),l);}
+  const dummy=read('clickdummy/index.html');assert(dummy.includes('id="merchantModeToggle"')&&dummy.includes('id="merchantNotice"'));assert(read('clickdummy/pages.js').includes('["Händler/Schatz", "merchantModeToggle"]'));
+ } finally {global.foundry=savedFoundry;}
 });
 
 test('v13: context menu adapter and flag deletion use real older core contracts', async () => {
@@ -1663,4 +1718,300 @@ test('Talent-Vorschläge (#75): Einstellung unter „Heldenbogen einrichten“, 
  assert(SHEET_SETTINGS.some(s=>s.key==='skillSuggestions'),'im Menü Heldenbogen');
  assert(!DISPLAY_SETTINGS.some(s=>s.key==='skillSuggestions'),'nicht mehr unter Darstellung und Geräte');
  assert(/registerMenu\('dsa5-helpers', 'sheetSettings'.*restricted: false/.test(read('scripts/dsa5-helpers.js')),'Spieler erreichen ihre Benutzer-Einstellung');
+});
+test('Journal-Browser mobil (MOBILE.md 16): eingebunden, Texte vorhanden, nur Klassen und Systemknöpfe',()=>{
+ assert(read('scripts/mobile/mobile.js').includes("import { initJournalBrowser } from './journal-browser.js';"),'Import');
+ assert(/initJournal\(\);\s*initJournalBrowser\(\);/.test(read('scripts/mobile/mobile.js')),'Aufruf in initMobile');
+ const js=read('scripts/mobile/journal-browser.js');
+ assert(js.includes('MutationObserver'),'Zustand nach loadPage des Systems');
+ assert(!/loadPage\s*=|prototype\.loadPage/.test(js),'Systemmethoden nicht überschreiben');
+ for(const l of ['de','en']){const j=JSON.parse(read(`lang/${l}.json`));const k=j.DSA5HELPERS.Mobile.JournalBrowser;for(const key of ['Contents','Prev','Next','More'])assert(k?.[key],`${l} ${key}`);}
+ const css=read('styles/dsa5-helpers-mobile.css');
+ assert(css.includes('14. Journal-Browser des Systems'),'Abschnitt im Inhaltsverzeichnis');
+ assert(/body\.dsa5h-phone \.dsa5h-m-jbrowser\.dsa5h-m-jb-tocopen \.tocSidebar \{/.test(css),'Inhaltsverzeichnis als Ebene auf dem Smartphone');
+});
+
+test('Kreaturbogen (#54): Titelseite mit Angriffen und Talenten, Werte links, Kampfwerte, Notizen der Kreatur, ohne AP-Band und Sterne', async()=>{
+ const {context}=await prepare();
+ const bite=Object.assign(item('bite','trait'),{parry:null});
+ context.document.system.creatureClass=valueField('Tier');
+ context.dsa5h.creature={size:'mittel',count:'1',attacks:[{item:bite,ranged:false}],naturalArmor:[item('fur','trait')],simpleCombat:true,talents:context.dsa5h.skillGroups.flatMap(g=>g.items),spells:[],liturgies:[],
+  values:[{short:'RS',label:'Rüstungsschutz',value:1}],defenseLabel:'Ausweichen',defense:7,armor:1,actions:1,speed:10,fatePoints:false,isAnimal:true};
+ context.dsa5h.sideValues=context.dsa5h.creature.values;
+ const html=render(context);
+ for(const part of ['data-side-tab="values"','data-side-panel="values"','dsa5h-creature-stats','data-action="defenseToggle"','data-action="traitCompanionContextMenu"','name="system.creatureClass.value"','name="system.jagd.value"'])assert(html.includes(part),part);
+ for(const id of ['description','behaviour','flight','specialRules','notes','ownernotes'])assert(html.includes(`data-sub-panel="notes:${id}"`),id);
+ for(const part of ['data-side-tab="details"','dsa5h-ap-ribbon','data-action="dsa5hFavorite"','data-sub-panel="combat:body"','data-sub-panel="notes:biography"','GM_SECRET'])assert(!html.includes(part),part);
+ // Biss ohne Parade: nur der AT-Würfel
+ const row=html.slice(html.indexOf('data-item-id="bite"'));assert(!row.slice(0,row.indexOf('</div>')).includes('dsa5h-die-parry'));
+ // Humanoid mit Waffen: Kampf-Reiter des Helden mit Kampfwerten darüber
+ context.dsa5h.creature.simpleCombat=false;assert(render(context).includes('data-sub-panel="combat:body"'));
+ // Registrierung, Vorlagen, Texte, Bogen-Umschalter
+ const main=read('scripts/dsa5-helpers.js');assert(/registerSheet\([^)]*Dsa5HelpersCreatureSheet, \{ types: \['creature'\], makeDefault: game\.settings\.get\('dsa5-helpers', 'defaultCreatureSheet'\)/.test(main));
+ for(const f of fs.readdirSync(path.join(root,'templates/actors/parts')).filter(f=>/^(creature-|attr-tiles|auto-defense)/.test(f)))assert(main.includes(`templates/actors/parts/${f}`),f);
+ const src=read('scripts/sheets/dsa5-helpers-creature-sheet.js');assert(src.includes('ActorSheetdsa5Creature')&&src.includes("_coverSideTabs = ['values', 'conditions']"));assert(/get canLockSheet\(\) \{\s*return this\.actor\.isOwner;/.test(src),'Kreatur: Schloss (Spielen/Bearbeiten) auch ohne canAdvance');
+ assert(/SWITCH_TYPES = \['character', 'npc', 'creature', 'group', 'vehicle'\]/.test(read('scripts/sheet-switcher.js')));
+ for(const l of ['de','en']){const j=JSON.parse(read(`lang/${l}.json`)).DSA5HELPERS;assert(j.CreatureSheetLabel,l);for(const k of ['Attacks','NoAttacks','TalentsCount','Spells','Liturgies','CombatValues','NaturalArmor','Values','DefenseToggle','Size','Count'])assert(j.Creature[k],`${l} ${k}`);assert(j.Creature.Tabs.inventory,l);}
+});
+
+test('NSC-Bogen (#53): Titelseite mit Angriffen, Talenten (Anzahl − / +) und Favoriten, links Werte · Status · Person, ohne Erfahrung und AP-Band', async()=>{
+ const {context}=await prepare();
+ const skills=context.dsa5h.skillGroups.flatMap(g=>g.items);
+ context.dsa5h.npc={attacks:[{item:item('sword','meleeweapon'),ranged:false}],fixedTalents:skills.slice(0,1),talents:skills,talentCount:6,talentsFewer:true,talentsMore:true};
+ context.dsa5h.sideValues=[{short:'RS',label:'Rüstungsschutz',value:1}];
+ context.dsa5h.suggestions=[];
+ const html=render(context);
+ for(const part of ['data-side-tab="values"','data-side-panel="values"','data-side-tab="details"','data-action="dsa5hNpcTalentCount"','data-action="dsa5hFavorite"',localize('DSA5HELPERS.Npc.SidePerson'),localize('DSA5HELPERS.Npc.SideStatus')])assert(html.includes(part),part);
+ for(const part of ['dsa5h-ap-ribbon','xp-grid','dsa5h-suggest-grid'])assert(!html.includes(part),part);
+ const main=read('scripts/dsa5-helpers.js');
+ assert(/registerSheet\([^)]*Dsa5HelpersNpcSheet, \{ types: \['npc'\]/.test(main),'NSC registriert');
+ assert(main.includes('templates/actors/parts/npc-cover.hbs'),'Vorlage geladen');
+ const src=read('scripts/sheets/dsa5-helpers-npc-sheet.js');
+ assert(src.includes('ActorSheetdsa5NPC')&&src.includes("_coverSideTabs = ['values', 'conditions', 'details']"));
+ assert(/get canLockSheet\(\) \{\s*return this\.actor\.isOwner;/.test(src),'NSC: Schloss (Spielen/Bearbeiten)');
+ assert(/MERCHANT_SHEETS = \{[^}]*npc: 'dsa5\.MerchantSheetDSA5'/.test(read('scripts/compat/runtime.js')),'Händlerbogen des NSC');
+ assert(fs.existsSync(systemBundle)?fs.readFileSync(systemBundle,'utf8').includes('npc:"MerchantSheetDSA5"'):true,'Systemvertrag Händlerbogen NSC');
+ for(const l of ['de','en']){const j=JSON.parse(read(`lang/${l}.json`)).DSA5HELPERS;assert(j.NpcSheetLabel,l);for(const k of ['SideStatus','SidePerson','NoWeapon','TalentCount','TalentsFewer','TalentsMore'])assert(j.Npc[k],`${l} ${k}`);}
+});
+
+test('Gruppenbogen (#55): Kacheln S/M/L, Rechte wie im System, Freigaben der SL, Aktionen des Systembogens', async()=>{
+ const groupPaths=['templates/actors/dsa5-helpers-group-sheet.hbs',...fs.readdirSync(path.join(root,'templates/actors/group')).map(f=>'templates/actors/group/'+f)];
+ for(const p of groupPaths)H.registerPartial('modules/dsa5-helpers/'+p,read(p));
+ for(const f of ['group-inventory','group-travel'])H.registerPartial(`systems/dsa5/templates/actors/group/${f}.hbs`,fs.readFileSync(path.join(dataRoot,`systems/dsa5/templates/actors/group/${f}.hbs`),'utf8'));
+ H.registerHelper('numberFormat',v=>String(v));
+ const renderGroup=H.compile(read(groupPaths[0]));
+ // memberView ohne die Fenster-Importe (dice-stats/house-rules brauchen Foundry)
+ const stub=dataUrl('export const openDiceStats=()=>{};export const openHouseRules=()=>{};');
+ const reqStub=dataUrl('export const openRequests=()=>[];export const pendingRequest=()=>null;export const sendRequestDialog=()=>{};export const executeRequest=()=>{};export const declineRequest=()=>{};');
+ const savedGame=global.game;global.game={...(savedGame??{}),i18n:{localize,has:()=>true,lang:'de'},user:{isGM:false}};
+ try {
+  const G=await import(dataUrl(read('scripts/sheets/dsa5-helpers-group-sheet.js').replace("'../apps/dice-stats.js'",JSON.stringify(stub)).replace("'../apps/house-rules.js'",JSON.stringify(stub)).replace("'./group-requests.js'",JSON.stringify(reqStub)).replace("'./god-schips.js'",JSON.stringify(dataUrl(read('scripts/sheets/god-schips.js')))).replace("'./item-tooltips.js'",JSON.stringify(dataUrl(read('scripts/sheets/item-tooltips.js'))))));
+  const raw=(own,identity)=>({key:'k'+own,uuid:'Actor.'+own,id:String(own),name:'Alrik Grimmwald',img:'x.webp',type:'character',ownerName:'Ben',canViewPrivateDetails:own,canViewForeignIdentity:identity,schips:[{value:1,cssClass:'fullSchip'}],system:{status:{wounds:{value:20,max:40},astralenergy:{value:5,max:10},karmaenergy:{value:0,max:0}},isMage:true,isPriest:false,details:{species:'Mensch',culture:identity?'Mittelreicher':'',career:identity?'Söldner':''}}});
+  const vis={identity:true,lep:false,pools:false,cond:false};
+  const mine=G.memberView(raw(true,true),vis,{effects:[{statuses:new Set(['inpain']),disabled:false,name:'Schmerz',getFlag:()=>2,img:'p.webp'}]});
+  assert.equal(mine.lep.visible,true);assert.equal(mine.lep.pct,50);assert.equal(mine.extraPools.length,1,'AsP beim Zauberer, kein KaP');assert.equal(mine.conditionText,'Schmerz 2');
+  const foreign=G.memberView(raw(false,false),vis,{effects:[{statuses:new Set(['inpain']),disabled:false,name:'Schmerz',getFlag:()=>1}]});
+  assert.equal(foreign.lep.visible,false);assert.equal(foreign.anyValues,false);assert.deepEqual(foreign.conditions,[],'Zustände fremder nicht ohne Freigabe');assert.deepEqual(foreign.schips,[]);assert.equal(foreign.ident,'Mensch');
+  const shared=G.memberView(raw(false,true),{identity:true,lep:true,pools:false,cond:true},{effects:[]});
+  assert.equal(shared.lep.visible,true);assert.equal(shared.lep.own,false);assert.equal(shared.extraPools[0].visible,false);assert.equal(shared.conditionsVisible,true);
+  assert.deepEqual(G.GROUP_TABS.map(t=>t.id),['cover','skills','inventory','travel','gm','camp','notes']);
+  // Darstellung: SL in Mittel mit Bearbeiten, Spieler in Klein
+  const base=gm=>({document:{name:'Gruppe',img:'g.webp',system:{details:{biography:'',notes:''},travel:{speed:{},forcedMarchPercent:0}}},fields:{name:{path:'name'}},systemFields:{details:{fields:{biography:{path:'system.details.biography'},notes:{path:'system.details.notes'}}}},isOwner:true,isGM:gm,memberCount:2,isPrimaryParty:true,
+   groupCoins:[{_id:'c1',name:'Dukat',img:'d.webp',quantity:3}],groupSchips:[{value:1,cssClass:'fullSchip'}],characteristics:[{key:'mu',abbr:'MU',name:'Mut'}],tabs:{inventory:{cssClass:''},travel:{cssClass:''}},locations:[],travelLocations:[],travelSpeeds:{},travel:{},vehicleTypes:{},
+   dsa5h:{group:true,isGM:gm,tabs:G.GROUP_TABS.filter(t=>gm||!t.gmOnly).map(t=>({...t,label:t.id})),currentTabLabel:'cover',editMode:gm,size:gm?'m':'s',sizes:G.TILE_SIZES.map(id=>({id,label:id,active:id===(gm?'m':'s')})),vis,visOptions:[{id:'lep',label:'LeP',active:false}],members:[mine,foreign],travelFoot:{meilen:'3,5'},sums:[],skillCategories:[{id:'body',label:'Körper',rows:[{name:'Klettern',best:{name:'Alrik',value:7},others:[{name:'Rhulana',value:'?'}]}]}],camp:{cards:[{id:'h1',label:'Jagd',icon:'fas fa-paw',gmOnly:true}],askable:gm?[]:[{id:'h2',label:'Nahrungssuche',icon:'fas fa-leaf',pending:true}],expanded:null,requests:gm?[{messageId:'m1',who:'Ben',label:'Nahrungssuche',note:'Proviant'}]:[]}}});
+  const gmHtml=renderGroup(base(true));
+  for(const part of ['data-tab-panel="gm"','data-action="rollGroupCheck"','data-action="requestSkillRoll"','data-action="requestAttributeRoll"','data-action="changeGroupSchip"','data-action="dsa5hGroupVis"','data-action="removeMember"','data-action="dsa5hRequestExecute"','data-action="setPrimaryParty"','data-action="shareOwnership"','data-action="rollAllBlind"','data-action="awardAP"','class="group-money-change"','data-dsa5h-member-pool="wounds"','data-action="heroSchip"','data-action="groupHelperAction"','data-tab-panel="inventory"','data-tab-panel="travel"'])assert(gmHtml.includes(part),'SL: '+part);
+  const playerHtml=renderGroup(base(false));
+  for(const part of ['data-tab-panel="gm"','data-action="rollGroupCheck"','data-action="requestAttributeRoll"','data-action="changeGroupSchip"','data-action="dsa5hGroupVis"','data-action="removeMember"','data-action="dsa5hRequestExecute"'])assert(!playerHtml.includes(part),'Spieler ohne '+part);
+  assert(playerHtml.includes('data-action="dsa5hAskGm"')&&playerHtml.includes('aria-disabled="true"'),'Spieler fragt an, offene Anfrage gesperrt');
+  assert(playerHtml.includes('dsa5h-group-tile size-s'));
+  // Schicksal und Verdammnis (#55, Variante A): Liste in der linken Spalte, Knopf je nach Rolle, nicht in den Kacheln
+  const fateCtx=gm=>{const b=base(gm);b.dsa5h.fate={helper:'dsa5-godsofaventuria2.godsmenu',label:gm?'Schips zuweisen':'Schip tauschen anfragen',pending:false,rows:[{uuid:'Actor.1',name:'Alrik',full:'Alrik Grimmwald',gods:[{path:'flags.dsa5.specialPoints.Rondra.current',name:'Rondra',current:1,max:2,style:'',tooltip:'t',tooltipClass:''}]}]};return b;};
+  const fateGm=renderGroup(fateCtx(true)),fatePlayer=renderGroup(fateCtx(false));
+  for(const part of ['dsa5h-group-fate-row','dsa5h-god-schip','dsa5h-god-more','dsa5h-group-fate"'])assert(fateGm.includes(part),'Liste Schicksal und Verdammnis: '+part);
+  assert(fateGm.includes('data-action="groupHelperAction" data-group-helper="dsa5-godsofaventuria2.godsmenu"'),'SL öffnet den Helfer');
+  assert(fatePlayer.includes('data-action="dsa5hAskGm" data-group-helper="dsa5-godsofaventuria2.godsmenu"')&&!fatePlayer.includes('data-action="groupHelperAction" data-group-helper="dsa5-godsofaventuria2'),'Spieler fragt bei der SL an');
+  assert(!renderGroup(base(true)).includes('dsa5h-group-fate-row'),'ohne Helfer und ohne Götter-Schips kein Block');
+  assert(!/dsa5h-group-member-schips[^]*?dsa5h-god-schip/.test(fateGm.split('dsa5h-group-fate')[0]),'Kacheln ohne Götter-Schips');
+  // Jede Aktion in den Gruppenvorlagen gibt es im Modul oder im Gruppenbogen des Systems.
+  const sources=[read('scripts/sheets/dsa5-helpers-group-sheet.js'),...systemJs([]),fs.readFileSync(path.join(app,'client/applications/api/document-sheet.mjs'),'utf8')].join('\n');
+  for(const p of groupPaths)for(const [,action]of read(p).matchAll(/data-action="([\w-]+)"/g))assert(new RegExp('\\b'+action+'\\s*:').test(sources),action+' has no registered handler');
+  // Registrierung, Vorlagen, Texte
+  const main=read('scripts/dsa5-helpers.js');
+  assert(main.includes("CONFIG.Actor.sheetClasses?.group?.['dsa5.GroupActorSheet']?.cls"),'Systemklasse aus den registrierten Bögen');
+  assert(fs.existsSync(systemBundle)?fs.readFileSync(systemBundle,'utf8').includes('d(this,"GroupActorSheet")'):true,'Systemvertrag GroupActorSheet');
+  for(const p of groupPaths)assert(main.includes('modules/dsa5-helpers/'+p),p+' geladen');
+  assert(main.includes('initGroupRequests();'));
+  for(const l of ['de','en']){const j=JSON.parse(read(`lang/${l}.json`)).DSA5HELPERS;assert(j.GroupSheetLabel,l);for(const k of ['MemberCount','FootSpeed','GroupSchips','VisTitle','Hidden','GroupCheck','Request','CampSystem','CampModule'])assert(j.Group[k],`${l} ${k}`);for(const t of G.GROUP_TABS)assert(j.Group.Tabs[t.id],`${l} Tab ${t.id}`);for(const k of ['open','done','declined'])assert(j.Group.Ask.Status[k],`${l} ${k}`);}
+ } finally { global.game=savedGame; }
+});
+
+test('Tooltips im Bogen (#52): Karte des Systems an Namen und Zuständen, Einstellung je Benutzer, mobil aus, Höhe begrenzt', async()=>{
+ const savedGame=global.game;
+ const items=new Map([['s1',{type:'skill'}],['c1',{type:'combatskill'}],['l1',{type:'liturgy'}],['w1',{type:'meleeweapon'}],['a1',{type:'armor'}],['m1',{type:'money'}],['d1',{type:'disadvantage'}]]);
+ const actor={items,effects:new Map()};const member={items:new Map(),effects:new Map()};
+ global.game={...(savedGame??{}),actors:new Map([['mem',member]])};
+ try {
+  const T=await import(dataUrl(read('scripts/sheets/item-tooltips.js')));
+  // Kleines Element-Modell: dataset + closest über eine Elternkette
+  const node=(dataset,parent=null)=>({dataset,parent,closest(sel){const m=/^\[data-([\w-]+)\]$/.exec(sel);const key=m[1].replace(/-(\w)/g,(_,c)=>c.toUpperCase());let n=this;while(n){if(n.dataset[key]!==undefined)return n;n=n.parent;}return null;}});
+  const inRow=(id,ds={action:'itemEdit'})=>node(ds,node({itemId:id}));
+  assert.deepEqual(T.describeTarget(inRow('s1'),actor),{actor,category:'skill',id:'s1'});
+  assert.equal(T.describeTarget(inRow('c1'),actor).category,'skill','Kampftechnik');
+  assert.equal(T.describeTarget(inRow('l1'),actor).category,'spell','Liturgie');
+  assert.equal(T.describeTarget(inRow('w1'),actor).category,'inventory','Waffe');
+  assert.equal(T.describeTarget(inRow('a1',{dsa5hTt:''}),actor).category,'inventory','Name unter dem Wappenschild');
+  assert.equal(T.describeTarget(inRow('d1'),actor).category,'disadvantage');
+  assert.equal(T.describeTarget(inRow('m1'),actor),null,'Münzen ohne Karte');
+  assert.equal(T.describeTarget(inRow('xx'),actor),null,'unbekanntes Item');
+  assert.deepEqual(T.describeTarget(node({action:'conditionShow',id:'inpain'}),actor),{actor,category:'effect',id:'inpain'});
+  assert.deepEqual(T.describeTarget(node({dsa5hTt:'effect',id:'e1',actorId:'mem'}),actor),{actor:member,category:'effect',id:'e1'},'Gruppenbogen: Zustand des Mitglieds');
+  const depot={items:new Map([['x1',{type:'equipment'}]])};const depotItem={id:'x1',type:'equipment',parent:depot};const savedUuid=global.fromUuidSync;global.fromUuidSync=uuid=>uuid==='Actor.d.Item.x1'?depotItem:null;
+  try{assert.deepEqual(T.describeTarget(node({action:'openLocationItem',uuid:'Actor.d.Item.x1'}),actor),{actor:depot,category:'inventory',id:'x1'},'Gruppeninventar: Item des Lagerorts');}finally{global.fromUuidSync=savedUuid;}
+  for(const sel of ['[data-action="itemEdit"]','[data-action="conditionShow"]','[data-action="openLocationItem"]','[data-dsa5h-tt]'])assert(T.TOOLTIP_TARGETS.includes(sel),sel);
+ } finally { global.game=savedGame; }
+ const js=read('scripts/sheets/item-tooltips.js');
+ assert(/pointerType === 'touch'/.test(js)&&js.includes("'dsa5h-phone'")&&js.includes("'dsa5h-tablet'"),'Touch, Tablet und Smartphone ohne Tooltips');
+ assert(/scope: 'user'/.test(js)&&/default: false/.test(js),'Benutzer-Einstellung, Standard aus (Opt-in)');
+ assert(js.includes("game.settings.get(MODULE_ID, TOOLTIP_SETTING)"),'zur Laufzeit geprüft (sofort, ohne Neuladen)');
+ assert(js.includes('GlobalToolTipHandler')&&(js.match(/innerHTML\s*=/g)||[]).length===1&&js.includes('enrichHTML')&&js.includes('appendDetails'),'Karte des Systems; Regel und Beschreibung nur aus den Daten des Items, bereinigt');
+ if(fs.existsSync(systemBundle)){const b=fs.readFileSync(systemBundle,'utf8');assert(b.includes('GlobalToolTipHandler:pa')||/GlobalToolTipHandler:[\w$]+/.test(b),'Systemvertrag: dsa5.apps.GlobalToolTipHandler');assert(b.includes('static async handleTooltip(e,t)'),'Systemvertrag: handleTooltip(event, actor)');}
+ for(const p of ['scripts/sheets/dsa5-helpers-character-sheet.js','scripts/sheets/dsa5-helpers-group-sheet.js'])assert(read(p).includes('bindItemTooltips(this);'),p);
+ assert(js.includes("SKILLdescr")&&js.includes("Combatskilldescr")&&js.includes("querySelector('.dsa-item-card')"),'Talent-Beschreibung aus der Übersetzung des Systems, Zusatz innerhalb der Karte');
+ const {SHEET_SETTINGS,DISPLAY_SETTINGS}=await import(dataUrl(read('scripts/apps/sheet-settings.js')));
+ assert(SHEET_SETTINGS.some(s=>s.key==='itemTooltips'&&s.kind==='checkbox'),'unter Heldenbogen einrichten');
+ assert(!DISPLAY_SETTINGS.some(s=>s.key==='itemTooltips'),'nicht mehr unter Darstellung und Geräte');
+ assert(read('scripts/dsa5-helpers.js').includes('registerItemTooltipSetting();'));
+ for(const l of ['de','en']){const j=JSON.parse(read(`lang/${l}.json`)).DSA5HELPERS;assert(j.Settings.ItemTooltips.Name&&j.Settings.ItemTooltips.Hint&&j.Tooltip.More,l);}
+ // Markierung an allen Orten: Zustände mit data-id, Wappenschild-Name, Zustände im Gruppenbogen
+ const parts=fs.readdirSync(path.join(root,'templates/actors/parts')).map(f=>read('templates/actors/parts/'+f)).join('\n');
+ for(const m of parts.matchAll(/<a data-action="conditionShow"[^>]*>/g))assert(/data-id="/.test(m[0]),m[0]);
+ assert(read('templates/actors/parts/body.hbs').includes('<div class="dsa5h-armor-crest-name" data-dsa5h-tt>'));
+ assert(read('templates/actors/group/members.hbs').includes('data-dsa5h-tt="effect" data-id="{{id}}" data-actor-id="{{actorId}}"'));
+ const css=read('styles/dsa5-helpers-character-sheet.css');
+ const at=css.indexOf('/* --- Tooltips im Bogen (#52)');
+ assert(at>css.indexOf('6. Inhaltsbereich & gemeinsame Bausteine')&&at<css.indexOf('   7. Titelblatt\n'),'CSS in Abschnitt 6');
+ assert(/#tooltip\.dsa5h-tt > :first-child,\n\.locked-tooltip\.dsa5h-tt > :first-child \{\n  max-height: 60vh;/.test(css),'Höhe begrenzt');
+});
+
+test('Sprachen (#95): Beherrschungsgrad I–III als Plakette hinter dem Namen, keine MS, Tooltip ausgeschrieben', () => {
+ const main=read('templates/actors/parts/main.hbs');
+ const languages=main.slice(main.indexOf('(lookup prepare.specAbs "language") as |item|'));
+ assert(/dsa5h-chip-level" data-tooltip="\{\{item\.dsa5hLevelTip\}\}">\{\{item\.dsa5hLevel\}\}/.test(languages),'Plakette im Sprachen-Chip');
+ const js=read('scripts/sheets/dsa5-helpers-character-sheet.js');
+ assert(!js.includes("step >= 4")&&!js.includes("'MS'"),'keine Muttersprache MS (Sprachen gehen nur bis III, 2026-12-02)');
+ {const sheetJs=read('scripts/sheets/dsa5-helpers-character-sheet.js');assert(sheetJs.includes('export function languageDetails')&&sheetJs.includes('.concat(languageDetails(languages))'),'Sprachen und Schriften unter Persönliche Daten (#99)');for(const l of ['de','en']){const j=JSON.parse(read(`lang/${l}.json`)).DSA5HELPERS;assert(j.Languages&&j.Scripts,l);}}
+ assert(read('styles/dsa5-helpers-character-sheet.css').includes('.dsa5h-chip-level'));
+ for(const l of ['de','en']){const j=JSON.parse(read(`lang/${l}.json`)).DSA5HELPERS;assert(!j.NativeTongue&&j.LevelOf.includes('{level}'),l);}
+});
+
+test('Probendialog (#96): kein Einmal-Hinweis mehr (Ersatz folgt mit dem Einrichtungsassistenten #97)', () => {
+ const js=read('scripts/mobile/roll-dialog.js');
+ assert(!js.includes('rollDialogHintSeen')&&!js.includes('showDesktopHint'),'Hinweis entfernt');
+ for(const l of ['de','en']){const j=JSON.parse(read(`lang/${l}.json`)).DSA5HELPERS.Settings.RollDialogDesktop;for(const k of ['HintNotice','HintGm','HintPlayer'])assert(!(k in j),l+' '+k);}
+});
+
+test('Fahrzeugbogen (#93): erbt vom Systembogen, Reiter und Vorlagen des Systems, Registrierung, Texte', () => {
+ const js=read('scripts/sheets/dsa5-helpers-vehicle-sheet.js');
+ const tpl=read('templates/actors/dsa5-helpers-vehicle-sheet.hbs');
+ assert(js.includes('extends BaseVehicleSheet')&&js.includes('static LIMITEDPARTS = null'),'erbt vom Fahrzeugbogen des Systems');
+ const tabs=[...js.matchAll(/\{ id: '(\w+)', icon/g)].map(m=>m[1]);
+ assert.deepEqual(tabs,['cover','combat','travel','crew','inventory','status','notes']);
+ for(const id of tabs)assert(tpl.includes(`data-tab-panel="${id}"`),'Reiter '+id);
+ // Vorlagen des Systems statt Nachbau
+ for(const part of ['vehicle/vehicle-combat.hbs','vehicle/vehicle-crew.hbs','actor-equipment.hbs','parts/status_effects.hbs','vehicle/vehicle-notes.hbs'])assert(tpl.includes('systems/dsa5/templates/actors/'+part),part);
+ for(const part of ['vehicle/vehicle-combat.hbs','vehicle/vehicle-crew.hbs','actor-equipment.hbs','parts/status_effects.hbs','vehicle/vehicle-notes.hbs'])assert(fs.existsSync(path.join(dataRoot,'systems/dsa5/templates/actors/'+part)),'im System: '+part);
+ // Aktionen des Systems
+ const actions=read('templates/actors/vehicle/actions.hbs');
+ for(const a of ['navalHeroAction','navalBoarding','navalBroadside'])assert(actions.includes(`data-action="${a}"`),a);
+ const main=read('scripts/dsa5-helpers.js');
+ assert(main.includes('registerVehicleSheet')&&main.includes("'dsa5.ActorSheetdsa5Vehicle'")&&main.includes("types: ['vehicle'], makeDefault: false"),'zusätzlich wählbar, Systembogen bleibt Standard');
+ for(const t of ['dsa5-helpers-vehicle-sheet.hbs','vehicle/overview.hbs','vehicle/actions.hbs','vehicle/crew-strip.hbs'])assert(main.includes('templates/actors/'+t),'vorgeladen: '+t);
+ // Texte: jeder verwendete Schlüssel DSA5HELPERS.Vehicle.* in de und en
+ const used=new Set([...(js+tpl+actions+read('templates/actors/vehicle/crew-strip.hbs')+read('templates/actors/vehicle/overview.hbs')).matchAll(/DSA5HELPERS\.Vehicle\.([\w.]+)/g)].map(m=>m[1]));
+ for(const l of ['de','en']){const V=JSON.parse(read(`lang/${l}.json`)).DSA5HELPERS.Vehicle;for(const key of used)if(!key.endsWith('.'))assert(key.split('.').reduce((o,k)=>o?.[k],V)!==undefined,l+' '+key);for(const id of tabs)assert(V.Tabs[id],l+' Tab '+id);for(const id of ['cover','combat','travel','crew','inventory'])assert(V.Intro[id],l+' Intro '+id);assert(JSON.parse(read(`lang/${l}.json`)).DSA5HELPERS.VehicleSheetLabel);}
+});
+
+test('Händlerbogen: Ladenansicht scrollt im Fenster; Systemvorlagen im dunklen Bogen lesbar (#101)', () => {
+ const css=read('styles/dsa5-helpers-character-sheet.css');
+ assert(/\.dsa5h-shop-window \{[^}]*min-height: 0;[^}]*overflow-y: auto;/.test(css),'Ladenansicht scrollt');
+ assert(css.includes(':is(.dsa5h-group, .dsa5h-vehicle) :is(.dsa5h-group-system, .dsa5h-vehicle-system) .row-section :is(b, span, label, div, i)'),'Zeilen der Systemvorlagen folgen den Tokens');
+ assert(css.includes('.healthbar *'),'Leisten der Besatzungskarten bleiben hell beschriftet');
+});
+
+test('Dunkles Thema mobil (#61): eine Einstellung, Klasse am Body, Palette und Fenster im CSS', () => {
+ const shell=read('scripts/mobile/shell.js'),mob=read('scripts/mobile/mobile.js'),css=read('styles/dsa5-helpers-mobile.css');
+ assert(shell.includes('export function isDarkScheme')&&shell.includes("game.settings.get(MODULE_ID, 'theme') === 'dark'"),'Quelle: Modul-Einstellung theme');
+ assert(!/set\('core', 'uiConfig'/.test(shell),'Foundrys Farbschema bleibt unberührt (DSA5 fragt sonst nach dem Skin)');
+ assert(mob.includes("classList.toggle('dsa5h-m-dark', isDarkScheme())")&&mob.includes('`${MODULE_ID}.theme`'),'Klasse am Body, folgt der Einstellung');
+ for(const v of ['--dsa5h-m-paper','--dsa5h-m-ink','--dsa5h-m-surface','--dsa5h-m-dangertext','--dsa5h-m-accenttext'])assert(new RegExp('body\.dsa5h-mobile\.dsa5h-m-dark \{[^}]*'+v+':').test(css),'dunkle Variable '+v);
+ assert(css.includes('.dsa5h-m-dark .dsa5h-m-window:not(.dsa5-helpers-sheet)')&&css.includes('--color-text-primary: var(--dsa5h-m-ink)'),'Systemfenster dunkel');
+ assert(!/rgba\(255, 250, 238/.test(css.replace(/--dsa5h-m-sheen1: rgba\(255, 250, 238, \.85\);/,'')),'keine festen hellen Verläufe mehr');
+});
+
+test('Standard-Bögen: Einstellung je Bogentyp (NSC, Gruppe, Fahrzeug), mobil immer der Helfer-Bogen', async () => {
+ const main=read('scripts/dsa5-helpers.js');
+ for(const key of ['defaultNpcSheet','defaultGroupSheet','defaultVehicleSheet'])assert(main.includes(`'${key}'`),key);
+ assert(main.includes('export function applyDefaultSheets')&&main.includes('let wanted = !!mobileMode')&&main.indexOf('await registerVehicleSheet();')<main.indexOf('applyDefaultSheets();', main.indexOf('await registerVehicleSheet();')),'nach der Registrierung, mobil immer');
+ const {SHEET_SETTINGS}=await import(dataUrl(read('scripts/apps/sheet-settings.js')));
+ for(const key of ['defaultSheet','defaultCreatureSheet','defaultNpcSheet','defaultGroupSheet','defaultVehicleSheet'])assert(SHEET_SETTINGS.some(s=>s.key===key&&s.kind==='checkbox'),key);
+ for(const l of ['de','en']){const S=JSON.parse(read(`lang/${l}.json`)).DSA5HELPERS.Settings;for(const k of ['DefaultSheet','DefaultCreatureSheet','DefaultNpcSheet','DefaultGroupSheet','DefaultVehicleSheet'])assert(S[k].Name&&S[k].Hint,l+' '+k);}
+ assert(read('scripts/compat/merchant-return.js').includes("dsa5h-mobile"),'Rückweg aus Händlermodus mobil in den Helfer-Bogen');
+});
+
+test('Händler- und Schatzbogen (#77/#78): Ladenansicht, Aktionen des Systems, Registrierung, Rückweg', async () => {
+ const shop=read('templates/actors/merchant/shop.hbs');
+ // Jede Aktion der Ladenansicht und der Besitzer-Vorlage gibt es im Händlerbogen des Systems (oder im Bogen selbst)
+ const sources=[...systemJs([]),fs.readFileSync(path.join(app,'client/applications/api/document-sheet.mjs'),'utf8')].join('\n');
+ for(const file of ['templates/actors/merchant/shop.hbs','templates/actors/merchant/merchant-admin.hbs'])
+  for(const [,action] of read(file).matchAll(/data-action="([\w-]+)"/g)) if(fs.existsSync(systemBundle)) assert(new RegExp('\\b'+action+'\\s*:').test(sources),action+' ohne Handler');
+ for(const part of ['dsa5h-shop-split','dsa5h-shop-row','tradeWrapper','data-fct="{{fct}}"','sellItem','buyItem','dsa5h-shop-search','stall.sellTiles','stall.tiles'])assert(shop.includes(part),'shop.hbs: '+part);
+ assert(!shop.includes('class="gearSearch"'),'Suche des Systems hängt an dessen Inventarlisten (Fehler _filterGear), eigene Suche');
+ // Ladenansicht als Zweig der Hauptvorlage, Besitzeransicht im Inventar-Reiter
+ const main=read('templates/actors/dsa5-helpers-character-sheet.hbs');
+ assert(main.indexOf('dsa5h.shop')>-1&&main.indexOf('dsa5h.shop')<main.indexOf('dsa5h.limited'),'Ladenansicht vor „eingeschränkt“');
+ assert(read('templates/actors/parts/inventory.hbs').includes('dsa5h.merchantAdmin'));
+ // Klasse: Mixin des Systems über dem Helfer-Bogen, ein Wurzelteil, Registrierung im ready-Hook mit Vorlagen des Systems
+ const js=read('scripts/sheets/dsa5-helpers-merchant-sheet.js');
+ assert(js.includes('MerchantSheetMixin')&&js.includes('static PARTS = helper ?')&&js.includes('loadTemplates')&&js.includes("types: [type]"),'Mixin, ein Wurzelteil, Vorlagen laden, Registrierung');
+ for(const type of ['character','npc','creature','vehicle'])assert(js.includes(type+':'),type);
+ const entry=read('scripts/dsa5-helpers.js');
+ assert(entry.includes('await registerMerchantSheets();')&&entry.includes('merchant/shop.hbs')&&entry.includes('merchant/merchant-admin.hbs'));
+ for(const l of ['de','en']){const j=JSON.parse(read(`lang/${l}.json`)).DSA5HELPERS.Merchant;for(const k of ['SheetLabel','TabShop','TabLoot','Goods','InLoot','Bag','OwnBag','Take','PutIn','NothingToSell','ViewGoods','ChangeBuyer','OwnHero','Locked','Open'])assert(j[k],l+' '+k);}
+ // Rückweg-Hook: Typwechsel ohne Bogenwechsel des Systems (Helfer-Bogen bleibt stehen) → unser Händlerbogen und zurück
+ const savedFoundry=global.foundry;
+ const get=(o,k)=>k.split('.').reduce((a,p)=>a?.[p],o);
+ const set=(o,k,v)=>{const ps=k.split('.');let a=o;for(const p of ps.slice(0,-1))a=a[p]??={};a[ps.at(-1)]=v;};
+ class ForcedDeletion {}
+ global.foundry={utils:{getProperty:get,setProperty:set,hasProperty:(o,k)=>get(o,k)!==undefined},data:{operators:{ForcedDeletion}}};
+ try {
+  const {applyMerchantReturn}=await esm('scripts/compat/merchant-return.js');
+  const actor=(type,core,stored,merchantType='none')=>({type,system:{merchant:{merchantType}},getFlag:(scope,key)=>scope==='core'?core:(key==='sheetBeforeMerchant'?stored:undefined)});
+  let ch={system:{merchant:{merchantType:'loot'}}};
+  assert.equal(applyMerchantReturn(actor('creature','dsa5-helpers.Dsa5HelpersCreatureSheet'),ch),'remember');
+  assert.equal(ch.flags.core.sheetClass,'dsa5-helpers.Dsa5HelpersCreatureMerchantSheet');assert.equal(ch.flags['dsa5-helpers'].sheetBeforeMerchant,'dsa5-helpers.Dsa5HelpersCreatureSheet');
+  ch={system:{merchant:{merchantType:'none'}}};
+  assert.equal(applyMerchantReturn(actor('creature','dsa5-helpers.Dsa5HelpersCreatureMerchantSheet','dsa5-helpers.Dsa5HelpersCreatureSheet','loot'),ch),'restore');
+  assert.equal(ch.flags.core.sheetClass,'dsa5-helpers.Dsa5HelpersCreatureSheet');assert(ch.flags['dsa5-helpers'].sheetBeforeMerchant instanceof ForcedDeletion);
+  // Fremder oder Systembogen: nichts anfassen
+  ch={system:{merchant:{merchantType:'loot'}}};assert.equal(applyMerchantReturn(actor('npc','dsa5.ActorSheetdsa5NPC'),ch),undefined);assert.equal(ch.flags,undefined);
+  // System schreibt bei unserem Standard seinen Händlerbogen → unserer
+  ch={flags:{core:{sheetClass:'dsa5.MerchantSheetDSA5'}}};assert.equal(applyMerchantReturn(actor('npc',undefined),ch,{},true),'remember');assert.equal(ch.flags.core.sheetClass,'dsa5-helpers.Dsa5HelpersNpcMerchantSheet');
+ } finally { global.foundry=savedFoundry; }
+});
+
+test('8.1.1: dunkles Foundry-Design, Fahrzeug-Umschalter, Journal-Ordner mobil, Sprachen umbrechen',()=>{
+ // Jede --dsa-*-Variable, die das System im dunklen Design am body überschreibt und in :root hell definiert, setzt der helle Bogen zurück.
+ const css=read('styles/dsa5-helpers-character-sheet.css');const block=css.match(/body\.theme-dark \.dsa5-helpers-sheet:not\(\[data-theme="dark"\]\) \{([^}]*)\}/);assert(block,'Rücksetzblock fehlt');
+ const sys=fs.readFileSync(path.join(dataRoot,'systems/dsa5/styles/css/dsa5.css'),'utf8');const dark=[...sys.matchAll(/([^{}]+)\{([^}]*)\}/g)].filter(m=>m[1].trim()==='body.theme-dark,.themed.theme-dark').flatMap(m=>[...m[2].matchAll(/(--dsa-[\w-]+):/g)].map(x=>x[1]));
+ const rootKeys=new Set([...sys.matchAll(/(?:^|})\s*:root\{([^}]*)\}/g)].flatMap(m=>[...m[1].matchAll(/(--dsa-[\w-]+):/g)].map(x=>x[1])));
+ assert(dark.length>20&&rootKeys.size>20,"Systemvariablen nicht gefunden");for(const key of dark)if(rootKeys.has(key))assert(block[1].includes(key+':'),'nicht zurückgesetzt: '+key);
+ assert(/SWITCH_TYPES = \[[^\]]*'vehicle'/.test(read('scripts/sheet-switcher.js')));
+ const mobile=read('styles/dsa5-helpers-mobile.css');assert(!/#e3d7c3 4px/.test(mobile));assert((mobile.match(/--dsa5h-m-folder:/g)||[]).length===2);
+ assert(read('templates/actors/parts/cover-sidebar.hbs').includes('{{#if wrap}} class="dsa5h-side-wrap"{{/if}}'));assert(read('scripts/sheets/dsa5-helpers-character-sheet.js').includes("join(', '), wrap: true })"));
+});
+
+test('8.1.1: dunkles Modul-Design mit Foundry-Dunkelwerten, Reiter-Etiketten im herausgelösten Fenster',()=>{
+ // Foundry färbt Beschriftungen/Hinweise der Systemvorlagen über --color-form-* am Fenster; im dunklen Modul-Design hell.
+ const css=read('styles/dsa5-helpers-character-sheet.css');const block=css.match(/\.dsa5-helpers-sheet\.application\[data-theme="dark"\] \{([^}]*)\}/);assert(block,'Dunkelblock fehlt');
+ for(const [k,v] of [['--color-form-label','var(--color-light-4)'],['--color-form-hint','var(--color-light-5)'],['--color-text-secondary','var(--color-light-3)'],['--color-text-emphatic','var(--color-light-1)']])assert(block[1].includes(k+': '+v+';'),k);
+ // Jede Variable des hellen Blocks „Unabhängig vom DSA5-Design“ hat ein dunkles Gegenstück.
+ const light=css.match(/:where\(body\.dsa5-modern, body\.dsa5-immersive\) \.dsa5-helpers-sheet \{([^}]*)\}/)[1];for(const m of light.matchAll(/(--[\w-]+):/g))assert(block[1].includes(m[1]+':'),'fehlt dunkel: '+m[1]);
+ assert(block[1].includes('--dsa-surface:'));
+ // Herausgelöst: Klasse aus detached-rail.js, Etikett links; Leiste oben (<= 640px) ohne Etikett.
+ assert(read('scripts/sheets/detached-rail.js').includes("classList?.toggle('dsa5h-detached', detached)"));
+ assert(/\.dsa5-helpers-sheet\.dsa5h-detached \.dsa5h-rail-label \{[^}]*right: calc\(100% \+ 14px\)/.test(css));
+ const narrow=css.slice(css.indexOf('@media (max-width: 640px) {'));assert(/nav\.dsa5h-rail \.dsa5h-rail-label \{\s*display: none !important;/.test(narrow.slice(0,narrow.indexOf('@container'))));
+});
+
+test('Fenster mit automatischer Höhe bleiben im Bildschirm (#108): Einstellungen scrollen, Speichern bleibt, Götter-Übersicht begrenzt',()=>{
+ const js=read('scripts/apps/sheet-settings.js');
+ assert.match(js,/contentClasses: \['standard-form'\], resizable: true/,'Einstellungsfenster in der Größe änderbar');
+ assert.match(js,/scrollable: \['\.dsa5h-sheet-settings-fields'\]/,'Scrollposition der Liste bleibt beim Neuzeichnen');
+ assert(read('templates/sheet-settings.hbs').includes('<div class="dsa5h-sheet-settings-fields">'));
+ const css=read('styles/dsa5-helpers-character-sheet.css');
+ assert.match(css,/\.dsa5-helpers-sheet-settings \{\s*max-height: calc\(100dvh - 16px\);/);
+ assert.match(css,/\.dsa5-helpers-sheet-settings \.dsa5h-sheet-settings-fields \{[^}]*overflow-y: auto;/);
+ assert.match(css,/\.dsa5-helpers-sheet-settings \.dsa5h-sheet-settings > \.form-footer \{\s*flex: none;/);
+ assert.match(css,/\.dsa5-helpers-sheet \.dsa5h-god-pop \{[^}]*max-height: calc\(100dvh - 16px\);[^}]*overflow-y: auto;/);
 });

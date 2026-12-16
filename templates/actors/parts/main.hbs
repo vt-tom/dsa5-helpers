@@ -1,22 +1,7 @@
       <div class="dsa5h-tab" data-tab-panel="main" {{#unless (eq dsa5h.currentTab "main")}}hidden{{/unless}}>
         
         {{#if dsa5h.advanceMode}}
-        <div class="dsa5h-attr-tiles">
-          {{#each prepare.mentalAttrs as |ch|}}
-          <div class="dsa5h-attr-tile"><button type="button" class="dsa5h-attr-roll" data-action="chValue" data-char="{{ch}}" data-tooltip="{{concat 'FORMULA.attr.' ch}}" aria-label="{{localize 'DSA5HELPERS.RollAttribute' name=(localize (concatUp 'CHAR.' ch))}}">
-            <span class="dsa5h-attr-die" style="background-image:url('systems/dsa5/icons/dice/d20{{ch}}.svg')">{{getAttr ../document ch "value"}}</span>
-            <span class="dsa5h-attr-key">{{attrAbbr ch}}</span></button>
-{{#if @root.dsa5h.advanceMode}}<div class="dsa5h-attribute-edit">{{#if @root.prepare.canAdvance}}<button type="button" data-action="advanceWrapper" data-fct="_refundAttributeAdvance" data-attr="{{ch}}" aria-label="{{localize 'DSA5HELPERS.RefundNamed' name=(localize (concatUp 'CHAR.' ch))}}">−</button><button type="button" data-action="advanceWrapper" data-fct="_advanceAttribute" data-attr="{{ch}}" aria-label="{{localize 'DSA5HELPERS.AdvanceNamed' name=(localize (concatUp 'CHAR.' ch))}}">+</button>{{/if}}{{#if @root.dsa5h.editMode}}<label>{{localize 'Initial'}}<input type="number" name="system.characteristics.{{ch}}.initial" value="{{getAttr @root.document ch 'initial'}}"></label><label>{{localize 'ABBR.advances'}}<input type="number" name="system.characteristics.{{ch}}.advances" value="{{getAttr @root.document ch 'advances'}}"></label>{{/if}}</div>{{/if}}
-          </div>
-          {{/each}}
-          {{#each prepare.bodyAttrs as |ch|}}
-          <div class="dsa5h-attr-tile"><button type="button" class="dsa5h-attr-roll" data-action="chValue" data-char="{{ch}}" data-tooltip="{{concat 'FORMULA.attr.' ch}}" aria-label="{{localize 'DSA5HELPERS.RollAttribute' name=(localize (concatUp 'CHAR.' ch))}}">
-            <span class="dsa5h-attr-die" style="background-image:url('systems/dsa5/icons/dice/d20{{ch}}.svg')">{{getAttr ../document ch "value"}}</span>
-            <span class="dsa5h-attr-key">{{attrAbbr ch}}</span></button>
-{{#if @root.dsa5h.advanceMode}}<div class="dsa5h-attribute-edit">{{#if @root.prepare.canAdvance}}<button type="button" data-action="advanceWrapper" data-fct="_refundAttributeAdvance" data-attr="{{ch}}" aria-label="{{localize 'DSA5HELPERS.RefundNamed' name=(localize (concatUp 'CHAR.' ch))}}">−</button><button type="button" data-action="advanceWrapper" data-fct="_advanceAttribute" data-attr="{{ch}}" aria-label="{{localize 'DSA5HELPERS.AdvanceNamed' name=(localize (concatUp 'CHAR.' ch))}}">+</button>{{/if}}{{#if @root.dsa5h.editMode}}<label>{{localize 'Initial'}}<input type="number" name="system.characteristics.{{ch}}.initial" value="{{getAttr @root.document ch 'initial'}}"></label><label>{{localize 'ABBR.advances'}}<input type="number" name="system.characteristics.{{ch}}.advances" value="{{getAttr @root.document ch 'advances'}}"></label>{{/if}}</div>{{/if}}
-          </div>
-          {{/each}}
-        </div>
+        {{> "modules/dsa5-helpers/templates/actors/parts/attr-tiles.hbs"}}
         {{/if}}
 
         <div class="grid-2">
@@ -79,7 +64,7 @@
               </div>
               <div class="chips dsa5h-chips-fill">
                 {{#each (lookup prepare.specAbs "language") as |item|}}
-                <span class="chip item" data-item-id="{{item._id}}"><img src="{{item.img}}" alt="" /><span class="withContext"><a data-action="itemEdit">{{item.name}}</a></span>{{#if item.OnUseEffect}}{{> "modules/dsa5-helpers/templates/actors/parts/onuse.hbs" name=item.name}}{{/if}}<span class="chip-actions">{{> "modules/dsa5-helpers/templates/actors/parts/favorite.hbs" item=item chip=true}}<button type="button" class="chip-action-btn" data-action="postItem" data-tooltip="SHEET.PostItem" aria-label="{{localize 'SHEET.PostItem'}}">{{> "modules/dsa5-helpers/templates/actors/parts/icon-chat.hbs"}}</button><button type="button" class="chip-action-btn dsa5h-chip-delete" data-action="deleteItem" {{#unless @root.dsa5h.advanceMode}}hidden{{/unless}} data-tooltip="DSA5HELPERS.DeleteRefund" aria-label="{{localize 'DSA5HELPERS.DeleteRefund'}}">×</button></span></span>
+                <span class="chip item" data-item-id="{{item._id}}"><img src="{{item.img}}" alt="" /><span class="withContext"><a data-action="itemEdit">{{item.name}}</a></span>{{#if item.dsa5hLevel}}<span class="dsa5h-chip-level" data-tooltip="{{item.dsa5hLevelTip}}">{{item.dsa5hLevel}}</span>{{/if}}{{#if item.OnUseEffect}}{{> "modules/dsa5-helpers/templates/actors/parts/onuse.hbs" name=item.name}}{{/if}}<span class="chip-actions">{{> "modules/dsa5-helpers/templates/actors/parts/favorite.hbs" item=item chip=true}}<button type="button" class="chip-action-btn" data-action="postItem" data-tooltip="SHEET.PostItem" aria-label="{{localize 'SHEET.PostItem'}}">{{> "modules/dsa5-helpers/templates/actors/parts/icon-chat.hbs"}}</button><button type="button" class="chip-action-btn dsa5h-chip-delete" data-action="deleteItem" {{#unless @root.dsa5h.advanceMode}}hidden{{/unless}} data-tooltip="DSA5HELPERS.DeleteRefund" aria-label="{{localize 'DSA5HELPERS.DeleteRefund'}}">×</button></span></span>
                 {{/each}}
               </div>
             </div>
@@ -231,6 +216,8 @@
             </div>
 
             
+            {{!-- NSC (#53): ohne Erfahrung wie npc-main.hbs des Systems. --}}
+            {{#unless dsa5h.npc}}
             <div class="panel" style="margin-top:16px">
               <div class="panel-title flex">
                 <span>{{localize "Experience"}}</span>
@@ -242,6 +229,7 @@
                 <div class="xp-item"><div class="xp-num">{{#if dsa5h.editMode}}{{formInput systemFields.details.fields.experience.fields.spent value=document.system.details.experience.spent}}{{else}}{{dsa5hFormatNum document.system.details.experience.spent}}{{/if}}</div><div class="xp-label">{{localize "Spent"}}</div></div>
               </div>
             </div>
+            {{/unless}}
           </div>
         </div>
       </div>

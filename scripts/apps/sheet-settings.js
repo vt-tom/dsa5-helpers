@@ -1,8 +1,8 @@
 /**
  * Untermenüs der Moduleinstellungen (Nutzer 2026-10-20: Einstellungen gruppieren, damit die Liste nicht
  * unübersichtlich wird; 2026-11-02: alle Einstellungen in Untermenüs, die Liste zeigt nur noch Knöpfe).
- * „Heldenbogen“ bündelt die Welt-Einstellungen des Bogens: Standard-Bogen (#13), Bearbeiten-Modus für Spieler (#34),
- * Reiter Aufträge/Personen (#39), Talent-Vorschläge (#75) und Ordner für Bannerbilder (#46). „Darstellung und Geräte“
+ * „Heldenbogen“ bündelt die Welt-Einstellungen des Bogens: Standard-Bogen für Helden (#13), Kreaturen (#54), NSC, Gruppen und Fahrzeuge, Bearbeiten-Modus für Spieler (#34),
+ * Reiter Aufträge/Personen (#39), Talent-Vorschläge (#75), Tooltips im Bogen (#52) und Ordner für Bannerbilder (#46). „Darstellung und Geräte“
  * bündelt Probendialoge am Desktop (#63) und das hybride Spiel auf Tablet/Smartphone; Welt-Einstellungen darin sieht nur,
  * wer sie ändern darf, Geräte-Einstellungen jeder. Die Einstellungen selbst sind mit config: false registriert; neue
  * gehören in die passende Liste unten. Die Würfelstatistik hat ihre Einstellungen im eigenen Fenster.
@@ -17,11 +17,18 @@ const hybrid = () => game.settings.get(MODULE_ID, 'hybridPlay');
  */
 export const SHEET_SETTINGS = [
   { key: 'defaultSheet', kind: 'checkbox' },
+  // Kreaturbogen gibt es nur unter v14 (#54).
+  { key: 'defaultCreatureSheet', kind: 'checkbox', when: () => !isFoundry13() },
+  { key: 'defaultNpcSheet', kind: 'checkbox', when: () => !isFoundry13() },
+  { key: 'defaultGroupSheet', kind: 'checkbox', when: () => !isFoundry13() },
+  { key: 'defaultVehicleSheet', kind: 'checkbox', when: () => !isFoundry13() },
   { key: 'playersMayEdit', kind: 'checkbox' },
   { key: 'questsTab', kind: 'checkbox', when: () => !isFoundry13() },
   { key: 'personaeTab', kind: 'checkbox' },
   // Benutzer-Einstellung (#75): Spieler sehen im Menü nur diese, die Welt-Einstellungen nur die SL.
   { key: 'skillSuggestions', kind: 'select' },
+  // Benutzer-Einstellung (#52, seit 8.1.0 hier statt unter „Darstellung und Geräte“): Karte des Systems beim Überfahren von Namen.
+  { key: 'itemTooltips', kind: 'checkbox' },
   { key: 'bannerPath', kind: 'folder' },
 ];
 
@@ -59,12 +66,14 @@ function getSettingsApp(menu) {
       // standard-form nur am Inhalt (contentClasses): am Fenster selbst setzt sie Abstände zwischen Titelleiste und Inhalt,
       // im DSA5-Design entstand dort eine durchsichtige Lücke (Rückmeldung 2026-10-20).
       classes: ['dsa5-helpers-sheet-settings'],
-      window: { title, icon, contentClasses: ['standard-form'] },
+      // Issue #108: Höhe automatisch, aber höchstens Bildschirmhöhe (CSS max-height); die Liste scrollt, Speichern bleibt
+      // unten. Foundry begrenzt Fenster mit height „auto“ nicht selbst. Größe änderbar, danach greift Foundrys Begrenzung.
+      window: { title, icon, contentClasses: ['standard-form'], resizable: true },
       position: { width: 560 },
       form: { handler: this._onSubmit, closeOnSubmit: true },
     };
 
-    static PARTS = { main: { template: `modules/${MODULE_ID}/templates/sheet-settings.hbs` } };
+    static PARTS = { main: { template: `modules/${MODULE_ID}/templates/sheet-settings.hbs`, scrollable: ['.dsa5h-sheet-settings-fields'] } };
 
     async _prepareContext(options) {
       const context = await super._prepareContext(options);

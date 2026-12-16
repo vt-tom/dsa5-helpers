@@ -3,6 +3,10 @@
     "RangedAttackShort": "RC",
     "SelectAmmo": "Select ammunition",
     "SheetLabel": "DSA5 Helpers Character Sheet",
+    "CreatureSheetLabel": "DSA5 Helpers Creature Sheet",
+    "NpcSheetLabel": "DSA5 Helpers NPC Sheet",
+    "GroupSheetLabel": "DSA5 Helpers Group Sheet",
+    "VehicleSheetLabel": "DSA5 Helpers Vehicle Sheet",
     "Free": "free",
     "AdvantagesDisadvantages": "Advantages & Disadvantages",
     "BaseValues": "Base Values",
@@ -36,7 +40,8 @@
     "GripBoth": "B",
     "SheetSwitcher": {
       "Label": "Switch sheet",
-      "SystemSheet": "System default"
+      "SystemSheet": "System default",
+      "SystemMerchantSheet": "Merchant and loot (system)"
     },
     "CompanionTab": {
       "Show": "Show Companions tab",
@@ -113,6 +118,27 @@
     "ConditionLevel": "Level {value} of {max}",
     "FatePointSet": "Set fate points to {value} ({current} of {max} available)",
     "GodSchips": "Divine schips",
+    "GroupSchipsLabel": "Group schips: {current} of {max} available (managed by the GM)",
+    "Languages": "Languages",
+    "Scripts": "Scripts",
+    "LevelOf": "Level {level}",
+    "Merchant": {
+      "SheetLabel": "DSA5 Helpers: Merchant and loot",
+      "TabShop": "Shop",
+      "TabLoot": "Loot",
+      "Goods": "Shop's goods",
+      "InLoot": "In the loot",
+      "OwnBag": "My bag",
+      "Bag": "{name}'s bag",
+      "Take": "Take",
+      "PutIn": "Put in",
+      "NothingToSell": "Nothing to offer",
+      "ViewGoods": "Goods",
+      "ChangeBuyer": "Change",
+      "OwnHero": "Own hero",
+      "Locked": "locked",
+      "Open": "open"
+    },
     "GodSchipLabel": "{name}: {current} of {max}. Click spends one, right-click restores one",
     "GodSchipsMore": "{count} more – overview of all divine schips",
     "GodSchipSpend": "{name}: spend one",
@@ -192,7 +218,23 @@
       },
       "DefaultSheet": {
         "Name": "Default sheet for heroes",
-        "Hint": "Makes the DSA5 Helpers sheet the default for all heroes. Heroes with an explicitly chosen sheet keep it. Foundry reloads after changing this."
+        "Hint": "Makes the DSA5 Helpers sheet the default for all heroes. Heroes with an explicitly chosen sheet keep it. On tablet and smartphone the DSA5 Helpers sheet is always used. Foundry reloads after changing this."
+      },
+      "DefaultCreatureSheet": {
+        "Name": "Default sheet for creatures",
+        "Hint": "Makes the DSA5 Helpers creature sheet the default for all creatures. Creatures with an explicitly chosen sheet keep it. On tablet and smartphone the DSA5 Helpers sheet is always used. Foundry reloads after changing this."
+      },
+      "DefaultNpcSheet": {
+        "Name": "Default sheet for NPCs",
+        "Hint": "Makes the DSA5 Helpers NPC sheet the default for all NPCs. Explicitly chosen sheets stay. On tablet and smartphone the DSA5 Helpers sheet is always used. Foundry reloads after changing this."
+      },
+      "DefaultGroupSheet": {
+        "Name": "Default sheet for groups",
+        "Hint": "Makes the DSA5 Helpers group sheet the default for all groups. Explicitly chosen sheets stay. On tablet and smartphone the DSA5 Helpers sheet is always used. Foundry reloads after changing this."
+      },
+      "DefaultVehicleSheet": {
+        "Name": "Default sheet for vehicles",
+        "Hint": "Makes the DSA5 Helpers vehicle sheet the default for all vehicles. Explicitly chosen sheets stay. On tablet and smartphone the DSA5 Helpers sheet is always used. Foundry reloads after changing this."
       },
       "PlayersMayEdit": {
         "Name": "Players: change values without AP (edit mode)",
@@ -205,14 +247,14 @@
       "DisplayMenu": {
         "Title": "Display and devices",
         "Label": "Configure display",
-        "GroupSheet": "Roll dialogs",
+        "GroupSheet": "Sheet and roll dialogs",
         "GroupMobile": "Tablet and smartphone",
         "Hint": "Roll dialogs on desktop and hybrid play on tablet and phone (interface and roll result per device)."
       },
       "SheetMenu": {
         "Title": "Hero sheet",
         "Label": "Configure hero sheet",
-        "Hint": "Default sheet for heroes, edit mode for players, folder for banner images and skill suggestions on the cover page.",
+        "Hint": "Default sheet for heroes and creatures, edit mode for players, folder for banner images, skill suggestions on the cover page and tooltips.",
         "Save": "Save"
       },
       "QuestsTab": {
@@ -227,6 +269,10 @@
         "Name": "Skill suggestions on the cover page",
         "Hint": "How many skills are suggested above the favorites; adjustable per hero on the sheet with − / +. Applies to you only.",
         "Off": "Off"
+      },
+      "ItemTooltips": {
+        "Name": "Tooltips on hover",
+        "Hint": "Hovering a name on the sheet (skills, spells, equipment, conditions …) shows the system's card. Off by default, each player switches them on for themselves. Skills, special abilities and advantages/disadvantages also show the entry's rule and description below the card. There are no tooltips on tablet and phone."
       }
     },
     "Changelog": {
@@ -698,6 +744,19 @@
       "On": "On",
       "Off": "Off",
       "SceneHint": "Off: no scene, saves battery and data. Applies to this device only.",
+      "Audio": {
+        "Title": "Audio",
+        "music": "Music",
+        "env": "Environment",
+        "ui": "Interface",
+        "Muted": "muted",
+        "Mute": "Mute",
+        "Unmute": "Unmute",
+        "Volume": "{name} volume",
+        "MuteNamed": "Mute {name}",
+        "UnmuteNamed": "Unmute {name}",
+        "Hint": "Applies to this device only. “Mute” remembers the last volume."
+      },
       "FoundrySettings": "Foundry settings",
       "ToDesktop": "Switch to the full Foundry interface",
       "Logout": "Log out",
@@ -770,6 +829,13 @@
         "PageOf": "Page {n} of {total}",
         "Prev": "Previous",
         "Next": "Next"
+      },
+      "JournalBrowser": {
+        "Contents": "Contents",
+        "Prev": "Previous page",
+        "Next": "Next page",
+        "More": "More functions",
+        "Library": "Library"
       }
     },
     "Mode": {
@@ -894,6 +960,184 @@
     },
     "AlsoWorn": "Also equipped",
     "AlsoWornHint": "These weapons are equipped but not assigned to a hand. You can still roll; “Take in hand” assigns them via the system's hand selection.",
-    "TakeInHand": "Take in hand"
+    "TakeInHand": "Take in hand",
+    "Creature": {
+      "Tabs": {
+        "inventory": "Loot"
+      },
+      "Attacks": "Attacks",
+      "NoAttacks": "No attacks and no weapon equipped.",
+      "TalentsCount": "Skills ({count})",
+      "Spells": "Spells and rituals",
+      "Liturgies": "Liturgies and ceremonies",
+      "CombatValues": "Combat values",
+      "NaturalArmor": "Natural armor",
+      "Values": "Values",
+      "DefenseToggle": "Dodge or defense",
+      "Size": "Size {size}",
+      "Count": "Count {count}"
+    },
+    "MerchantNotice": {
+      "Owner": "This actor is currently set to “{type}”. Only the system’s merchant sheet shows the shop or treasure – choose “{sheet}” under “{configure}” in the window menu.",
+      "Viewer": "This actor is currently set to “{type}”. Only the system’s merchant sheet shows the shop or treasure – the GM can switch to it."
+    },
+    "Npc": {
+      "Hints": {
+        "main": "Base values"
+      },
+      "SideStatus": "Status",
+      "SidePerson": "Person",
+      "NoWeapon": "No weapon equipped.",
+      "TalentCount": "Number of skills",
+      "TalentsFewer": "Fewer skills",
+      "TalentsMore": "More skills"
+    },
+    "Vehicle": {
+      "Tabs": {
+        "cover": "Cover",
+        "combat": "Naval combat",
+        "travel": "Travel",
+        "crew": "Crew",
+        "inventory": "Cargo",
+        "status": "Status",
+        "notes": "Description"
+      },
+      "Intro": {
+        "cover": "Overview at the table: the vehicle's condition on the left, here the actions you need almost every round, and who is on board. Combat and travel have their own tabs.",
+        "combat": "For combat between vehicles: hero actions, board weapons and ramming with dice, gunnery, locomotion and hull armor.",
+        "travel": "For longer journeys: how fast the vehicle moves, where it can travel, how full it is loaded and who is on board.",
+        "crew": "Who crews the vehicle: required strength, wounded and ready crew, and the members.",
+        "inventory": "Everything that is loaded, with weight and fill level against the cargo capacity."
+      },
+      "Stat": {
+        "Available": "ready",
+        "Wounded": "wounded",
+        "Hull": "Hull armor",
+        "Speed": "Speed",
+        "Initiative": "Initiative",
+        "Actions": "Actions",
+        "Distance": "Distance",
+        "Cargo": "Cargo"
+      },
+      "Speed": {
+        "Base": "Base speed",
+        "Water": "on water",
+        "Air": "in the air",
+        "Ram": "Ram speed"
+      },
+      "Ram": "ramming {value}",
+      "SizeLabel": "Size {size}",
+      "Actions": "Hero actions",
+      "ActionsHint": "rolled by the hero using the sheet",
+      "OnBoard": "On board",
+      "Ready": "{count} of {total} ready",
+      "NoCrew": "No crew yet.",
+      "TravelTitle": "Speed and travel modes",
+      "ModeOn": "Travel mode possible",
+      "ModeOff": "Travel mode not possible",
+      "Cargo": "Cargo",
+      "CargoOf": "{used} of {capacity} stone · {pct} %",
+      "CargoAll": "Full cargo → Cargo"
+    },
+    "Group": {
+      "Tabs": {
+        "cover": "Cover",
+        "skills": "Skills",
+        "inventory": "Inventory",
+        "travel": "Travel",
+        "gm": "Game master",
+        "camp": "Camp",
+        "notes": "Notes"
+      },
+      "MemberCount": "{count} members",
+      "FootSpeed": "on foot {value} miles/h",
+      "TravelSpeed": "Travel speed",
+      "GroupSchips": "Group fate points",
+      "GroupSchip": "Group fate point {value}",
+      "RequestRoll": "Request roll",
+      "RequestAttribute": "Request a {name} roll from the group",
+      "GmTag": "GM only",
+      "GmTagHint": "Players cannot see or change this",
+      "SumLeP": "LP total",
+      "SumAsP": "AE total",
+      "SumKaP": "KP total",
+      "Size": {
+        "Label": "Tile size",
+        "s": "Small",
+        "m": "Medium",
+        "l": "Large"
+      },
+      "EditHint": "Edit: set what players see, remove members",
+      "Vis": {
+        "identity": "Culture, profession and fate points",
+        "lep": "LP",
+        "pools": "AE and KP",
+        "cond": "Conditions"
+      },
+      "VisTitle": "Players see of other members",
+      "VisAlways": "always: portrait, name, species ·",
+      "Hidden": "not shared with players",
+      "ValuesHidden": "Values not shared with players",
+      "NoConditions": "no conditions",
+      "Player": "Player: {name}",
+      "Fate": {
+        "Title": "Fate and Damnation",
+        "Assign": "Assign chips …",
+        "Ask": "Ask GM to swap a chip …",
+        "None": "no god or arch-demon chips"
+      },
+      "ConditionsOpen": "Open conditions of {name}",
+      "OpenSheet": "Open sheet",
+      "MemberMenu": "Member: more actions",
+      "RemoveMember": "Remove from group",
+      "SkillsHint": "Best value of the group per skill.",
+      "SkillsHintGm": "Best value of the group per skill. Group check: the group rolls together; Request: request in chat, everyone rolls.",
+      "Best": "Best",
+      "Member": "Member",
+      "Others": "Others",
+      "GroupCheck": "Group check",
+      "Request": "Request",
+      "GmHint": "Players do not see this tab.",
+      "AllMembers": "All members",
+      "RollBlind": "Roll blind",
+      "AttributeRolls": "Request attribute rolls",
+      "SkillRollsWhere": "Skill rolls per skill in the Skills tab",
+      "GroupSection": "Group",
+      "ShareOwnership": "Share ownership with everyone",
+      "CampHint": "Functions for the group. Ask the GM for those only the GM may run.",
+      "CampHintGm": "Functions content modules provide for the group, and tools of this module. Players only see functions for everyone and can ask you for the others.",
+      "CampSystem": "From DSA5 content modules",
+      "CampModule": "Tools of this module",
+      "NoHelpers": "No functions available – they come with the content modules (e.g. core rules, compendium).",
+      "GmPlayersAsk": "GM only · players ask",
+      "Requests": "Player requests ({count})",
+      "DiceStatsHint": "Rolls of the group by day",
+      "HouseRulesHint": "Read the house rules",
+      "Ask": {
+        "Title": "Ask the GM: {label}",
+        "NoteLabel": "Reason (optional) – the GM sees it with the request",
+        "NotePlaceholder": "e.g. why, what for, for whom",
+        "Send": "Send request",
+        "Sent": "Request “{label}” sent to the GM.",
+        "Pending": "Request sent – waiting for the GM",
+        "Card": "Ask the GM",
+        "Wants": "asks for: {label} (group {group})",
+        "WantsShort": "asks for: {label}",
+        "Execute": "Run",
+        "Decline": "Decline",
+        "Status": {
+          "open": "Open",
+          "done": "Run by the GM",
+          "declined": "Declined by the GM"
+        }
+      },
+      "RandomMember": "Random member",
+      "RandomMemberHint": "Pick a random member; right-click without bad-luck magnet, Shift shows the result to everyone"
+    },
+    "Tooltip": {
+      "Rule": "Rule",
+      "Description": "Description",
+      "More": "More text: middle-click pins, click opens everything"
+    }
   }
 }

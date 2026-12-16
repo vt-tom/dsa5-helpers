@@ -1,11 +1,12 @@
 // Generationsvorschau ohne Foundry: ?foundry=13
 const DUMMY_V13 = new URLSearchParams(location.search).get("foundry") === "13";
 // Issue #89, Götterschips im Kopf: Variante C „je Gott ein Symbol mit Zahl“ (Nutzerentscheidung 2026-11-16, A/B
-// verworfen). Testdaten über die Adresse: ?godschips=3 bzw. =7 (zu breit), ?godSchips wie bisher = 3 Götter. Reicht der Platz nicht, verschwinden
+// verworfen). Testdaten (Menü › Diese Seite › Götterschips): keine, 3 oder 7 Götter. Reicht der Platz nicht, verschwinden
 // die hinteren Götter hinter „+n“; Überfahren (Desktop) bzw. Antippen zeigt die Übersicht aller Götter (fitGodSchips()).
 // Bilder sind Stellvertreter (System-Schip eingefärbt), im Modul bringt „Götter Aventuriens 2“ eigene mit.
-const GOD_PARAMS = new URLSearchParams(location.search);
-let GOD_COUNT = Number(GOD_PARAMS.get("godschips")) || (GOD_PARAMS.has("godSchips") ? 3 : 0);
+let GOD_COUNT = 0;
+// Gruppen-Schips (#109): System-Einstellung „aktuell/max“, die die Spielleitung verwaltet; 0/0 = nicht genutzt.
+let GROUP_SCHIPS = { current: 0, max: 0 };
 const ALL_GODS = [
   { name: "Praios", hue: 10, value: 2, current: 1 },
   { name: "Rondra", hue: 300, value: 1, current: 1 },
@@ -778,7 +779,12 @@ function renderMain() {
       LANGUAGE_POINTS ? el("small", {}, `Sprachpunkte ${LANGUAGE_POINTS.used}/${LANGUAGE_POINTS.value}`) : null,
     ]),
     el("div", { class: "subhead" }, "Sprachen"),
-    el("div", { class: "chips chips-fill" }, LANGUAGES.map((l) => deletableChip(A.abilityLanguage, l, LANGUAGES, l, specFavStar(l)))),
+    el("div", { class: "chips chips-fill" }, LANGUAGES.map((l) => {
+      // Issue #95: Beherrschungsgrad (I–III, keine Muttersprache MS, 2026-12-02) als Plakette vor dem Favoriten-Stern; der Tooltip nennt ihn ausgeschrieben.
+      const { name, rank } = rankEntry(l, A.abilityLanguage);
+      const badge = rank ? el("span", { class: "chip-level", title: `Stufe ${rank}` }, rank) : null;
+      return deletableChip(A.abilityLanguage, name, LANGUAGES, l, el("span", { class: "chip-tail" }, [badge, specFavStar(l)]));
+    })),
     el("div", { class: "subhead" }, "Schriften"),
     el("div", { class: "chips chips-fill" }, SCRIPTS.map((s) => deletableChip(A.abilityLanguage, s, SCRIPTS, s, specFavStar(s)))),
   ]);
@@ -1032,7 +1038,7 @@ function jumpToSection(tab, id) {
 }
 
 function buildSectionSubTabs(tab) {
-  return el("div", { class: "sub-tabs" }, SECTION_TABS[tab].map(([id, label]) => {
+  return el("div", { class: "sub-tabs" }, SECTION_TABS[tab].filter(([id]) => tab !== "notes" || permNoteVisible(id)).map(([id, label]) => {
     const active = currentSection[tab] === id;
     const btn = el("button", { type: "button", class: "sub-tab" + (active ? " active" : ""), "aria-pressed": String(active) }, label);
     btn.addEventListener("click", () => jumpToSection(tab, id));
@@ -2372,6 +2378,9 @@ const COINS = [
   { field: "k", name: "Kreuzer", abbr: "K", img: () => A.moneyK, inSilver: 0.01 },
 ];
 
+// Übergabe an das Fenster „Geldbörse“ (wallet.js, #104): dieselben Münzen, derselbe Beutel, dieselbe Liste weiterer Währungen.
+window.dsa5hMoney = { WALLET, COINS: COINS.map((c) => ({ ...c, img: c.img() })), EXTRA: EXTRA_CURRENCIES, ALL: EXTRA_CURRENCIES_ALL, A };
+
 function coinValue(coin) {
   const span = el("span", { class: "coin-value" }, String(WALLET[coin.field]));
   makeEditable(span, WALLET[coin.field], (v) => { WALLET[coin.field] = v; renderContent(); }, { type: "number", min: 0, max: 99999 });
@@ -2400,7 +2409,7 @@ function renderInventory() {
   // (inventory.hbs): Münznamen nur als Tooltip, Gewicht = Balken, darunter aktuell/max und die Belastungsstufe.
   const top = el("div", { class: "info-cards" }, [
     el("div", { class: "panel wallet-panel" }, [
-      el("div", { class: "panel-title" }, "Geld"),
+      el("div", { class: "panel-title wallet-title" }, [el("span", {}, "Geld"), walletOpenButton()]),
       walletLine(),
     ]),
     el("div", { class: "panel carry-panel", title: "Tragkraft" }, [
@@ -2791,7 +2800,7 @@ function renderDiseasePanel() {
 // Notizen-Fließtexte und Verbindungen (Name+Rolle) sind daher alle im Bearbeiten-Modus editierbar (kein
 // separater Spielmodus-Punkt dazu, also wie überall sonst nur dort).
 function renderNotes() {
-  return el("div", {}, NOTES_SECTIONS.map((n) => section(n.id, renderNotesSection(n))));
+  return el("div", {}, NOTES_SECTIONS.filter((n) => permNoteVisible(n.id)).map((n) => section(n.id, renderNotesSection(n))));
 }
 
 // --- Titelblatt-Leiste, Variante G (Issues #27/#31, Nutzer-Entscheidung 2026-10-05) ---
@@ -2800,7 +2809,12 @@ function renderNotes() {
 // weiter unter Notizen bearbeitet. Verworfen: A Steckbrief-Kasten über den Favoriten (zu viel Platz),
 // B Porträt-Rückseite, C Datenzeile im Kopf, D Titelblatt-Unterreiter, E Hover-Karte am Porträt, F eigener Reiter „Held“.
 // Modul: parts/cover-sidebar.hbs, _coverSideTab/_applyCurrentTab, dsa5h.personalDetails.
-const filledAppearance = () => APPEARANCE.filter((a) => String(a.v ?? "").trim());
+// Sprachen und Schriften (#99): „Sprache (Garethi) III“ → „Garethi III“; Modul: languageDetails() im Heldenbogen.
+const languageAppearance = () => {
+  const short = (n) => n.replace(/^[^(]*\(([^)]*)\)\s*(.*)$/, (_m, name, level) => [name, level].filter(Boolean).join(" "));
+  return [{ k: "Sprachen", v: LANGUAGES.map(short).join(", "), wrap: true }, { k: "Schriften", v: SCRIPTS.map(short).join(", "), wrap: true }].filter((e) => e.v);
+};
+const filledAppearance = () => [...APPEARANCE.filter((a) => String(a.v ?? "").trim()), ...languageAppearance()];
 let COVER_SIDE_TAB = "conditions";
 
 function coverResourcesCompact() {
@@ -2819,7 +2833,10 @@ function coverSideTabs() {
     return b;
   }));
   let body;
-  if (COVER_SIDE_TAB === "conditions") {
+  // Eigene Bogenarten (actor-types.js: Werte bei NSC/Kreatur, Überblick der Gruppe) füllen einzelne Reiter selbst.
+  const custom = ACTOR_TYPE?.coverSideBody?.(COVER_SIDE_TAB);
+  if (custom) body = custom;
+  else if (COVER_SIDE_TAB === "conditions") {
     const list = buildConditionsPanel();
     list.querySelector(".panel-title").remove();
     const more = el("button", { type: "button", class: "show-all-btn" }, "Alle Zustände und Effekte → Status");
@@ -2831,7 +2848,7 @@ function coverSideTabs() {
     edit.addEventListener("click", () => { setTab("notes"); jumpToSection("notes", "details"); });
     body = [
       fields.length
-        ? el("dl", { class: "side-details" }, fields.map((a) => el("div", { title: `${a.k}: ${a.v}` }, [el("dt", {}, a.k), el("dd", {}, a.v)])))
+        ? el("dl", { class: "side-details" }, fields.map((a) => el("div", { title: `${a.k}: ${a.v}`, ...(a.wrap ? { class: "side-wrap" } : {}) }, [el("dt", {}, a.k), el("dd", {}, a.v)])))
         : el("p", { class: "muted side-empty" }, "Noch keine persönlichen Daten eingetragen."),
       edit,
     ];
@@ -3295,7 +3312,8 @@ function favCard(item, kind) {
   // Klick auf den Namen öffnet das Foundry-Fenster des Eintrags (Item-Sheet, Systemaktion itemEdit) — für alle
   // Favoriten gleich (Nutzer-Entscheidung 2026-10-05, Issue #30; statt Tooltip/Aufklappen/eigenem Fenster für den
   // SF-Regeltext). Der Click-Dummy zeigt stellvertretend eine Vorschau (openItemWindow()).
-  const name = el("button", { type: "button", class: "fav-card-name", title: `${item.name} öffnen` }, item.name);
+  // Beim Überfahren zeigt der Name seit #52 die Karte des Systems (item-tooltips.js), kein title mehr.
+  const name = el("button", { type: "button", class: "fav-card-name", "aria-label": `${item.name} öffnen` }, item.name);
   name.addEventListener("click", () => openItemWindow(item));
   let value;
   let roll;
@@ -3447,7 +3465,7 @@ function fatePointsRow() {
     });
     wrap.appendChild(btn);
   }
-  if (!GOD_COUNT) return wrap;
+  if (!GOD_COUNT) return appendGroupSchips(wrap);
   // Je Gott ein Symbol mit „verfügbar/gesamt“; Klick gibt einen aus, Rechtsklick stellt einen wieder her.
   GODS().forEach((g) => {
     const label = `${g.name}-Schips: ${g.current} von ${g.value}. Klick gibt einen aus, Rechtsklick stellt einen wieder her`;
@@ -3467,6 +3485,23 @@ function fatePointsRow() {
   const ro = new ResizeObserver(() => fitGodSchips(wrap));
   ro.observe(wrap);
   godObservers.push([wrap, ro]);
+  return appendGroupSchips(wrap);
+}
+
+// Gruppen-Schips (#109) wie im Systembogen: hinter den eigenen und den Götterschips, nur zur Ansicht (verwaltet von der
+// Spielleitung), durch einen feinen Strich abgesetzt. Ohne Gruppen-Schips in der Welt (max 0) entfällt die Gruppe.
+function appendGroupSchips(wrap) {
+  const { current, max } = GROUP_SCHIPS;
+  if (!max) return wrap;
+  const label = `Gruppen-Schips: ${current} von ${max} verfügbar (verwaltet die Spielleitung)`;
+  const group = el("span", { class: "group-schips", role: "img", title: label, "aria-label": label });
+  for (let i = 0; i < max; i++) {
+    group.appendChild(el("img", { src: `../../../systems/dsa5/icons/${i < current ? "schip" : "gray_schip"}.webp`, alt: "", class: i < current ? "" : "dim" }));
+  }
+  group.appendChild(el("small", { class: "group-schips-count" }, `${current}/${max}`));
+  wrap.appendChild(group);
+  // Ohne Götter misst fitGodSchips() nicht von selbst: hier einmal einpassen (kompakt bei Platzmangel).
+  if (!GOD_COUNT) requestAnimationFrame(() => fitGodSchips(wrap));
   return wrap;
 }
 
@@ -3484,9 +3519,14 @@ function fitGodSchips(wrap) {
   if (!wrap.isConnected) return;
   const gods = [...wrap.querySelectorAll(".god-count")];
   const more = wrap.querySelector(".god-more");
-  gods.forEach((b) => { b.hidden = false; });
-  more.hidden = true;
   const over = () => wrap.scrollWidth > wrap.clientWidth + 1;
+  // Gruppen-Schips (#109): bei Platzmangel zuerst ein Symbol mit „aktuell/max“, erst danach Götter hinter „+n“.
+  const group = wrap.querySelector(".group-schips");
+  gods.forEach((b) => { b.hidden = false; });
+  if (more) more.hidden = true;
+  group?.classList.remove("compact");
+  if (group && over()) group.classList.add("compact");
+  if (!more) return;
   let hidden = 0;
   while (over() && hidden < gods.length) {
     gods[gods.length - 1 - hidden].hidden = true;
@@ -3666,7 +3706,7 @@ function suggestionsPanel() {
   const picks = SKILL_GROUPS.flatMap((g) => g.items).filter((s) => !s.fav && s.fw > 0).sort((a, b) => b.fw - a.fw).slice(0, suggestionCountDemo);
   if (!picks.length) return null;
   const cards = picks.map((item, i) => {
-    const name = el("button", { type: "button", class: "fav-card-name", title: `${item.name} öffnen` }, item.name);
+    const name = el("button", { type: "button", class: "fav-card-name", "aria-label": `${item.name} öffnen` }, item.name);
     name.addEventListener("click", () => openItemWindow(item));
     const dice = probeDice(item.probe, item.name);
     dice.classList.add("fav-chip-roll");
@@ -3919,6 +3959,48 @@ const RENDERERS = {
   steigerungsplaner: renderPlanner,
 };
 
+// #107: Eingeschränkte Ansicht (Foundry LIMITED): nur Bild, Name und das eine Notizfeld, schreibgeschützt.
+function renderLimited() {
+  const notes = NOTES_SECTIONS.find((n) => n.id === "notes");
+  const text = el("div", { class: "notes-text" }, []);
+  (notes ? notes.get() : "").split(/\n\n+/).forEach((para) => text.appendChild(el("p", {}, para)));
+  const img = el("div", { class: "limited-img", role: "img", "aria-label": CHARACTER_NAME });
+  img.style.backgroundImage = `url('${PORTRAIT_IMG.img}')`;
+  img.style.backgroundSize = PORTRAIT_IMG.size;
+  img.style.backgroundPosition = PORTRAIT_IMG.pos;
+  return el("div", { class: "limited-view" }, [
+    img,
+    el("h1", {}, CHARACTER_NAME),
+    el("div", { class: "panel notes-text" }, [el("div", { class: "panel-title" }, "Notizen"), text]),
+  ]);
+}
+
+// Schaltet die Berechtigungsstufe um: Klassen am Bogen (CSS blendet Bedienelemente aus), Modus auf Spielen,
+// Hinweisleiste für Beobachter, Notiz-Unterreiter neu.
+function applyPermission() {
+  const sheet = document.querySelector(".sheet");
+  sheet.classList.toggle("perm-observer", PERM === "observer");
+  sheet.classList.toggle("perm-limited", PERM === "limited");
+  document.getElementById("permNotice").hidden = !(PERM === "observer" && PERM_NOTICE);
+  if (PERM !== "owner") setMode("play");
+  if (SECTION_TABS.notes && !permNoteVisible(currentSection.notes)) currentSection.notes = SECTION_TABS.notes.find(([id]) => permNoteVisible(id))[0];
+  renderHeader();
+  renderSubNav();
+  renderContent();
+}
+
+function initPermission() {
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest?.('fieldset[data-group="perm"] button[data-v], fieldset[data-group="permnotice"] button[data-v]');
+    if (!b) return;
+    const group = b.closest("fieldset").dataset.group;
+    if (group === "perm") PERM = b.dataset.v;
+    else PERM_NOTICE = b.dataset.v === "on";
+    b.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    applyPermission();
+  });
+}
+
 function renderContent() {
   const restoreFocus = rememberFocus();
   const content = document.getElementById("content");
@@ -3926,6 +4008,11 @@ function renderContent() {
   const sidebar = document.getElementById("coverSidebar");
   if (content.contains(sidebar)) document.getElementById("attrOverlay").before(sidebar);
   content.innerHTML = "";
+  if (PERM === "limited") {
+    content.appendChild(renderLimited());
+    restoreFocus();
+    return;
+  }
   content.appendChild(RENDERERS[currentTab]());
   // Porträt+Werte+Status leben nur auf dem Titelblatt in #coverSidebar (siehe renderCoverSidebar()) — beim
   // Verlassen des Tabs holt leaveCoverSidebar() das Porträt zurück in die Kopfzeile.
@@ -4014,16 +4101,24 @@ const MODE_INFO = {
 };
 let PLAYERS_MAY_EDIT = true;
 let AS_PLAYER = false;
+// #107: Berechtigungsstufe des Betrachters (Foundry: OWNER / OBSERVER / LIMITED) und Option „Hinweisleiste Beobachter“.
+// Entscheidungen 2026-11-24: Beobachter sieht den vollen Bogen schreibgeschützt und darf würfeln, Hintergrundgeschichte,
+// Private und SL-Notizen sind verborgen; Eingeschränkt zeigt nur Bild, Name und das eine Notizfeld.
+let PERM = "owner";
+let PERM_NOTICE = true;
+const PERM_HIDDEN_NOTES = { owner: [], observer: ["biography", "ownernotes", "gmnotes"], limited: ["biography", "ownernotes", "gmnotes"] };
+const permNoteVisible = (id) => !PERM_HIDDEN_NOTES[PERM].includes(id) && !(id === "gmnotes" && AS_PLAYER);
 
 function sheetMode() {
   return document.querySelector(".sheet").getAttribute("data-mode");
 }
 
 function canEdit() {
-  return PLAYERS_MAY_EDIT || !AS_PLAYER;
+  return PERM === "owner" && (PLAYERS_MAY_EDIT || !AS_PLAYER);
 }
 
 function setMode(mode) {
+  if (PERM !== "owner" && mode !== "play") mode = "play";
   if (mode === "edit" && !canEdit()) return flashNotice("Bearbeiten ist in dieser Welt der Spielleitung vorbehalten");
   document.querySelector(".sheet").setAttribute("data-mode", mode);
   document.querySelectorAll("#modeSwitch button").forEach((b) => {
@@ -4037,6 +4132,27 @@ function setMode(mode) {
   // Content-Bereich) und müssen beim Umschalten sofort neu gerendert werden, nicht erst beim nächsten Klick.
   renderHeader();
   renderContent();  renderAttrOverlay();
+}
+
+function initGodVariant() {
+  document.addEventListener("click", (e) => {
+    const g = e.target.closest?.('fieldset[data-group="groupschips"] button[data-v]');
+    if (g) {
+      const [current, max] = g.dataset.v.split("/").map(Number);
+      GROUP_SCHIPS = { current, max };
+      g.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === g)));
+      renderHeader();
+      renderContent();
+      return;
+    }
+    const b = e.target.closest?.('fieldset[data-group="godschips"] button[data-v]');
+    if (!b) return;
+    GOD_COUNT = Number(b.dataset.v) || 0;
+    b.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    closeGodOverview();
+    renderHeader();
+    renderContent();
+  });
 }
 
 function initModeSwitch() {
@@ -4151,6 +4267,39 @@ function initArmorToggles() {
   flag("armorOneToggle", () => ARMOR_ONE, (v) => { ARMOR_ONE = v; });
 }
 
+// #54: Testschalter „Als Schatz“ — Akteur im Händler-/Schatzmodus des Systems; der Bogen zeigt nur einen Hinweis.
+function initMerchantToggle() {
+  const btn = document.getElementById("merchantModeToggle");
+  btn.addEventListener("click", () => {
+    const on = btn.getAttribute("aria-pressed") !== "true";
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", String(on));
+    document.getElementById("merchantNotice").hidden = !on;
+  });
+}
+
+// Knopf „Geldbörse“ im Geld-Panel (#104): öffnet das Fenster; zeigt, wie viele weitere Währungen es gibt (die Münzen selbst
+// stehen nur noch als die vier Zahlungsmittel im Panel, sonst bricht die Zeile um und schiebt das Gewicht-Panel schief).
+function walletOpenButton() {
+  const extra = EXTRA_CURRENCIES.length;
+  const btn = el("button", { type: "button", class: "wallet-open", title: "Geldbörse öffnen" }, ["Geldbörse", extra ? el("small", {}, ` +${extra} weitere`) : null]);
+  btn.addEventListener("click", () => window.dsa5hWallet?.open());
+  return btn;
+}
+
+// Testschalter „Weitere Währungen“ (#104): schaltet die Beispieldaten zwischen 0, 2 und 5 weiteren Währungen um.
+function initExtraCurrencyToggle() {
+  const btn = document.getElementById("extraCurrencyToggle");
+  btn.addEventListener("click", () => {
+    const next = { 0: 2, 2: 5, 5: 0 }[Number(btn.dataset.count)] ?? 2;
+    EXTRA_CURRENCIES.splice(0, EXTRA_CURRENCIES.length, ...EXTRA_CURRENCIES_ALL.slice(0, next).map((c) => ({ ...c })));
+    btn.dataset.count = String(next);
+    btn.textContent = `Weitere Währungen: ${next} (Test)`;
+    renderContent();
+    window.dsa5hWallet?.render();
+  });
+}
+
 // Ziehgriff unten rechts wie am Foundry-Fenster (Nutzerwunsch 2026-09-25): Standardgröße bleibt 770×740 (style.css
 // .sheet), der Griff setzt nur width/height inline; Doppelklick stellt die Standardgröße wieder her. Die Breite
 // wächst doppelt so schnell wie die Mausbewegung, weil .sheet-wrap Bogen + Rail zentriert (die rechte Kante wandert
@@ -4222,9 +4371,13 @@ initHeadBadges();
 renderHeader();
 initThemeToggle();
 initModeSwitch();
+initGodVariant();
+initPermission();
 initPageSwitches();
 initOnlyLepToggle();
 initArmorToggles();
+initMerchantToggle();
+initExtraCurrencyToggle();
 new ResizeObserver(() => fitName()).observe(document.querySelector(".sheet"));
 document.fonts.ready.then(fitName);
 initWindowMenu();

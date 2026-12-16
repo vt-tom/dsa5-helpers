@@ -1,16 +1,33 @@
 /** Alternative presentation; all rule actions and actor updates are inherited from DSA5. */
-import { systemApi, isFoundry13, contextMenuEntries } from '../compat/runtime.js';
+import { systemApi, isFoundry13, contextMenuEntries, MERCHANT_SHEETS } from '../compat/runtime.js';
 import { openPowerSourceDialog, stackedPowerSources } from '../compat/powersource-dialog.js';
 import { getPlannerTab, PLANNER_TAB_ID } from '../compat/steigerungsplaner.js';
 import { bannerPath, canBrowseFiles, cssUrlPath, uploadBannerFromComputer } from '../banner-upload.js';
 import { isRuleActive, runWoundCheck, findTreatWounds, helpAction, toggleStance, aimRound, recognizeWeakPoints, distractFoe, maneuverSheetData, defenseChoices, setDefenseMode } from '../house-rules/rules.js';
 import { openHouseRules } from '../apps/house-rules.js';
+import { bindItemTooltips } from './item-tooltips.js';
 import { almanacTabEnabled, loadQuests, loadPersonae, groupPersonae, openAlmanac, QUESTS_TAB, PERSONAE_TAB } from './almanac.js';
 import { groupGodSchips, changeGodSchip, fitGodSchips, openGodOverview, closeGodOverview, renderGodOverview, godOverviewOpenFor } from './god-schips.js';
 import { buildSuggestions, suggestionCount, suggestionsCollapsed, COLLAPSED_SETTING, COUNT_FLAG, COUNT_MIN, COUNT_MAX } from '../skill-suggestions/context.js';
+
+// Händler-Modi des Systems (DSA5.merchantTypes ohne „none“) → Texte des Systems.
+const MERCHANT_TYPE_LABELS = { merchant: 'MERCHANT.typeMerchant', loot: 'MERCHANT.typeLoot', epic: 'MERCHANT.typeEpic' };
 const MODULE_ID = 'dsa5-helpers';
 // Unter dieser Inhaltsbreite (px) zeigt der Desktop-Bogen das Titelblatt einspaltig wie auf dem Smartphone.
 const NARROW_WIDTH = 560;
+
+/**
+ * Zeilen „Sprachen“ und „Schriften“ für die Persönlichen Daten auf dem Titelblatt (#99). Eintragsnamen wie
+ * „Sprache (Garethi)“ werden auf den Namen in Klammern gekürzt, bei Sprachen folgt die Stufe (I–III). Schriften sind
+ * die Einträge ohne Stufen (Höchststufe 0 bzw. keine).
+ */
+export function languageDetails(items) {
+  const short = item => String(item.name ?? '').replace(/^[^(]*\(([^)]*)\)\s*$/, '$1').trim();
+  const isScript = item => !(Number(item.system?.maxRank?.value ?? item.system?.max?.value) > 0);
+  // wrap: lange Listen brechen in der Leiste um statt mit „…“ abgeschnitten zu werden (Rückmeldung 2026-12-02).
+  const row = (label, list) => ({ label: game.i18n.localize(label), value: list.map(item => [short(item), item.dsa5hLevel].filter(Boolean).join(' ')).join(', '), wrap: true });
+  return [row('DSA5HELPERS.Languages', items.filter(item => !isScript(item))), row('DSA5HELPERS.Scripts', items.filter(isScript))].filter(entry => entry.value);
+}
 
 export function createCharacterSheet(BaseCharacterSheet = systemApi()?.sheets?.ActorSheetdsa5Character) {
 const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
@@ -155,6 +172,7 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
   _currentTab = 'cover';
   // Reiter im Kasten der Titelblatt-Leiste: 'conditions' | 'details' (Variante G, Issues #27/#31).
   _coverSideTab = 'conditions';
+  _coverSideTabs = ['conditions', 'details'];
   _subtabs = { skills: 'body', combat: 'body', magic: 'spells', religion: 'spells', notes: 'details', personae: 'dramatis' };
   _search = { talent: '', gear: '', combatskill: '', personae: '' };
   // Personen-Reiter (#91): Filter all|important|hidden, Gruppen nach Fraktion, Ansicht tiles|list — nur auf der Instanz.
@@ -268,6 +286,18 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
     target.classList.add('dsa5h-just-changed');
   }
 
+  // Händler-/Schatzmodus (#54, Nutzerentscheidung 2026-11-13): Laden und Schatzkiste zeigt nur der Händlerbogen des
+  // Systems (eigene Bögen #77/#78). Unser Bogen ersetzt sie nicht, er sagt es nur; Typnamen aus den System-Texten.
+  _merchantNotice() {
+    const key = MERCHANT_TYPE_LABELS[this.actor.system.merchant?.merchantType];
+    if (!key) return null;
+    const type = game.i18n.localize(key);
+    if (!this.actor.isOwner) return game.i18n.format('DSA5HELPERS.MerchantNotice.Viewer', { type });
+    // Menüpunkt und Bogenname so, wie Foundry und die Übersetzung sie zeigen („Bogen anpassen“, „DSA5 - Händler/…“).
+    const sheet = CONFIG.Actor.sheetClasses?.[this.actor.type]?.[MERCHANT_SHEETS[this.actor.type]]?.label;
+    return game.i18n.format('DSA5HELPERS.MerchantNotice.Owner', { type, configure: game.i18n.localize('SHEETS.ConfigureSheet'), sheet: sheet ? game.i18n.localize(sheet) : type });
+  }
+
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
     const limited = this.showLimited();
@@ -287,7 +317,7 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
         && (tab.id !== 'companion' || (typeof this.prepareCompanionTab === 'function' && !this.actor.getFlag?.(MODULE_ID, 'hideCompanionTab')))
         && (tab.id !== QUESTS_TAB || !isFoundry13())
         && ((tab.id !== QUESTS_TAB && tab.id !== PERSONAE_TAB) || (!limited && almanacTabEnabled(tab.id))))
-      .map(tab => ({ ...tab, label: localize('DSA5HELPERS.Tabs.' + tab.id), hint: localize('DSA5HELPERS.Hints.' + tab.id) }));
+      .map(tab => ({ ...tab, label: this._tabLabel(tab.id), hint: this._tabHint(tab.id) }));
     if (!tabs.some(tab => tab.id === this._currentTab)) this._currentTab = 'cover';
     // DSA5StatusEffects.prepareActiveEffects() hands us CONFIG.statusEffects in its raw config order (roughly by
     // severity/category) — the add-condition picker reads better alphabetically (Nutzer-Feedback 2026-09-19).
@@ -343,9 +373,13 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
     const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
     const withLevel = items => items.map(item => {
       const max = Number(item.system?.maxRank?.value ?? item.system?.max?.value);
-      const level = Number.isFinite(max) && max < 2 ? '' : ROMAN[Number(item.system?.step?.value) - 1] ?? '';
-      return Object.assign(item, { dsa5hLevel: level });
+      const step = Number(item.system?.step?.value);
+      // Sprachen (#95): Stufe I–III; Schriften ohne Stufen bleiben leer. Keine Muttersprache (MS): Sprachen gehen nur bis
+      // Stufe III, und das System speichert nicht, welche Sprache die Muttersprache ist (Nutzerentscheidung 2026-12-02).
+      const level = Number.isFinite(max) && max < 2 ? '' : ROMAN[step - 1] ?? '';
+      return Object.assign(item, { dsa5hLevel: level, dsa5hLevelTip: level ? game.i18n.format('DSA5HELPERS.LevelOf', { level }) : '' });
     });
+    const languages = withLevel(prepare.specAbs?.language ?? []);
     const favoriteGroups = [
       { label: 'skills', items: skillGroups.flatMap(group => group.items) },
       { label: 'DSA5HELPERS.Weapons', weapon: true, items: [...weaponGroups.flatMap(group => group.items), ...(body?.others ?? []).map(other => other.item)] },
@@ -355,7 +389,7 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
       { label: 'DSA5HELPERS.SpecialAbilities', special: true, items: Object.values(specs).flatMap(groups => groups.flatMap(group => group.items)) },
       // Issues #81, #82: Vor-/Nachteile sowie Sprachen und Schriften mit Stufe, ohne Wurf.
       { label: 'DSA5HELPERS.AdvantagesDisadvantages', rank: true, items: withLevel([...(prepare.advantages ?? []), ...(prepare.disadvantages ?? [])]) },
-      { label: 'SpecCategory.language', rank: true, items: withLevel(prepare.specAbs?.language ?? []) },
+      { label: 'SpecCategory.language', rank: true, items: languages },
     ].map(group => ({ ...group, items: unique(group.items.filter(item => favorites[item._id])) })).filter(group => group.items.length);
     // Talent-Vorschläge (Titelblatt, parts/suggestions.hbs): nur für Owner, die letzte Liste wirkt als leichter Bonus,
     // damit Karten nicht bei jedem Neuzeichnen springen.
@@ -424,6 +458,9 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
       statusTiles: phone ? ['inpain', 'encumbered'].map(id => ({ id, value: (context.conditions ?? []).find(c => c.descriptor === id)?.value ?? 0 })) : [],
       currentTab: this._currentTab,
       godSchips: groupGodSchips(prepare.extraSchips, this.actor),
+      // Gruppen-Schips (#109) wie im Systembogen (schipspart.hbs): System-Einstellung dsa5.groupschips „aktuell/max“,
+      // nur zur Ansicht; nur am Heldenbogen, ohne Gruppen-Schips in der Welt (max 0) leer.
+      groupSchips: this.actor.type === 'character' ? groupSchipsView(prepare.groupschips) : null,
       // Kopf „Wappenbanner“ (2026-10-19): Bannerbild und Porträtform je Held als Actor-Flags.
       // Pfad CSS-sicher (#87): Apostroph im Dateinamen ließ das Banner leer.
       banner: cssUrlPath(this.actor.getFlag?.(MODULE_ID, 'bannerImg') || ''),
@@ -477,7 +514,9 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
           const value = choices ? (raw ? choices[raw] ?? '' : '') : String(raw ?? '').trim();
           return { label: localize(label), value };
         })
-        .filter(field => field.value).map(field => ({ ...field, value: localize(field.value) })),
+        .filter(field => field.value).map(field => ({ ...field, value: localize(field.value) }))
+        // Sprachen und Schriften (#99): „Sprache (Garethi)“ → „Garethi III“; Schriften sind die Einträge ohne Stufen.
+        .concat(languageDetails(languages)),
       happyTalentsExpanded: this._happyTalentsExpanded,
       // Hausregel Wundeinschätzung: Hinweis am Talent Heilkunde Wunden, nur wenn die SL die Regel eingeschaltet hat.
       woundCheckSkill: !limited && isRuleActive('woundCheck') ? findTreatWounds(this.actor)?.id ?? null : null,
@@ -489,6 +528,7 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
       autoDefense: !limited && this.actor.isOwner && isRuleActive('passiveDefense') ? { choices: defenseChoices(this.actor) } : null,
       body,
       happyTalentsCount: String(tradition.clerical.happyTalents ?? this.actor.system.happyTalents?.value ?? '').split(',').map(s => s.trim()).filter(Boolean).length,
+      merchantNotice: this._merchantNotice(),
     };
     // The original sheet prepares this only for its separate companion part.
     if (!limited && typeof this.prepareCompanionTab === 'function') await this.prepareCompanionTab(context);
@@ -534,6 +574,8 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
     this._updateModeButton(context.dsa5h.mode);
     this.element.dataset.theme = game.settings.get(MODULE_ID, 'theme');
     this._applyCurrentTab();
+    // Karte des Systems beim Überfahren von Namen (#52).
+    bindItemTooltips(this);
     this._observeGodSchips();
     // Kraftspeicher-Rundmenü nur per Klick oder Pfeil nach unten, nicht beim Überfahren (#73: verdeckte sonst den Bogen).
     const sourceAnchor = this.element.querySelector('.dsa5h-power-satellite');
@@ -1266,13 +1308,16 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
     this._godObserver?.disconnect();
     const row = this.element?.querySelector('.dsa5h-fate-points');
     const more = row?.querySelector('.dsa5h-god-more');
+    // Gruppen-Schips (#109) werden mit eingepasst (fitGodSchips), auch ohne Götter.
+    if (more || row?.querySelector('.dsa5h-group-schips')) {
+      fitGodSchips(row);
+      this._godObserver = new ResizeObserver(() => fitGodSchips(row));
+      this._godObserver.observe(row);
+    }
     if (!more) {
       if (godOverviewOpenFor(this)) closeGodOverview();
       return;
     }
-    fitGodSchips(row);
-    this._godObserver = new ResizeObserver(() => fitGodSchips(row));
-    this._godObserver.observe(row);
     if (godOverviewOpenFor(this)) renderGodOverview(this);
     more.addEventListener('mouseenter', () => {
       if (globalThis.matchMedia?.('(hover: hover)').matches && !godOverviewOpenFor(this)) openGodOverview(this, more, false);
@@ -1565,8 +1610,19 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
   }
 
   static _setCoverSideTab(_event, target) {
-    this._coverSideTab = target.dataset.sideTab === 'details' ? 'details' : 'conditions';
+    // Erlaubte Reiter je Bogenart (_coverSideTabs; Kreatur: Werte | Zustände), Unbekanntes fällt auf den ersten zurück.
+    const tabs = this._coverSideTabs;
+    this._coverSideTab = tabs.includes(target.dataset.sideTab) ? target.dataset.sideTab : tabs[0];
     this._applyCurrentTab();
+  }
+
+  // Beschriftung und Hinweis eines Reiters; der Kreaturbogen überschreibt einzelne (Ausrüstung → Beute).
+  _tabLabel(id) {
+    return game.i18n.localize('DSA5HELPERS.Tabs.' + id);
+  }
+
+  _tabHint(id) {
+    return game.i18n.localize('DSA5HELPERS.Hints.' + id);
   }
 
   _aggregatedProgress(item) {
@@ -1819,11 +1875,10 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
     // _onDropActor daran den Gefährten-Reiter und legt eine Kreatur auf der Favoriten-Fläche als Beschwörungs-
     // Favorit an statt als Begleiter (Issue #15); ebenso CreatureDropDialog und das Anlegen von Rüstung im Kampf.
     this.tabGroups.sheet = this._currentTab;
-    const localize = key => game.i18n.localize(key);
     const title = root.querySelector('[data-tab-title-label]');
-    if (title) title.textContent = localize('DSA5HELPERS.Tabs.' + this._currentTab);
+    if (title) title.textContent = this._tabLabel(this._currentTab);
     const hint = root.querySelector('[data-tab-hint]');
-    if (hint) hint.textContent = localize('DSA5HELPERS.Hints.' + this._currentTab);
+    if (hint) hint.textContent = this._tabHint(this._currentTab);
     root.querySelectorAll('[data-tab-panel]').forEach(el => { el.hidden = el.dataset.tabPanel !== this._currentTab; });
     root.querySelectorAll('[data-tab-rail-target]').forEach(el => {
       const active = el.dataset.tabRailTarget === this._currentTab;
@@ -2084,3 +2139,9 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
 }
 // Anonyme Klasse beibehalten: bestehende Akteure speichern die Bogen-ID dsa5-helpers.
 export const Dsa5HelpersCharacterSheet = createCharacterSheet();
+
+/** Gruppen-Schips (#109) aus prepare.groupschips des Systems: Symbole samt „aktuell/max“ für Kopf und Beschriftung. */
+function groupSchipsView(schips = []) {
+  if (!Array.isArray(schips) || !schips.length) return null;
+  return { schips, current: schips.filter(entry => entry.cssClass === 'fullSchip').length, max: schips.length };
+}
