@@ -10,15 +10,15 @@ Einen übersichtlichen DSA5-Heldenbogen für Foundry anbieten und Desktop, Smart
 
 ## Projektstand kompakt
 
-Erste stabile Versionen am 12.11.2026 veröffentlicht: **8.0.0** für Foundry v14 (Kanal `foundry-v14`, „Latest“; alte stabile URL und alter Beta-Kanal führen dorthin) und **7.0.0** für Foundry v13 (Kanal `foundry-v13`). `main` = 8.0.0. Issues #68, #73, #74, #75 geschlossen.
+Am 16.12.2026 veröffentlicht: **8.1.2** für Foundry v14 (stabil, „Latest“, beendet die Beta 8.1.x; alle v14-Kanäle auf 8.1.2) und **7.0.3** für Foundry v13 (Kanal `foundry-v13`). `main` = 8.1.2. Issues #108, #109, #111, #112 geschlossen, Meilensteine 8.1.1 und 8.1.2 geschlossen, #93/#103 nach 8.2.0.
 
 ## Offene Grenze
 
-Version **8.1.0** (nur v14, erst als Beta: Pre-release `v8.1.0`) in Planung auf `release/8.1.0`: NSC- und Kreaturbogen (#53/#54, Titelseite im Click-Dummy, Annahmen am 12.11.2026 bestätigt) und Gruppenbogen (#55, noch nicht ausdefiniert). Parallel Bugfixes 8.0.x auf `release/8.0.1` (Branch-Modell unter „Versionslinien“).
+Version **8.2.0** (nur v14, zuerst als Beta) auf `release/8.2.0`: Geldbörse (#104), Hausregeln #69/#70, dazu Neues aus DSA5 8.2.7 (#113–#115). Ein Bugfix-Branch `release/8.1.3` entsteht erst bei Bedarf aus `v8.1.2`.
 
 ## Quellenstand der Zusammenfassung
 
-Aufgabenstand 12.11.2026; dokumentierte Einzelprüfungen haben ihre eigenen Daten. Redaktionell zusammengefasst am 12.11.2026.
+Aufgabenstand 16.12.2026; dokumentierte Einzelprüfungen haben ihre eigenen Daten. Redaktionell zusammengefasst am 16.12.2026.
 
 Quellengrundlage: AUFGABEN.md: 1. Ausdefinieren, 3. Umgesetzt – testen, Später. PROJEKTDOKU.md: Ziel, Aktueller Stand.
 

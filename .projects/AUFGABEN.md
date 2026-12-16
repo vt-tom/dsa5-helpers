@@ -6,11 +6,11 @@ Redaktioneller Kurzstand für die Projektübersicht. Bestehende Aufgaben, Entsch
 
 ## Nächster Einstieg
 
-8.0.3 (v14, stabil) und 8.1.1 Beta (v14) am 02.12.2026 veröffentlicht. Jetzt 8.2.0: Geldbörse (#104) und Hausregeln #69/#70 testen, #107 ausdefinieren, Varianten für #97/#60 wählen.
+8.1.2 (v14, stabil) und 7.0.3 (v13) am 16.12.2026 veröffentlicht. Jetzt 8.2.0 als nächste Beta: Geldbörse (#104) und Hausregeln #69/#70 testen, #107 ausdefinieren, Varianten für #97/#60 wählen.
 
 ## Bei dir offen
 
-Du: Geldbörse, Hausregeln #69/#70, Einstellungsfenster (#108) und Präsentationsmodus testen, 8.1.2 ja/nein, Varianten #97/#60 wählen, Video zu 8.1.1, Austausch zum Probendialog (#96).
+Du: Geldbörse, Hausregeln #69/#70, Einstellungsfenster (#108) und Präsentationsmodus testen, Varianten #97/#60 wählen, Video zu 8.1.2 aufnehmen, Austausch zum Probendialog (#96).
 
 ## Wartet auf
 
@@ -22,7 +22,7 @@ Quellengrundlage: AUFGABEN.md: 1. Ausdefinieren, 3. Umgesetzt – testen, Späte
 
 <!-- PROJECT-COORDINATION:END -->
 
-Arbeit für 8.2.0 auf `release/8.2.0` (aus `release/8.1.0`, 03.12.2026), nur Foundry v14; Fehlerkorrekturen auf eigenen Bugfix-Branches (zurzeit `release/8.1.2`), jeweils nach `release/8.2.0` übernommen; `v13` bekommt nur Bugfixes (7.0.x). Ablauf in [RELEASE.md](../docs/RELEASE.md). Zuletzt veröffentlicht: [8.0.3](https://github.com/vt-tom/dsa5-helpers/releases/tag/v8.0.3) (stabil) und Beta [8.1.1](https://github.com/vt-tom/dsa5-helpers/releases/tag/v8.1.1), beide 02.12.2026. Stand: 08.12.2026
+Arbeit für 8.2.0 auf `release/8.2.0` (aus `release/8.1.0`, 03.12.2026), nur Foundry v14; Fehlerkorrekturen auf eigenen Bugfix-Branches (`release/8.1.3` erst bei Bedarf aus `v8.1.2`), jeweils nach `release/8.2.0` übernommen; `v13` bekommt nur Bugfixes (7.0.x). Ablauf in [RELEASE.md](../docs/RELEASE.md). Zuletzt veröffentlicht: [8.1.2](https://github.com/vt-tom/dsa5-helpers/releases/tag/v8.1.2) (v14, stabil) und [7.0.3](https://github.com/vt-tom/dsa5-helpers/releases/tag/v7.0.3) (v13), beide 16.12.2026. Stand: 16.12.2026
 
 **Vorgehen je Bogentyp** (Desktop, Tablet, Smartphone; Nutzerentscheidung 12.11.2026): Click-Dummy bauen → deine Rückmeldung einarbeiten → erst wenn der Dummy passt, in Foundry umsetzen.
 
@@ -36,11 +36,15 @@ Arbeit für 8.2.0 auf `release/8.2.0` (aus `release/8.1.0`, 03.12.2026), nur Fou
 
 ## Eingang
 
-- KI: **Gruppenschips werden nicht angezeigt** · #109 — Meldung ohne Details (Heldenbogen oder Gruppenbogen?). Nächster Schritt: live prüfen,
-  dann entscheidest du: Bugfix 8.1.2 oder 8.2.0, ggf. Rückfrage im Issue.
 
 ## 1. Ausdefinieren
 
+- Du: **Meisterschips und „Neue Sitzung“** · #114 — Neu in DSA5 8.2.7. Entscheiden: füllt „Neue Sitzung“ auch Meisterschips auf, und
+  zeigt unser Bogen sie an? Nur v14.
+- KI: **Feilschen im Laden** · #113 — Neu in DSA5 8.2.7 (Anfrage, Rabatt, Anzeige an der Ware). Nächster Schritt: Platz in Ladenzeile und
+  Käuferbereich im Click-Dummy vorschlagen, dann entscheidest du. Nur v14.
+- KI: **Handwerk-Reiter von Modulen** · #115 — Neue Reiter-Schnittstelle in DSA5 8.2.7. Nächster Schritt: Modul zum Testen finden
+  (nur nach Rücksprache), Anzeige in der Leiste vorschlagen. Nur v14.
 - KI: **Dialoge im dunklen Foundry-Design** — Fließtext schlichter Modul-Dialoge (z. B. Helfen, Grundmanöver) ist hell auf Pergament, kaum lesbar
   (live gesehen 08.12.); für die neuen Dialoge behoben. Nächster Schritt: alle Dialoge prüfen, dann entscheidest du.
 
@@ -73,11 +77,7 @@ Arbeit für 8.2.0 auf `release/8.2.0` (aus `release/8.1.0`, 03.12.2026), nur Fou
 
 ## Bugfixes 8.1.x
 
-Fehlerkorrekturen der Beta 8.1.1 auf `release/8.1.2` (aus `release/8.1.0`), danach in `release/8.2.0` übernommen.
-
-- [ ] Du: **Einstellungsfenster scrollt** · #108 · 8.1.2 · Tablet — Moduleinstellungen › „Heldenbogen einrichten“ → Fenster passt auf den Bildschirm,
-  Liste scrollt bis „Bannerbilder“, Speichern sichtbar, Größe änderbar. Schon in `release/8.2.0` übernommen.
-- Du: **8.1.2 veröffentlichen?** — #108 als eigene Beta 8.1.2 ausliefern oder erst mit 8.2.0; ggf. #109 mitnehmen.
+Fehlerkorrekturen von 8.1.2 auf `release/8.1.3` (bei Bedarf aus `v8.1.2`), danach in `release/8.2.0` übernommen. Zurzeit keine.
 
 ## Später
 
@@ -86,7 +86,6 @@ Fehlerkorrekturen der Beta 8.1.1 auf `release/8.1.2` (aus `release/8.1.0`), dana
 - **Bannerbild** · #87 — Rückmeldungen der Nutzer zu Tablet/Handy und The Forge (`forgevtt`); ein Fehler wird ein neues Issue.
 - **Fahrzeugbogen, Feedback** · #93 — Rückmeldung aus der Beta und der Community: wofür Fahrzeuge am Tisch genutzt werden (Seekampf, Reise, Lager); danach Titelblatt anpassen.
 - **Journal-Browser: Rückmeldung zum Blättern** · #103 — mit 8.1.0 Beta auf dem Smartphone umgesetzt (Leiste unten mit ‹ ›); wartet auf die Rückmeldung, ob das reicht.
-- **8.1.x stabil erklären** — nach Rückmeldungen zur Beta und nur nach Auftrag, dann `main` nachziehen (RELEASE.md). #93 und #103 bleiben bis dahin im Meilenstein 8.1.1 offen.
 
 ### Ideen
 
@@ -96,29 +95,27 @@ Fehlerkorrekturen der Beta 8.1.1 auf `release/8.1.2` (aus `release/8.1.0`), dana
 
 ### Außerhalb der Versionen
 
-- Du: **Video zu 8.1.1** — Inhalte aus CHANGELOG `[8.1.1]`, `[8.1.0]` und allen 8.0.x-Abschnitten, planen mit `/vttom-video-workflow`.
+- Du: **Video zu 8.1.2** — alles seit 8.0.0; Skript in Obsidian unter „DSA5 - Modul - DSA5 Helpers 8.1.2“ prüfen, jetzt aufnehmen (8.1.2 ist veröffentlicht).
 
 ---
 
 <!-- GITHUB-ISSUES:START -->
 ## Überblick (erzeugt)
 
-_Automatisch erzeugt aus GitHub (`vt-tom/dsa5-helpers`, Abruf 2026-12-08T08:36:45.158Z) und den Abschnitten oben. Nur zur Information, keine Beauftragung. Nicht von Hand bearbeiten._
+_Automatisch erzeugt aus GitHub (`vt-tom/dsa5-helpers`, Abruf 2026-12-16T09:03:28.955Z) und den Abschnitten oben. Nur zur Information, keine Beauftragung. Nicht von Hand bearbeiten._
 
 | Abschnitt | Du | KI | Einträge |
 |---|---|---|---|
 | Bestehende Aufgaben im Detail | – | – | 5 |
-| Eingang | – | 1 | 1 |
-| Ausdefinieren | 3 | 2 | 5 |
+| Ausdefinieren | 4 | 4 | 8 |
 | Bereit zur Umsetzung | – | – | 0 |
 | Umgesetzt – testen | 4 | – | 4 |
 | Fertig für Release | – | – | 0 |
-| Bugfixes 8.1.x | 2 | – | 2 |
-| Später – Wartet auf Dritte | – | – | 4 |
+| Später – Wartet auf Dritte | – | – | 3 |
 | Später – Ideen | – | – | 3 |
 | Später – Außerhalb der Versionen | 1 | – | 1 |
 
-**Offene Issues (13)**
+**Offene Issues (15)**
 
 | # | Titel | Meilenstein | Labels | In der Liste |
 |---|---|---|---|---|
@@ -127,14 +124,16 @@ _Automatisch erzeugt aus GitHub (`vt-tom/dsa5-helpers`, Abruf 2026-12-08T08:36:4
 | [#70](https://github.com/vt-tom/dsa5-helpers/issues/70) | feat: Hausregel „Sitzungs-Schips“ – mindestens ein Schip zu Sitzungsbeginn | 8.2.0 | enhancement | Umgesetzt – testen |
 | [#87](https://github.com/vt-tom/dsa5-helpers/issues/87) | Bannerbild (Frage) | – | – | Später – Wartet auf Dritte |
 | [#92](https://github.com/vt-tom/dsa5-helpers/issues/92) | Grundmanöver statt gleichwertiger Sonderfertigkeiten (Optimierungswunsch) | – | – | Später – Ideen |
-| [#93](https://github.com/vt-tom/dsa5-helpers/issues/93) | feat: Fahrzeugbogen im DSA Helpers Design | 8.1.1 | enhancement | Wartet auf, Später – Wartet auf Dritte |
+| [#93](https://github.com/vt-tom/dsa5-helpers/issues/93) | feat: Fahrzeugbogen im DSA Helpers Design | 8.2.0 | enhancement | Wartet auf, Später – Wartet auf Dritte · Achtung: Meilenstein 8.2.0, aber nicht in Phase 1–4 |
 | [#96](https://github.com/vt-tom/dsa5-helpers/issues/96) | Probendialog (Kampf): Modifikatoren auf einen Blick, Würfeln-Knopf ohne Scrollen | 8.2.0 | – | Bei dir offen, Ausdefinieren |
 | [#97](https://github.com/vt-tom/dsa5-helpers/issues/97) | Einrichtungsassistent beim ersten Aktivieren: Funktionen wählen | – | – | Nächster Einstieg, Bei dir offen, Ausdefinieren · Achtung: Meilenstein 8.2.0 fehlt |
-| [#103](https://github.com/vt-tom/dsa5-helpers/issues/103) | Journal Browser: Pfeiltasten zum Blättern auch bei eingeklappter Seitenleiste (Wunsch) | 8.1.1 | – | Wartet auf, Später – Wartet auf Dritte |
+| [#103](https://github.com/vt-tom/dsa5-helpers/issues/103) | Journal Browser: Pfeiltasten zum Blättern auch bei eingeklappter Seitenleiste (Wunsch) | 8.2.0 | – | Wartet auf, Später – Wartet auf Dritte · Achtung: Meilenstein 8.2.0, aber nicht in Phase 1–4 |
 | [#104](https://github.com/vt-tom/dsa5-helpers/issues/104) | feat: Geldbörse als eigenes Fenster (Währungen verwalten, Basiswährungen absetzen) | 8.2.0 | – | Nächster Einstieg, Umgesetzt – testen |
 | [#107](https://github.com/vt-tom/dsa5-helpers/issues/107) | Berechtigungsstufen (Keine/Eingeschränkt/Beobachter/Besitzer) im Bogen durchgängig berücksichtigen | 8.2.0 | enhancement | Nächster Einstieg, Ausdefinieren |
-| [#108](https://github.com/vt-tom/dsa5-helpers/issues/108) | bug: Fenster „Heldenbogen einrichten“ schneidet Einstellungen ab, kein Scrollen und keine Größenänderung | 8.1.2 | bug | Bei dir offen, Bugfixes 8.1.x |
-| [#109](https://github.com/vt-tom/dsa5-helpers/issues/109) | Gruppenschips | – | – | Eingang, Bugfixes 8.1.x |
+| [#110](https://github.com/vt-tom/dsa5-helpers/issues/110) | Feature - Wish: New sheet for the GM | – | – | Achtung: fehlt in der Liste |
+| [#113](https://github.com/vt-tom/dsa5-helpers/issues/113) | Feilschen im Laden (DSA5 8.2.7) unterstützen | 8.2.0 | enhancement | Ausdefinieren |
+| [#114](https://github.com/vt-tom/dsa5-helpers/issues/114) | Meisterschips (DSA5 8.2.7) und „Neue Sitzung“ abstimmen | 8.2.0 | enhancement, question | Ausdefinieren |
+| [#115](https://github.com/vt-tom/dsa5-helpers/issues/115) | Handwerk-Reiter und andere von Modulen registrierte Reiter anzeigen (DSA5 8.2.7) | 8.2.0 | enhancement | Ausdefinieren |
 
 **Geschlossen, aber noch in der Liste**
 
@@ -143,8 +142,9 @@ _Automatisch erzeugt aus GitHub (`vt-tom/dsa5-helpers`, Abruf 2026-12-08T08:36:4
 | [#55](https://github.com/vt-tom/dsa5-helpers/issues/55) | feat: Gruppen Sheet im DSA Helpers Design | 8.1.0 | – | Später – Ideen · Achtung: geschlossen, steht noch hier |
 | [#77](https://github.com/vt-tom/dsa5-helpers/issues/77) | feat: Händlerbogen im DSA Helpers Design | 8.1.0 | enhancement | Umgesetzt – testen · Achtung: geschlossen, steht noch hier |
 | [#78](https://github.com/vt-tom/dsa5-helpers/issues/78) | feat: Schatzbogen im DSA Helpers Design | 8.1.0 | enhancement | Umgesetzt – testen · Achtung: geschlossen, steht noch hier |
+| [#108](https://github.com/vt-tom/dsa5-helpers/issues/108) | bug: Fenster „Heldenbogen einrichten“ schneidet Einstellungen ab, kein Scrollen und keine Größenänderung | 8.1.2 | bug | Bei dir offen · Achtung: geschlossen, steht noch hier |
 
-**Kürzlich geschlossen (14 Tage: 14)**
+**Kürzlich geschlossen (14 Tage: 18)**
 
-[#101](https://github.com/vt-tom/dsa5-helpers/issues/101) Gruppenbogen: Darstellung mit dunklen Designs fehlerhaft (Reise-Tabelle) (erledigt, 02.12.) · [#99](https://github.com/vt-tom/dsa5-helpers/issues/99) Titelblatt: Sprachen und Schriften unter Persönliche Daten abbilden (erledigt, 02.12.) · [#95](https://github.com/vt-tom/dsa5-helpers/issues/95) Sprachen: Beherrschungsgrad neben dem Favoriten-Stern anzeigen (erledigt, 02.12.) · [#78](https://github.com/vt-tom/dsa5-helpers/issues/78) feat: Schatzbogen im DSA Helpers Design (erledigt, 02.12.) · [#77](https://github.com/vt-tom/dsa5-helpers/issues/77) feat: Händlerbogen im DSA Helpers Design (erledigt, 02.12.) · [#61](https://github.com/vt-tom/dsa5-helpers/issues/61) feat: Dunkles Thema für Mobil-Fenster (erledigt, 02.12.) · [#98](https://github.com/vt-tom/dsa5-helpers/issues/98) feat: Smartphone/Tablet – Audio-Einstellungen verfügbar machen (erledigt, 02.12.) · [#76](https://github.com/vt-tom/dsa5-helpers/issues/76) feat: Tablet – Fensterknöpfe der Bögen größer (erledigt, 02.12.) · … und 6 weitere
+[#112](https://github.com/vt-tom/dsa5-helpers/issues/112) bug: X in der Knopfleiste des Bogenkopfs abgeschnitten (Firefox) (erledigt, 16.12.) · [#109](https://github.com/vt-tom/dsa5-helpers/issues/109) Gruppenschips (erledigt, 16.12.) · [#111](https://github.com/vt-tom/dsa5-helpers/issues/111) bug: Herausgelöster Bogen – Reiterleiste erst nach Größerziehen sichtbar (Brave) (erledigt, 16.12.) · [#108](https://github.com/vt-tom/dsa5-helpers/issues/108) bug: Fenster „Heldenbogen einrichten“ schneidet Einstellungen ab, kein Scrollen und keine Größenänderung (erledigt, 16.12.) · [#101](https://github.com/vt-tom/dsa5-helpers/issues/101) Gruppenbogen: Darstellung mit dunklen Designs fehlerhaft (Reise-Tabelle) (erledigt, 02.12.) · [#99](https://github.com/vt-tom/dsa5-helpers/issues/99) Titelblatt: Sprachen und Schriften unter Persönliche Daten abbilden (erledigt, 02.12.) · [#95](https://github.com/vt-tom/dsa5-helpers/issues/95) Sprachen: Beherrschungsgrad neben dem Favoriten-Stern anzeigen (erledigt, 02.12.) · [#78](https://github.com/vt-tom/dsa5-helpers/issues/78) feat: Schatzbogen im DSA Helpers Design (erledigt, 02.12.) · … und 10 weitere
 <!-- GITHUB-ISSUES:END -->

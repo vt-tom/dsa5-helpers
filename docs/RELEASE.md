@@ -97,6 +97,8 @@ Manifest-URL je Kanal: `https://github.com/vt-tom/dsa5-helpers/releases/download
   ```
   Danach Issues des Meilensteins als „completed“ mit Link zum Release schließen, Meilensteine 8.1.1 und 8.1.2 schließen,
   Offenes in den nächsten Meilenstein; den nächsten Bugfix-Branch `release/8.1.3` erst bei Bedarf aus `v8.1.2` anlegen.
+  Am 16.12.2026 so durchgeführt (8.1.2 und 7.0.3). Beim Übernehmen nach `release/8.2.0` gab es einen Konflikt nur in der
+  Kopfzeile von `[8.1.2]` im CHANGELOG (davor steht dort `[8.2.0]`); Abschnitt 8.2.0 behalten, Datum von 8.1.2 übernehmen.
 
 #### 8.0.0 und 7.0.0 veröffentlichen (am 12.11.2026 so durchgeführt)
 
