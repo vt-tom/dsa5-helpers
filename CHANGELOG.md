@@ -15,7 +15,7 @@ nur die Abschnitte seiner eigenen Linie und die gemeinsamen 0.x-Versionen.
 - **[nur v14]** Hausregel „Gebundene AP“ ([#69](https://github.com/vt-tom/dsa5-helpers/issues/69), Idee: TWolli): Stirbt ein Begleiter oder geht ein magischer Gegenstand endgültig verloren, kehren die AP nicht aufs freie Konto zurück, sondern bleiben als gebundene AP für neue Begleiter bzw. Gegenstände erhalten. Frühestens einen Monat (Spielzeit, aventurischer Kalender) nach dem Verlust lassen sie sich einsetzen, auf mehrere verteilbar; eingesetzte AP gehen zurück aufs freie Konto. Spieler stellen einen Antrag, den die Spielleitung im Chat freigibt. Zu finden im Reiter „Eigenschaften“ unter „Erfahrung“, im Kopfmenü des Systembogens und im HUD-Reiter; von der Spielleitung im Hausregelbuch zuschaltbar.
 - **[nur v14]** Hausregel „Sitzungs-Schips“ ([#70](https://github.com/vt-tom/dsa5-helpers/issues/70), Idee: TWolli): Beim Einloggen fragt das Modul die Spielleitung „Neue Sitzung beginnen?“. Jeder ausgewählte Held ohne Schip bekommt einen, wer noch Schips hat, behält sie; eine Chatnachricht fasst zusammen. Dazu kann die Spielleitung Bonus-Schips (bis zur Obergrenze) und Gruppen-Schips vergeben – im Kopfmenü der Heldenbögen, im HUD-Reiter und auf der Buchseite. Gruppen-Schips füllen sich nie von selbst auf.
 
-## [8.1.2] — 2026-12-18
+## [8.1.2] — 2026-12-16
 
 Erste stabile Version der Linie 8.1 für **Foundry v14**. Sie enthält alles aus den Betas 8.1.0 und 8.1.1; wer von 8.0.3
 kommt, findet die Neuerungen in deren Abschnitten unten.
