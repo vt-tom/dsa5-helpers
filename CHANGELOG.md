@@ -7,7 +7,7 @@ Kennzeichnung: **[v13/v14]** gilt für Foundry v13 und v14, **[nur v14]** bzw. *
 Ab 7.0.0/8.0.0 gibt es getrennte Linien: **8.x für Foundry v14**, **7.x für Foundry v13**. Das installierte Modul zeigt
 nur die Abschnitte seiner eigenen Linie und die gemeinsamen 0.x-Versionen.
 
-## [7.0.3] — 2026-12-18
+## [7.0.3] — 2026-12-16
 
 Fehlerkorrekturen aus 8.1.2 für Foundry v13.
 
