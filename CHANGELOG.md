@@ -7,6 +7,12 @@ Kennzeichnung: **[v13/v14]** gilt für Foundry v13 und v14, **[nur v14]** bzw. *
 Ab 7.0.0/8.0.0 gibt es getrennte Linien: **8.x für Foundry v14**, **7.x für Foundry v13**. Das installierte Modul zeigt
 nur die Abschnitte seiner eigenen Linie und die gemeinsamen 0.x-Versionen.
 
+## [Unveröffentlicht]
+
+### Behoben
+
+- **[nur v14]** Journal-Browser im dunklen Thema auf Smartphone und Tablet ([#117](https://github.com/vt-tom/dsa5-helpers/issues/117)): Kästen mit Pergament- oder Holzoptik aus Abenteuer- und Regelmodulen blieben hell, ihre Schrift wurde aber hell wie der übrige Text und war kaum lesbar. In hellen Kästen ist die Schrift jetzt dunkel.
+
 ## [8.1.2] — 2026-12-16
 
 Erste stabile Version der Linie 8.1 für **Foundry v14**. Sie enthält alles aus den Betas 8.1.0 und 8.1.1; wer von 8.0.3

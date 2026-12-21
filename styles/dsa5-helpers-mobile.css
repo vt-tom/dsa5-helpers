@@ -1646,6 +1646,26 @@ body.dsa5h-mobile.dsa5h-m-dark .dsa5h-m-window:not(.dsa5-helpers-sheet) :is(butt
   color: var(--dsa5h-m-ink);
 }
 
+/* Helle Kästen im Journal-Browser (#117): Pergament- oder Holzkästen aus Abenteuer- und Regelmodulen bleiben hell;
+   darin gilt die Tinte des hellen Themas. Erkannt am Hintergrund (scripts/mobile/journal-browser.js, markLightBoxes). */
+body.dsa5h-mobile.dsa5h-m-dark .dsa5h-m-jbrowser .chapter .dsa5h-m-lightbox {
+  --dsa5h-m-ink: #2b2721;
+  --dsa5h-m-ink2: rgba(43, 39, 33, .72);
+  --dsa5h-m-line: rgba(43, 39, 33, .14);
+  --dsa5h-m-line2: rgba(43, 39, 33, .28);
+  --dsa5h-m-field: rgba(255, 255, 255, .64);
+  --dsa5h-m-accenttext: #6d5326;
+  --color-text-primary: var(--dsa5h-m-ink);
+  --color-text-emphatic: var(--dsa5h-m-ink);
+  --color-text-secondary: var(--dsa5h-m-ink2);
+  --color-text-subtle: var(--dsa5h-m-ink2);
+  --color-text-dark-primary: var(--dsa5h-m-ink);
+  --color-text-dark-secondary: var(--dsa5h-m-ink2);
+  --color-text-light-primary: var(--dsa5h-m-ink);
+  --bg-contrast-color: var(--dsa5h-m-ink);
+  color: var(--dsa5h-m-ink);
+}
+
 /* Gewählte Knöpfe waren dunkel auf hell (#272320 auf Papier); im dunklen Thema Akzentfläche. */
 body.dsa5h-mobile.dsa5h-m-dark .dsa5h-m-ci .dsa5h-m-chip[aria-pressed="true"]:not([data-tone="whisper"]),
 body.dsa5h-phone.dsa5h-m-dark .dsa5-helpers-sheet .dsa5h-m-chips button[aria-pressed="true"],

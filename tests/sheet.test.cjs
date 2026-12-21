@@ -1729,6 +1729,8 @@ test('Journal-Browser mobil (MOBILE.md 16): eingebunden, Texte vorhanden, nur Kl
  const css=read('styles/dsa5-helpers-mobile.css');
  assert(css.includes('14. Journal-Browser des Systems'),'Abschnitt im Inhaltsverzeichnis');
  assert(/body\.dsa5h-phone \.dsa5h-m-jbrowser\.dsa5h-m-jb-tocopen \.tocSidebar \{/.test(css),'Inhaltsverzeichnis als Ebene auf dem Smartphone');
+ assert(js.includes('markLightBoxes(el);')&&/getComputedStyle\(node\)/.test(js),'Helle Kästen am Hintergrund erkannt (#117)');
+ assert(/body\.dsa5h-mobile\.dsa5h-m-dark \.dsa5h-m-jbrowser \.chapter \.dsa5h-m-lightbox \{[^}]*--dsa5h-m-ink: #2b2721;[^}]*--color-text-primary: var\(--dsa5h-m-ink\);/.test(css),'Dunkle Tinte in hellen Kästen (#117)');
 });
 
 test('Kreaturbogen (#54): Titelseite mit Angriffen und Talenten, Werte links, Kampfwerte, Notizen der Kreatur, ohne AP-Band und Sterne', async()=>{
