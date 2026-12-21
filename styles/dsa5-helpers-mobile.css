@@ -742,6 +742,9 @@ body.dsa5h-mobile .dsa5-helpers-sheet .dsa5h-resource-frame .dsa5h-orb-val input
   border-right: 1px solid var(--dsa5h-m-line2);
   border-bottom: 1px solid var(--dsa5h-m-line2);
 }
+
+/* Freigabe „Beschränkt“ und „Bearbeiten“ in den Notizen (#116): Fingergröße. */
+body.dsa5h-mobile .dsa5-helpers-sheet :is(button.dsa5h-share-toggle, .panel-title .dsa5h-foreign-notes) { min-height: 44px; }
 /* Ausrüstung (#65): Anzahl öffnet das Feld (mobile.js quantityPopOnTap), Menü „⋮“ mit 44 px Tippfläche. */
 body.dsa5h-mobile .dsa5-helpers-sheet .dsa5h-content .dsa5h-inventory-row [data-action="itemContextMenu"] {
   min-width: 44px;

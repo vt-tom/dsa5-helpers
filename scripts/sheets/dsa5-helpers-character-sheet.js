@@ -1,5 +1,5 @@
 /** Alternative presentation; all rule actions and actor updates are inherited from DSA5. */
-import { systemApi, isFoundry13, contextMenuEntries, MERCHANT_SHEETS } from '../compat/runtime.js';
+import { systemApi, isFoundry13, contextMenuEntries, MERCHANT_SHEETS, sharedAreas } from '../compat/runtime.js';
 import { openPowerSourceDialog, stackedPowerSources } from '../compat/powersource-dialog.js';
 import { getPlannerTab, PLANNER_TAB_ID } from '../compat/steigerungsplaner.js';
 import { bannerPath, canBrowseFiles, cssUrlPath, uploadBannerFromComputer } from '../banner-upload.js';
@@ -537,7 +537,13 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
       body,
       happyTalentsCount: String(tradition.clerical.happyTalents ?? this.actor.system.happyTalents?.value ?? '').split(',').map(s => s.trim()).filter(Boolean).length,
       merchantNotice: this._merchantNotice(),
+      // Freigabe für das Recht „Beschränkt“ (#116); Notizen darf jeder über die Systemaktion editKeepField bearbeiten.
+      shares: sharedAreas(context),
+      foreignNotes: !this.actor.isOwner && !!this.options?.actions?.editKeepField,
     };
+    // Eingeschränkte Ansicht: nur die Felder des Systems, ohne die ergänzten Sprachen (#99) – die zeigt es dort nicht.
+    const languageCount = languageDetails(languages).length;
+    context.dsa5h.limitedDetails = context.dsa5h.personalDetails.slice(0, context.dsa5h.personalDetails.length - languageCount);
     // The original sheet prepares this only for its separate companion part.
     if (!limited && typeof this.prepareCompanionTab === 'function') await this.prepareCompanionTab(context);
     // Aufträge/Personen (#39): Listen aus den Almanach-Journalen, nur wenn der Reiter da ist.

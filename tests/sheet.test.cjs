@@ -1911,6 +1911,32 @@ test('Tooltips im Bogen (#52): Karte des Systems an Namen und Zuständen, Einste
  assert(/#tooltip\.dsa5h-tt > :first-child,\n\.locked-tooltip\.dsa5h-tt > :first-child \{\n  max-height: 60vh;/.test(css),'Höhe begrenzt');
 });
 
+test('Zugriffsrecht „Beschränkt“ (#116): Freigabe je Bereich wie im System, Schalter für Besitzer, nichts Verborgenes im HTML', async () => {
+ const {sharedAreas}=await import(runtimeUrl);
+ const share=(personalData,biography,notes,limited,can)=>({limitedShare:{personalData,biography,notes},canToggleLimitedShare:can,showLimitedPersonalData:!limited||personalData,showLimitedBiography:!limited||biography,showLimitedNotes:!limited||notes});
+ const view=async(flags,{limited,owner})=>{const {sheet}=await prepare();sheet.limited=limited;sheet.actor.isOwner=owner;sheet.options={actions:{editKeepField(){}}};sheet.actor.system.details.gender={value:'GENDER_VALUE'};
+  Object.assign(sheet.context,share(...flags,limited,owner),{owner,isGM:false,enrichedNotes:'NOTES_TEXT',enrichedBiography:'BIO_TEXT'});return render(await sheet._prepareContext({}));};
+ let html=await view([true,true,true],{limited:true,owner:false});
+ for(const text of ['GENDER_VALUE','BIO_TEXT','NOTES_TEXT','data-action="editKeepField"','data-attr="system.details.notes.value"'])assert(html.includes(text),text);
+ assert(!html.includes('toggleLimitedShare'),'Schalter nur für Besitzer');assert(!html.includes('OWNER_SECRET')&&!html.includes('GM_SECRET'));
+ html=await view([false,false,false],{limited:true,owner:false});
+ for(const text of ['GENDER_VALUE','BIO_TEXT','NOTES_TEXT','Public biography','data-limited-area','editKeepField'])assert(!html.includes(text),'verborgen: '+text);
+ for(const [i,text] of ['GENDER_VALUE','BIO_TEXT','NOTES_TEXT'].entries()){html=await view([0,1,2].map(n=>n!==i),{limited:true,owner:false});assert(!html.includes(text),'einzeln verborgen: '+text);assert.equal(html.split('data-limited-area').length-1,2);}
+ // Besitzer: voller Bogen mit drei Schaltern, Stand am Knopf; Vorschau „Ansicht mit Beschränkt-Rechten“ mit Schaltern ohne Inhalt
+ html=await view([true,false,true],{limited:false,owner:true});
+ assert.deepEqual(elements(html,el=>el.attribs?.['data-action']==='toggleLimitedShare').map(el=>[el.attribs['data-share'],el.attribs['aria-pressed']]),[['personalData','true'],['biography','false'],['notes','true']]);
+ assert(html.includes('Public biography'),'Besitzer sehen den Text weiter');assert(!html.includes('editKeepField'));
+ html=await view([false,false,false],{limited:true,owner:true});assert.equal(html.split('toggleLimitedShare').length-1,3);assert(!html.includes('BIO_TEXT'));
+ // Ältere Systeme ohne Freigabe: sichtbar, kein Schalter
+ const old=sharedAreas({});for(const key of ['personalData','biography','notes'])assert(old[key].visible&&old[key].shown&&!old[key].can);
+ // Alle Bögen, Aktionen und Texte des Systems
+ for(const name of ['character','group','vehicle'])assert(read(`scripts/sheets/dsa5-helpers-${name}-sheet.js`).includes('shares: sharedAreas(context)'),name);
+ assert(read('templates/actors/parts/creature-notes.hbs').includes('area=dsa5h.shares.biography')&&read('templates/actors/group/notes.hbs').includes('{{#if dsa5h.shares.notes.visible}}{{formInput')&&read('templates/actors/dsa5-helpers-vehicle-sheet.hbs').includes('parts/limited-view.hbs'));
+ for(const p of ['share-note','foreign-notes','limited-view'])assert(read('scripts/dsa5-helpers.js').includes(`parts/${p}.hbs`),'vorgeladen: '+p);
+ if(targetGeneration>=14&&fs.existsSync(systemBundle)){const b=fs.readFileSync(systemBundle,'utf8');for(const k of ['toggleLimitedShare:','editKeepField:','showLimitedPersonalData:','limitedShare:','canToggleLimitedShare:'])assert(b.includes(k),'System: '+k);}
+ for(const l of ['de','en']){const j=JSON.parse(read(`lang/${l}.json`)).DSA5HELPERS;assert(j.VisibleLimited&&j.HiddenLimited,l);}
+});
+
 test('Gruppenbogen (#120): lange Spezies/Kultur/Profession gekürzt, voller Text im Tooltip', () => {
  const css=read('styles/dsa5-helpers-character-sheet.css');
  assert(/\.dsa5h-group \.dsa5h-group-name \{[^}]*align-items: stretch;/.test(css),'Knopf-Zentrierung von Foundry aufgehoben');
