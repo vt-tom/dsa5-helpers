@@ -1719,6 +1719,31 @@ test('Talent-Vorschläge (#75): Einstellung unter „Heldenbogen einrichten“, 
  assert(!DISPLAY_SETTINGS.some(s=>s.key==='skillSuggestions'),'nicht mehr unter Darstellung und Geräte');
  assert(/registerMenu\('dsa5-helpers', 'sheetSettings'.*restricted: false/.test(read('scripts/dsa5-helpers.js')),'Spieler erreichen ihre Benutzer-Einstellung');
 });
+test('Helle Kästen des Systems im dunklen Mobil-Thema (#117): dunkle Tinte nur in Kästen mit heller Fläche',()=>{
+ const css=read('styles/dsa5-helpers-mobile.css');
+ const rule=css.match(/body\.dsa5h-mobile\.dsa5h-m-dark \.dsa5h-m-window:not\(\.dsa5-helpers-sheet\) :is\((\.chatpaperfield[^)]*)\) \{([^}]*)\}/);
+ assert(rule,'Regel vorhanden');
+ assert(/--dsa5h-m-ink: #2b2721;/.test(rule[2])&&/--color-text-primary: var\(--dsa5h-m-ink\);/.test(rule[2]));
+ const system=path.join(dataRoot,'systems/dsa5/styles/css/dsa5.css');
+ if(fs.existsSync(system))for(const m of fs.readFileSync(system,'utf8').matchAll(/(?:^|\})\s*\.(\w+)\s*\{[^}]*border-image(?:-source)?:\s*url/g)){
+  const frameOnly=['citefield','maskfield'].includes(m[1]); // durchsichtige Mitte: helle Schrift bleibt
+  assert.equal(rule[1].split(', ').includes('.'+m[1]),!frameOnly,`Kasten des Systems: ${m[1]}`);
+ }
+});
+
+test('Blätter von unten (#118): Anfasser schließt, jedes Blatt hat einen, Spielermenü mit ✕',async()=>{
+ const js=read('scripts/mobile/sheet-drag.js');
+ const {shouldClose}=await import(dataUrl(js));
+ assert(shouldClose(120,0,700)&&shouldClose(60,0,200)&&shouldClose(30,.8,700),'weit, niedriges Blatt, schnell');
+ assert(!shouldClose(60,.1,700)&&!shouldClose(10,2,700)&&!shouldClose(0,0,700),'kurz, Zittern, Tipp');
+ assert(read('scripts/mobile/mobile.js').includes('initSheetDrag();'),'eingebunden');
+ for(const f of ['shell','journal','journal-browser','mobile','roll-result']){
+  const src=read(`scripts/mobile/${f}.js`);
+  assert.equal(src.split('role="dialog"').length,src.split('class="dsa5h-m-grip"').length,`${f}: jedes Blatt mit Anfasser`);
+ }
+ assert(/dsa5h-m-me">[\s\S]*?data-do="close" aria-label=/.test(read('scripts/mobile/shell.js')),'✕ im Spielermenü');
+});
+
 test('Journal-Browser mobil (MOBILE.md 16): eingebunden, Texte vorhanden, nur Klassen und Systemknöpfe',()=>{
  assert(read('scripts/mobile/mobile.js').includes("import { initJournalBrowser } from './journal-browser.js';"),'Import');
  assert(/initJournal\(\);\s*initJournalBrowser\(\);/.test(read('scripts/mobile/mobile.js')),'Aufruf in initMobile');

@@ -240,7 +240,8 @@ function openAccount() {
   wrap.className = 'dsa5h-m-sheet-backdrop';
   wrap.innerHTML = `<div class="dsa5h-m-sheet" role="dialog" aria-label="${esc(L('Account'))}">
     <div class="dsa5h-m-grip"></div>
-    <div class="dsa5h-m-me"><span class="dsa5h-m-avatar">${esc(els.account.textContent)}</span><span><strong>${esc(game.user.name)}</strong><small>${esc(game.user.isGM ? L('RoleGM') : L('RolePlayer'))} · ${esc(game.world.title)}</small></span></div>
+    <div class="dsa5h-m-me"><span class="dsa5h-m-avatar">${esc(els.account.textContent)}</span><span><strong>${esc(game.user.name)}</strong><small>${esc(game.user.isGM ? L('RoleGM') : L('RolePlayer'))} · ${esc(game.world.title)}</small></span>
+      <button type="button" data-do="close" aria-label="${esc(L('Close'))}"><i class="fa-solid fa-xmark" inert></i></button></div>
     <div class="dsa5h-m-setting"><span>${esc(L('Settings.Mode.Name'))}</span><div class="dsa5h-m-seg">
       ${['auto', 'phone', 'tablet'].map(m => opt('mode', m, L(`Mode.${m}`), ui_ === m)).join('')}</div>
       <small>${esc(game.i18n.format('DSA5HELPERS.Mobile.Detected', { mode: detected, w: screen.width, h: screen.height }))}</small></div>
@@ -262,6 +263,7 @@ function openAccount() {
     if (ev.target === wrap) return closeAccount();
     const b = ev.target.closest('button');
     if (!b) return;
+    if (b.dataset.do === 'close') return closeAccount();
     if (b.dataset.do === 'mute') {
       const row = b.closest('.dsa5h-m-audio-row');
       if (Number(row.querySelector('input').value) > 0) return setAudioChannel(row, 0);

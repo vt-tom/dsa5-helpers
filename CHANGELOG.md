@@ -12,6 +12,8 @@ nur die Abschnitte seiner eigenen Linie und die gemeinsamen 0.x-Versionen.
 ### Behoben
 
 - **[nur v14]** Gruppenbogen ([#120](https://github.com/vt-tom/dsa5-helpers/issues/120)): Lange Professionen ragten aus den Mitgliederkacheln und überdeckten Porträt und Nachbarkachel. Die Zeile wird jetzt mit „…“ gekürzt; der vollständige Text steht im Tooltip.
+- **[nur v14]** Journale und Journal-Browser im dunklen Thema auf Smartphone und Tablet ([#117](https://github.com/vt-tom/dsa5-helpers/issues/117), Lösungsansatz: Scaby79): In den hellen Pergamentkästen des Systems war auch die Schrift hell und kaum lesbar. Sie ist dort jetzt dunkel.
+- **[nur v14]** Blätter von unten auf Smartphone und Tablet ([#118](https://github.com/vt-tom/dsa5-helpers/issues/118)): Der Anfasser oben hatte keine Funktion. Alle Blätter (Spielermenü, Bogen-Menü, Kraftspeicher, Wurfergebnis, Seitenliste …) lassen sich jetzt daran nach unten ziehen und so schließen. Das Spielermenü hat zusätzlich ein ✕ und scrollt, wenn es nicht auf den Bildschirm passt.
 
 ## [8.1.2] — 2026-12-16
 

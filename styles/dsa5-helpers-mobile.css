@@ -385,13 +385,18 @@ body.dsa5h-mobile .application .dsa5h-maneuver-hint { font-size: 14px; }
   background: rgba(0, 0, 0, .5); font-family: 'GentiumBasic', Georgia, serif;
 }
 .dsa5h-m-sheet {
-  width: 100%; max-width: 460px; box-sizing: border-box; padding: 8px 16px calc(24px + var(--dsa5h-m-safe-b));
+  width: 100%; max-width: 460px; max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 8px 16px calc(24px + var(--dsa5h-m-safe-b));
   display: flex; flex-direction: column; gap: 14px;
   background: var(--dsa5h-m-paper); color: var(--dsa5h-m-ink); border-radius: 14px 14px 0 0; box-shadow: 0 -8px 30px rgba(0, 0, 0, .45);
 }
-.dsa5h-m-grip { width: 40px; height: 4px; border-radius: 2px; background: var(--dsa5h-m-line2); align-self: center; }
+.dsa5h-m-sheet > * { flex: none; }
+/* Anfasser (#118, scripts/mobile/sheet-drag.js): nach unten ziehen schließt das Blatt; ::after vergrößert die Trefferfläche. */
+.dsa5h-m-grip { position: relative; flex: none; width: 40px; height: 4px; border-radius: 2px; background: var(--dsa5h-m-line2); align-self: center; }
+.dsa5h-m-grip::after { content: ''; position: absolute; inset: -10px -140px -14px; }
+body.dsa5h-mobile :is(.dsa5h-m-grip, .dsa5h-m-me, .dsa5h-m-sheet-title, .dsa5h-m-power-head, .dsa5h-m-alm-head) { touch-action: none; }
 .dsa5h-m-me { display: flex; align-items: center; gap: 12px; }
-.dsa5h-m-me > span:last-child { display: flex; flex-direction: column; }
+.dsa5h-m-me > span + span { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.dsa5h-m-sheet .dsa5h-m-me > button { flex: none; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; background: none; color: var(--dsa5h-m-ink); font-size: 20px; box-shadow: none; }
 .dsa5h-m-me strong { font-family: 'Andalus', serif; font-weight: normal; font-size: 22px; }
 .dsa5h-m-me small { font-size: 13px; color: var(--dsa5h-m-ink2); }
 .dsa5h-m-avatar { flex: none; width: 48px; height: 48px; border-radius: 24px; display: grid; place-items: center; background: var(--dsa5h-m-gold); color: #272320; font-weight: 700; font-size: 18px; }
@@ -1643,6 +1648,31 @@ body.dsa5h-mobile.dsa5h-m-dark .dsa5h-m-window:not(.dsa5-helpers-sheet) :is(.edi
 body.dsa5h-mobile.dsa5h-m-dark .dsa5h-m-window:not(.dsa5-helpers-sheet) :is(button, .button):not(.default, .primary, [data-action="close"]) {
   border-color: var(--dsa5h-m-line2);
   background-color: var(--dsa5h-m-field);
+  color: var(--dsa5h-m-ink);
+}
+
+/* Helle Kästen des Systems im Text (#117, Ansatz aus PR #119 von Scaby79): Diese Kästen zeichnen ihr Pergament als
+   border-image und bleiben im dunklen Thema hell; darin gilt deshalb wieder die Tinte des hellen Themas. Nicht hierher
+   gehören .citefield und .maskfield: nur Rahmen mit durchsichtiger Mitte, dort ist die helle Schrift richtig. */
+body.dsa5h-mobile.dsa5h-m-dark .dsa5h-m-window:not(.dsa5-helpers-sheet) :is(.chatpaperfield, .garadanborder, .garadanb) {
+  --dsa5h-m-ink: #2b2721;
+  --dsa5h-m-ink2: rgba(43, 39, 33, .72);
+  --dsa5h-m-line: rgba(43, 39, 33, .14);
+  --dsa5h-m-line2: rgba(43, 39, 33, .28);
+  --dsa5h-m-field: rgba(255, 255, 255, .64);
+  --dsa5h-m-surface: #f7f1e6;
+  --dsa5h-m-accenttext: #6d5326;
+  --color-text-primary: var(--dsa5h-m-ink);
+  --color-text-emphatic: var(--dsa5h-m-ink);
+  --color-text-secondary: var(--dsa5h-m-ink2);
+  --color-text-subtle: var(--dsa5h-m-ink2);
+  --color-text-dark-primary: var(--dsa5h-m-ink);
+  --color-text-dark-secondary: var(--dsa5h-m-ink2);
+  --color-text-dark-inactive: var(--dsa5h-m-ink2);
+  --color-text-light-primary: var(--dsa5h-m-ink);
+  --bg-contrast-color: var(--dsa5h-m-ink);
+  --input-text-color: var(--dsa5h-m-ink);
+  --button-text-color: var(--dsa5h-m-ink);
   color: var(--dsa5h-m-ink);
 }
 
