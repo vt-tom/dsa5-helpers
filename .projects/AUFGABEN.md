@@ -81,6 +81,10 @@ Fehlerkorrekturen von 8.1.2 auf `release/8.1.3` (bei Bedarf aus `v8.1.2`), danac
 
 - [ ] Du: **Gruppenbogen: lange Professionen** · #120 · 8.1.3 · Desktop, SL — Gruppe › Titelblatt, „Mittel“ und „Groß“, Mitglied mit langer Profession
   → Zeile endet mit „…“ in der Kachel, Maus darüber zeigt den vollen Text; Klick auf den Namen („Mittel“) öffnet den Bogen.
+- [ ] Du: **Helle Kästen im dunklen Thema** · #117 · 8.1.3 · Smartphone, Darstellung „Dunkel“ — Journal-Browser › „Änderungen der 5. Edition?“
+  → Text im hellen Kasten dunkel und lesbar, übriger Text hell. Live nur mit nachgebauten Kästen geprüft, nicht mit dieser Buchseite.
+- [ ] Du: **Blätter nach unten ziehen** · #118 · 8.1.3 · Smartphone, Tablet — Konto-Knopf oben rechts, Blatt am Anfasser ziehen → schließt; kurz ziehen → springt
+  zurück; ✕ schließt. Ebenso Bogen-Menü ⋮, Wurfergebnis, Kraftspeicher. Mit echtem Gerät noch nicht geprüft.
 
 ## Später
 
