@@ -79,6 +79,8 @@ Arbeit für 8.2.0 auf `release/8.2.0` (aus `release/8.1.0`, 03.12.2026), nur Fou
 
 Fehlerkorrekturen von 8.1.2 auf `release/8.1.3` (bei Bedarf aus `v8.1.2`), danach in `release/8.2.0` übernommen.
 
+- [ ] Du: **Zugriffsrecht „Beschränkt“** · #116 · 8.1.3 · SL und Spieler — Notizen › Zeile mit dem Auge je Bereich anklicken → Spieler mit „Beschränkt“
+  sieht nur freigegebene Bereiche, im Systembogen dasselbe; „Bearbeiten“ an den Notizen speichert (SL angemeldet). Held, NSC, Kreatur, Fahrzeug, Gruppe.
 - [ ] Du: **Gruppenbogen: lange Professionen** · #120 · 8.1.3 · Desktop, SL — Gruppe › Titelblatt, „Mittel“ und „Groß“, Mitglied mit langer Profession
   → Zeile endet mit „…“ in der Kachel, Maus darüber zeigt den vollen Text; Klick auf den Namen („Mittel“) öffnet den Bogen.
 - [ ] Du: **Helle Kästen im dunklen Thema** · #117 · 8.1.3 · Smartphone, Darstellung „Dunkel“ — Journal-Browser › „Änderungen der 5. Edition?“
