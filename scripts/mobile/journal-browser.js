@@ -103,8 +103,53 @@ function setToc(el, open) {
   el.querySelector('.dsa5h-m-jbtoc')?.setAttribute('aria-expanded', String(open));
 }
 
+// Helle Kästen im Text (#117): Abenteuer- und Regelmodule bringen eigene Kästen mit Pergament- oder Holzoptik mit.
+// Im dunklen Thema hellt das CSS (Abschnitt 15) die ganze Schrift auf, der Kasten bleibt aber hell. Welche Klassen die
+// Module verwenden, wissen wir nicht; deshalb wird der berechnete Hintergrund geprüft: ein Bild (Textur) oder eine
+// deckende helle Farbe gilt als heller Kasten und bekommt dsa5h-m-lightbox (dunkle Schrift, Abschnitt 15).
+const checked = new WeakSet();
+const BOX_TAGS = 'div, section, aside, blockquote, figure, details, table, p';
+
+function luminance([r, g, b]) {
+  const lin = c => { c /= 255; return c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; };
+  return .2126 * lin(r) + .7152 * lin(g) + .0722 * lin(b);
+}
+
+// Alle rgb()/rgba()-Farben eines Werts, als [r, g, b, a]
+function colors(value) {
+  return [...String(value).matchAll(/rgba?\(([^)]+)\)/g)].map(m => {
+    const [r, g, b, a = 1] = m[1].split(/[\s,/]+/).filter(Boolean).map(Number);
+    return [r, g, b, a];
+  });
+}
+
+function isLightBox(node) {
+  const style = getComputedStyle(node);
+  const image = style.backgroundImage;
+  if (image && image !== 'none') {
+    if (/url\(/.test(image)) return true;
+    const stops = colors(image).filter(c => c[3] >= .5);
+    if (stops.length && stops.every(c => luminance(c) > .5)) return true;
+  }
+  const [color] = colors(style.backgroundColor);
+  return !!color && color[3] >= .5 && luminance(color) > .5;
+}
+
+function markLightBoxes(el) {
+  for (const chapter of el.querySelectorAll('.chapter')) {
+    for (const node of chapter.querySelectorAll(BOX_TAGS)) {
+      if (checked.has(node)) continue;
+      checked.add(node);
+      // Innerhalb eines erkannten Kastens erbt alles dessen dunkle Schrift
+      if (node.parentElement?.closest('.dsa5h-m-lightbox')) continue;
+      node.classList.toggle('dsa5h-m-lightbox', isLightBox(node));
+    }
+  }
+}
+
 // Zustand aus dem DOM lesen: Bibliothek (Seitenleiste mit Suche), Buch-Startseite (Cover), Kapitel/Seite
 function update(el, app) {
+  markLightBoxes(el);
   const library = !!el.querySelector('.tocList .library-sidebar');
   const start = !library && !!el.querySelector('.chapter .cover');
   const before = el.dataset.dsa5hJb;
