@@ -77,7 +77,10 @@ Arbeit für 8.2.0 auf `release/8.2.0` (aus `release/8.1.0`, 03.12.2026), nur Fou
 
 ## Bugfixes 8.1.x
 
-Fehlerkorrekturen von 8.1.2 auf `release/8.1.3` (bei Bedarf aus `v8.1.2`), danach in `release/8.2.0` übernommen. Zurzeit keine.
+Fehlerkorrekturen von 8.1.2 auf `release/8.1.3` (bei Bedarf aus `v8.1.2`), danach in `release/8.2.0` übernommen.
+
+- [ ] Du: **Gruppenbogen: lange Professionen** · #120 · 8.1.3 · Desktop, SL — Gruppe › Titelblatt, „Mittel“ und „Groß“, Mitglied mit langer Profession
+  → Zeile endet mit „…“ in der Kachel, Maus darüber zeigt den vollen Text; Klick auf den Namen („Mittel“) öffnet den Bogen.
 
 ## Später
 
@@ -102,7 +105,7 @@ Fehlerkorrekturen von 8.1.2 auf `release/8.1.3` (bei Bedarf aus `v8.1.2`), danac
 <!-- GITHUB-ISSUES:START -->
 ## Überblick (erzeugt)
 
-_Automatisch erzeugt aus GitHub (`vt-tom/dsa5-helpers`, Abruf 2026-12-16T09:03:28.955Z) und den Abschnitten oben. Nur zur Information, keine Beauftragung. Nicht von Hand bearbeiten._
+_Automatisch erzeugt aus GitHub (`vt-tom/dsa5-helpers`, Abruf 2026-12-21T13:03:19.303Z) und den Abschnitten oben. Nur zur Information, keine Beauftragung. Nicht von Hand bearbeiten._
 
 | Abschnitt | Du | KI | Einträge |
 |---|---|---|---|
@@ -115,7 +118,7 @@ _Automatisch erzeugt aus GitHub (`vt-tom/dsa5-helpers`, Abruf 2026-12-16T09:03:2
 | Später – Ideen | – | – | 3 |
 | Später – Außerhalb der Versionen | 1 | – | 1 |
 
-**Offene Issues (15)**
+**Offene Issues (19)**
 
 | # | Titel | Meilenstein | Labels | In der Liste |
 |---|---|---|---|---|
@@ -134,6 +137,10 @@ _Automatisch erzeugt aus GitHub (`vt-tom/dsa5-helpers`, Abruf 2026-12-16T09:03:2
 | [#113](https://github.com/vt-tom/dsa5-helpers/issues/113) | Feilschen im Laden (DSA5 8.2.7) unterstützen | 8.2.0 | enhancement | Ausdefinieren |
 | [#114](https://github.com/vt-tom/dsa5-helpers/issues/114) | Meisterschips (DSA5 8.2.7) und „Neue Sitzung“ abstimmen | 8.2.0 | enhancement, question | Ausdefinieren |
 | [#115](https://github.com/vt-tom/dsa5-helpers/issues/115) | Handwerk-Reiter und andere von Modulen registrierte Reiter anzeigen (DSA5 8.2.7) | 8.2.0 | enhancement | Ausdefinieren |
+| [#116](https://github.com/vt-tom/dsa5-helpers/issues/116) | Hintergrundgeschichte & Persönliche Daten - Eingeschränkte Rechte | – | – | Achtung: fehlt in der Liste |
+| [#117](https://github.com/vt-tom/dsa5-helpers/issues/117) | \[UI / Dark Mode\] Text in formatierten Journal-Boxen wegen fehlendem Kontrast kaum lesbar | – | – | Achtung: fehlt in der Liste |
+| [#118](https://github.com/vt-tom/dsa5-helpers/issues/118) | \[UI / Spieler-Menü\] Option für Minimieren/Schließen fehlt | – | – | Achtung: fehlt in der Liste |
+| [#120](https://github.com/vt-tom/dsa5-helpers/issues/120) | bug: Gruppenbogen – lange Professionen ragen aus den Mitgliederkacheln | – | bug | Achtung: fehlt in der Liste |
 
 **Geschlossen, aber noch in der Liste**
 
@@ -144,7 +151,7 @@ _Automatisch erzeugt aus GitHub (`vt-tom/dsa5-helpers`, Abruf 2026-12-16T09:03:2
 | [#78](https://github.com/vt-tom/dsa5-helpers/issues/78) | feat: Schatzbogen im DSA Helpers Design | 8.1.0 | enhancement | Umgesetzt – testen · Achtung: geschlossen, steht noch hier |
 | [#108](https://github.com/vt-tom/dsa5-helpers/issues/108) | bug: Fenster „Heldenbogen einrichten“ schneidet Einstellungen ab, kein Scrollen und keine Größenänderung | 8.1.2 | bug | Bei dir offen · Achtung: geschlossen, steht noch hier |
 
-**Kürzlich geschlossen (14 Tage: 18)**
+**Kürzlich geschlossen (14 Tage: 4)**
 
-[#112](https://github.com/vt-tom/dsa5-helpers/issues/112) bug: X in der Knopfleiste des Bogenkopfs abgeschnitten (Firefox) (erledigt, 16.12.) · [#109](https://github.com/vt-tom/dsa5-helpers/issues/109) Gruppenschips (erledigt, 16.12.) · [#111](https://github.com/vt-tom/dsa5-helpers/issues/111) bug: Herausgelöster Bogen – Reiterleiste erst nach Größerziehen sichtbar (Brave) (erledigt, 16.12.) · [#108](https://github.com/vt-tom/dsa5-helpers/issues/108) bug: Fenster „Heldenbogen einrichten“ schneidet Einstellungen ab, kein Scrollen und keine Größenänderung (erledigt, 16.12.) · [#101](https://github.com/vt-tom/dsa5-helpers/issues/101) Gruppenbogen: Darstellung mit dunklen Designs fehlerhaft (Reise-Tabelle) (erledigt, 02.12.) · [#99](https://github.com/vt-tom/dsa5-helpers/issues/99) Titelblatt: Sprachen und Schriften unter Persönliche Daten abbilden (erledigt, 02.12.) · [#95](https://github.com/vt-tom/dsa5-helpers/issues/95) Sprachen: Beherrschungsgrad neben dem Favoriten-Stern anzeigen (erledigt, 02.12.) · [#78](https://github.com/vt-tom/dsa5-helpers/issues/78) feat: Schatzbogen im DSA Helpers Design (erledigt, 02.12.) · … und 10 weitere
+[#112](https://github.com/vt-tom/dsa5-helpers/issues/112) bug: X in der Knopfleiste des Bogenkopfs abgeschnitten (Firefox) (erledigt, 16.12.) · [#109](https://github.com/vt-tom/dsa5-helpers/issues/109) Gruppenschips (erledigt, 16.12.) · [#111](https://github.com/vt-tom/dsa5-helpers/issues/111) bug: Herausgelöster Bogen – Reiterleiste erst nach Größerziehen sichtbar (Brave) (erledigt, 16.12.) · [#108](https://github.com/vt-tom/dsa5-helpers/issues/108) bug: Fenster „Heldenbogen einrichten“ schneidet Einstellungen ab, kein Scrollen und keine Größenänderung (erledigt, 16.12.)
 <!-- GITHUB-ISSUES:END -->
