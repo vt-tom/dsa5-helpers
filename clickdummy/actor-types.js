@@ -617,7 +617,7 @@ function groupFateAction() {
 
 const groupIdent = (m) => (groupSees(m, "identity") ? m.ident : m.ident.split(" · ")[0]);
 const groupName = (m) => {
-  const b = el("button", { type: "button", class: "group-name", title: `Bogen von ${m.name} öffnen` }, [el("b", {}, m.name), el("small", {}, groupIdent(m))]);
+  const b = el("button", { type: "button", class: "group-name", title: `${m.name} · ${groupIdent(m)}` }, [el("b", {}, m.name), el("small", {}, groupIdent(m))]);
   b.addEventListener("click", () => groupToast(`Öffnet den Bogen von ${m.name}`));
   return b;
 };
@@ -653,7 +653,7 @@ function groupTileL(m) {
   return el("div", { class: "group-tile size-l" }, [
     groupPortrait(m, "large"),
     el("div", { class: "group-tile-main" }, [
-      el("div", { class: "group-tile-head" }, [el("div", { class: "group-name" }, [el("b", {}, m.name), el("small", {}, `${groupIdent(m)} · Spieler: ${m.owner}`)]), open]),
+      el("div", { class: "group-tile-head" }, [el("div", { class: "group-name" }, [el("b", {}, m.name), el("small", { title: groupIdent(m) }, `${groupIdent(m)} · Spieler: ${m.owner}`)]), open]),
       el("div", { class: "group-tile-orbs" }, [...(orbs.length ? orbs : [el("span", { class: "muted" }, "Werte für Spieler nicht freigegeben")]), groupSchipsOnly(m)]),
       !groupSees(m, "cond") ? null : el("div", { class: "group-conds" }, m.cond.length ? m.cond.map(([n, l]) => el("span", { class: "chip" }, `${n} ${["", "I", "II", "III", "IV"][l]}`)) : [el("span", { class: "muted" }, "keine Zustände")]),
     ]),
