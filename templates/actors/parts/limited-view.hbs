@@ -1,0 +1,25 @@
+{{!-- Eingeschränkte Ansicht (Recht „Beschränkt“ oder Schalter „Ansicht mit Beschränkt-Rechten“) wie im Systembogen (#116):
+      Bild, Name, Spezies, dazu Persönliche Daten, Hintergrundgeschichte bzw. Beschreibung und Notizen, soweit freigegeben.
+      Parameter: shares, kind (Spezies/Kreaturart), personal + details, textTitle, text, foreignNotes. Besitzer sehen verborgene Bereiche
+      als Überschrift mit Schalter. Nie Besitzer- oder SL-Notizen ausgeben. --}}
+<img src="{{document.img}}" alt="{{document.name}}">
+<h1>{{document.name}}</h1>
+{{#if kind}}<p class="dsa5h-limited-kind">{{kind}}</p>{{/if}}
+{{#if personal}}{{#if (or shares.personalData.can (and shares.personalData.visible details.length))}}
+<section class="panel" data-limited-area="personalData"><div class="panel-title">{{localize 'personalDetails'}}</div>
+  {{#if shares.personalData.can}}{{> "modules/dsa5-helpers/templates/actors/parts/share-note.hbs" area=shares.personalData}}{{/if}}
+  {{#if shares.personalData.visible}}<dl class="dsa5h-limited-details">{{#each details}}<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/each}}</dl>{{/if}}
+</section>
+{{/if}}{{/if}}
+{{#if (or shares.biography.visible shares.biography.can)}}
+<section class="panel" data-limited-area="biography"><div class="panel-title">{{localize textTitle}}</div>
+  {{#if shares.biography.can}}{{> "modules/dsa5-helpers/templates/actors/parts/share-note.hbs" area=shares.biography}}{{/if}}
+  {{#if shares.biography.visible}}<div class="dsa5h-limited-text">{{{text}}}</div>{{/if}}
+</section>
+{{/if}}
+{{#if (or shares.notes.visible shares.notes.can)}}
+<section class="panel keepFieldsEnabled" data-limited-area="notes" data-attr="system.details.notes.value" data-name="Notes"><div class="panel-title flex"><span>{{localize 'Notes'}}</span>{{#if foreignNotes}}{{> "modules/dsa5-helpers/templates/actors/parts/foreign-notes.hbs"}}{{/if}}</div>
+  {{#if shares.notes.can}}{{> "modules/dsa5-helpers/templates/actors/parts/share-note.hbs" area=shares.notes}}{{/if}}
+  {{#if shares.notes.visible}}<div class="dsa5h-limited-text">{{{enrichedNotes}}}</div>{{/if}}
+</section>
+{{/if}}

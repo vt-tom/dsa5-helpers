@@ -98,6 +98,8 @@
     "WeightUnit": "Stein",
     "Worn": "Angelegt",
     "VisibleAll": "Sichtbar für alle, die den Bogen sehen dürfen.",
+    "VisibleLimited": "Auch für Benutzer mit Zugriffsrecht „Beschränkt“ sichtbar.",
+    "HiddenLimited": "Vor Benutzern mit Zugriffsrecht „Beschränkt“ verborgen.",
     "VisibleOwner": "Privat: nur für Besitzer des Helden und die Spielleitung sichtbar.",
     "VisibleGM": "Nur für die Spielleitung sichtbar.",
     "CompanionShort": {

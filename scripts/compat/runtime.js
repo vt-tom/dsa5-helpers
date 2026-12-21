@@ -44,3 +44,17 @@ export function clearModuleFlag(changes, key) {
 export function clearCharacterBuilderFlag(changes) {
   clearModuleFlag(changes, 'preChargenSheet');
 }
+
+// Freigabe je Bereich für Benutzer mit Recht „Beschränkt“ (#116): DSA5 ab 8.2 speichert sie in system.limitedShare und
+// liefert limitedShare/showLimited…/canToggleLimitedShare im Kontext (LimitedShare.sheetContext), geschaltet wird mit der
+// Systemaktion toggleLimitedShare. shown = freigegeben, visible = für diesen Betrachter sichtbar. Ältere Systeme kennen
+// keine Freigabe: alles sichtbar, kein Schalter.
+export function sharedAreas(context) {
+  const known = !!context.limitedShare;
+  const area = (key, flag) => ({ key, known, can: known && !!context.canToggleLimitedShare, shown: !known || context.limitedShare[key] !== false, visible: !known || context[flag] !== false });
+  return {
+    personalData: area('personalData', 'showLimitedPersonalData'),
+    biography: area('biography', 'showLimitedBiography'),
+    notes: area('notes', 'showLimitedNotes'),
+  };
+}
