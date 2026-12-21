@@ -24,6 +24,7 @@ Fidelity: **High-Fidelity** für Layout, Abstände, Farben, Schrift und Bedienun
 | `kampftracker.html` | Kampftracker (Issue #59): Variante C „Am Zug“ gewählt (Nutzer 2026-10-30) – Karte oben im Panel „Kampf“ mit „Zug beenden“, für die SL ‹ ›, darunter wer danach dran ist. Smartphone/Tablet, Spieler/SL. |
 | `wurfergebnis.html` | Wurfergebnis nach dem Würfeln (Issue #64): Variante A gewählt (Nutzer 2026-10-30) – Chatkarte des eigenen Wurfs als Blatt von unten, ‹ › blättert, am Tablet abschaltbar. Modul: `scripts/mobile/roll-result.js`. |
 | `tablet-plakette.js` | Fensterknöpfe der Bögen auf dem Tablet (Issue #76, Variante „Größer“ gewählt, Nutzer 2026-11-13): Nachbau der Foundry-Plakette mit Knöpfen 40 × 36 px, eingebunden von `heldenbogen.html`, `nsc-kreatur.html`, `gruppe.html`, `haendler-schatz.html`, `fahrzeug.html`. Modul: `styles/dsa5-helpers-mobile.css` Abschnitt 11. |
+| `blatt-ziehen.js` | Blätter am Anfasser nach unten ziehen und so schließen (Issue #118, 2026-12-21), eingebunden von `Foundry Mobil`, `app.html` und `wurfergebnis.html`. Modul: `scripts/mobile/sheet-drag.js`. |
 | `support.js`, `vendor/` | Mini-Laufzeit des Design-Tools („dc-runtime“, generiert, nicht bearbeiten) und React 18.3.1 lokal, damit nichts aus dem Netz geladen wird. |
 | `dsa5-helpers-mobile.tokens.css` | Design-Tokens der Mobilansicht, auf die Token-Namen der Desktop-CSS abgebildet. Startpunkt für `styles/dsa5-helpers-mobile.css`. |
 

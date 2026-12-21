@@ -14,6 +14,7 @@ import { isFoundry13 } from '../compat/runtime.js';
 import { setPowerCharge, stackedPowerSources } from '../compat/powersource-dialog.js';
 import { isRollDialog, setupRollDialog } from './roll-dialog.js';
 import { initRollResult } from './roll-result.js';
+import { initSheetDrag } from './sheet-drag.js';
 import { openAlmanac, QUEST_PLACEHOLDER } from '../sheets/almanac.js';
 
 export const MODULE_ID = 'dsa5-helpers';
@@ -666,6 +667,7 @@ export function initMobile() {
   initJournal();
   initJournalBrowser();
   initRollResult(mode);
+  initSheetDrag();
   // Anwendungen immer hell (Nutzerentscheidung 2026-10-28): DSA5 hängt seine dunklen Farben an body.theme-dark, auf
   // dem Pergament ist der Text dann kaum lesbar (auch am Desktop). Foundry setzt die Klasse bei jeder Änderung von
   // core.uiConfig neu, daher danach erneut. Die Oberfläche (Seitenleiste, Panels) hat ein eigenes Thema.

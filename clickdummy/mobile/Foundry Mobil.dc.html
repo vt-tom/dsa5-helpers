@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
+<script src="./blatt-ziehen.js"></script>
+<style>[data-grip]{position:relative}[data-grip]::after{content:"";position:absolute;inset:-10px -140px -14px}</style>
 </head>
 <body>
 <x-dc>
@@ -474,7 +476,7 @@ input::placeholder{color:var(--ink3)}
   <sc-if value="{{ pagesOpen }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closePages }}" style="position:absolute;inset:0;z-index:9;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center">
       <div onClick="{{ stop }}" role="dialog" aria-label="Seiten" style="width:100%;max-width:460px;max-height:70%;overflow-y:auto;background:var(--sheet);color:var(--ink);border-radius:14px 14px 0 0;padding:8px 16px 22px;display:flex;flex-direction:column;box-shadow:0 -8px 30px rgba(0,0,0,.45);box-sizing:border-box">
-        <div style="width:40px;height:4px;border-radius:2px;background:var(--line2);align-self:center;margin-bottom:8px"></div>
+        <div data-grip style="cursor:grab;touch-action:none;width:40px;height:4px;border-radius:2px;background:var(--line2);align-self:center;margin-bottom:8px"></div>
         <div style="display:flex;align-items:center;gap:10px;padding-bottom:8px"><span style="flex:1;font-family:Andalus,serif;font-size:22px">{{ entry.title }}</span><button onClick="{{ closePages }}" aria-label="Schließen" style="flex:none;width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:20px;cursor:pointer">✕</button></div>
         <sc-for list="{{ entry.pages }}" as="p"><button data-j="sheetrow" onClick="{{ p.onClick }}" aria-current="{{ p.cur }}"><b>{{ p.no }}</b><span>{{ p.title }}</span></button></sc-for>
       </div>
@@ -483,7 +485,7 @@ input::placeholder{color:var(--ink3)}
   <sc-if value="{{ fateOpen }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeFate }}" style="position:absolute;inset:0;z-index:9;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center">
       <div onClick="{{ stop }}" style="width:100%;max-width:460px;background:var(--sheet);color:var(--ink);border-radius:14px 14px 0 0;padding:8px 16px 26px;display:flex;flex-direction:column;gap:14px;box-shadow:0 -8px 30px rgba(0,0,0,.45);box-sizing:border-box">
-        <div style="width:40px;height:4px;border-radius:2px;background:var(--line2);align-self:center"></div>
+        <div data-grip style="cursor:grab;touch-action:none;width:40px;height:4px;border-radius:2px;background:var(--line2);align-self:center"></div>
         <div style="display:flex;align-items:center;gap:10px">
           <img src="{{ fate.schipImg }}" alt="" style="flex:none;width:34px;height:34px">
           <div style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-family:Andalus,serif;font-size:22px;line-height:1.1">Schip verwenden</span><span style="font-size:13px;color:var(--ink2)">{{ fate.what }}</span></div>
@@ -523,7 +525,7 @@ input::placeholder{color:var(--ink3)}
     <div onClick="{{ closeReq }}" style="position:absolute;inset:0;z-index:9;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center">
       <div onClick="{{ stop }}" style="width:100%;max-width:520px;max-height:92%;background:var(--sheet);color:var(--ink);border-radius:14px 14px 0 0;display:flex;flex-direction:column;box-shadow:0 -8px 30px rgba(0,0,0,.45)">
         <div style="flex:none;padding:8px 16px 0;display:flex;flex-direction:column;gap:10px">
-          <div style="width:40px;height:4px;border-radius:2px;background:var(--line2);align-self:center"></div>
+          <div data-grip style="cursor:grab;touch-action:none;width:40px;height:4px;border-radius:2px;background:var(--line2);align-self:center"></div>
           <div style="display:flex;align-items:center;gap:10px">
             <span style="flex:1;font-family:Andalus,serif;font-size:22px">Probe anfordern</span>
             <button onClick="{{ closeReq }}" aria-label="Schließen" style="flex:none;width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:20px;cursor:pointer">✕</button>
@@ -569,7 +571,7 @@ input::placeholder{color:var(--ink3)}
   <sc-if value="{{ incOpen }}" hint-placeholder-val="{{ false }}">
     <div style="position:absolute;inset:0;z-index:9;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center">
       <div style="width:100%;max-width:460px;background:var(--sheet);color:var(--ink);border-radius:14px 14px 0 0;padding:8px 16px 26px;display:flex;flex-direction:column;gap:14px;box-shadow:0 -8px 30px rgba(0,0,0,.45);box-sizing:border-box;animation:dsaPop .2s ease-out">
-        <div style="width:40px;height:4px;border-radius:2px;background:var(--line2);align-self:center"></div>
+        <div data-grip style="cursor:grab;touch-action:none;width:40px;height:4px;border-radius:2px;background:var(--line2);align-self:center"></div>
         <div style="display:flex;align-items:center;gap:12px">
           <img src="{{ inc.icon }}" alt="" style="flex:none;width:48px;height:48px;border-radius:6px">
           <div style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)">Die Spielleitung verlangt eine Probe</span><span style="font-family:Andalus,serif;font-size:24px;line-height:1.1">{{ inc.title }}</span><span style="font-size:13px;color:var(--ink2)">{{ inc.sub }}</span></div>
@@ -601,10 +603,11 @@ input::placeholder{color:var(--ink3)}
   <sc-if value="{{ profileOpen }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeProfile }}" style="position:absolute;inset:0;z-index:9;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center">
       <div onClick="{{ stop }}" style="width:100%;max-width:460px;background:var(--sheet);color:var(--ink);border-radius:14px 14px 0 0;padding:8px 16px 28px;display:flex;flex-direction:column;gap:14px;box-shadow:0 -8px 30px rgba(0,0,0,.45);box-sizing:border-box">
-        <div style="width:40px;height:4px;border-radius:2px;background:var(--line2);align-self:center"></div>
+        <div data-grip style="cursor:grab;touch-action:none;width:40px;height:4px;border-radius:2px;background:var(--line2);align-self:center"></div>
         <div style="display:flex;align-items:center;gap:12px">
           <span style="flex:none;width:48px;height:48px;border-radius:24px;display:grid;place-items:center;background:#b99a5c;color:#272320;font-weight:700;font-size:18px">{{ meInitial }}</span>
           <div style="flex:1;min-width:0"><div style="font-family:Andalus,serif;font-size:22px">{{ meName }}</div><div style="font-size:13px;color:var(--ink2)">{{ meRole }} · Die Rabenschatten</div></div>
+          <button onClick="{{ closeProfile }}" aria-label="Schließen" style="flex:none;width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:20px;cursor:pointer">✕</button>
         </div>
         <sc-for list="{{ settings }}" as="g" hint-placeholder-count="2">
           <div style="display:flex;flex-direction:column;gap:4px">
