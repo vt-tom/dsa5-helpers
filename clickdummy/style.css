@@ -10233,9 +10233,11 @@ button.fav-chip-roll {
   border-radius: 4px;
 }
 
+/* stretch: Foundry-Knöpfe zentrieren sonst, dann wird die Zeile so breit wie ihr Text und nie gekürzt (#120) */
 .group-name {
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   min-width: 0;
   padding: 0;
   border: 0;
@@ -10252,6 +10254,7 @@ button.fav-chip-roll {
 }
 
 .group-name b {
+  max-width: 100%;
   overflow: hidden;
   font-weight: 400;
   text-overflow: ellipsis;

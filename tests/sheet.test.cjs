@@ -1886,6 +1886,15 @@ test('Tooltips im Bogen (#52): Karte des Systems an Namen und Zuständen, Einste
  assert(/#tooltip\.dsa5h-tt > :first-child,\n\.locked-tooltip\.dsa5h-tt > :first-child \{\n  max-height: 60vh;/.test(css),'Höhe begrenzt');
 });
 
+test('Gruppenbogen (#120): lange Spezies/Kultur/Profession gekürzt, voller Text im Tooltip', () => {
+ const css=read('styles/dsa5-helpers-character-sheet.css');
+ assert(/\.dsa5h-group \.dsa5h-group-name \{[^}]*align-items: stretch;/.test(css),'Knopf-Zentrierung von Foundry aufgehoben');
+ assert(/\.dsa5h-group \.dsa5h-group-name small \{[^}]*text-overflow: ellipsis;/.test(css));
+ const tpl=read('templates/actors/group/members.hbs');
+ assert.strictEqual(tpl.split('data-tooltip="{{member.name}}{{#if member.ident}} · {{member.ident}}{{/if}}"').length-1,2,'Klein und Mittel');
+ assert(tpl.includes('data-tooltip="{{member.ident}}"'),'Groß');
+});
+
 test('Sprachen (#95): Beherrschungsgrad I–III als Plakette hinter dem Namen, keine MS, Tooltip ausgeschrieben', () => {
  const main=read('templates/actors/parts/main.hbs');
  const languages=main.slice(main.indexOf('(lookup prepare.specAbs "language") as |item|'));
