@@ -79,18 +79,14 @@ Arbeit für 8.2.0 auf `release/8.2.0` (aus `release/8.1.0`, 03.12.2026), nur Fou
 
 Fehlerkorrekturen von 8.1.2 auf `release/8.1.3` (bei Bedarf aus `v8.1.2`), danach in `release/8.2.0` übernommen.
 
-- [ ] Du: **Zugriffsrecht „Beschränkt“** · #116 · 8.1.3 · SL und Spieler — Notizen › Zeile mit dem Auge je Bereich anklicken → Spieler mit „Beschränkt“
-  sieht nur freigegebene Bereiche, im Systembogen dasselbe; „Bearbeiten“ an den Notizen speichert (SL angemeldet). Held, NSC, Kreatur, Fahrzeug, Gruppe.
-- [ ] Du: **Gruppenbogen: lange Professionen** · #120 · 8.1.3 · Desktop, SL — Gruppe › Titelblatt, „Mittel“ und „Groß“, Mitglied mit langer Profession
-  → Zeile endet mit „…“ in der Kachel, Maus darüber zeigt den vollen Text; Klick auf den Namen („Mittel“) öffnet den Bogen.
-- [ ] Du: **Helle Kästen im dunklen Thema** · #117 · 8.1.3 · Smartphone, Darstellung „Dunkel“ — Journal-Browser › „Änderungen der 5. Edition?“
-  → Text im hellen Kasten dunkel und lesbar, übriger Text hell. Live nur mit nachgebauten Kästen geprüft, nicht mit dieser Buchseite.
-- [ ] Du: **Blätter nach unten ziehen** · #118 · 8.1.3 · Smartphone, Tablet — Konto-Knopf oben rechts, Blatt am Anfasser ziehen → schließt; kurz ziehen → springt
-  zurück; ✕ schließt. Ebenso Bogen-Menü ⋮, Wurfergebnis, Kraftspeicher. Mit echtem Gerät noch nicht geprüft.
-- [ ] Du: **Steigerungsplaner-Reiter** · #121 · 8.1.3 · Desktop — mit Planer 14.1.0 Helpers-Heldenbogen öffnen → Reiter „Steigerungsplaner“ da, planen und anwenden klappt.
-  Live geprüft: Reiter, Inhalt, „Wert planen“ öffnet die Auswahl (SL); Anwenden und Spieler ungeprüft.
-- [ ] Du: **NSC zu Händler/Schatz** · #122 · 8.1.3 · Desktop, SL — Helpers-NSC › Bogen konfigurieren › Händlerbogen → Ausrüstung › Zugang › „Händler“/„Schatz“ → Reiter heißt „Laden“/„Schatz“; „Normale Person“ → normaler Bogen.
-  Live für NSC als SL geprüft; Held, Kreatur und Spielersicht ungeprüft. Click-Dummy hat keinen Zustand „Händlerbogen ohne Typ“.
+Fertig für 8.1.3 (Tests bestätigt 22.12.2026), Release wird vorbereitet:
+
+- **Zugriffsrecht „Beschränkt“** · #116
+- **Gruppenbogen: lange Professionen** · #120
+- **Helle Kästen im dunklen Thema** · #117
+- **Blätter nach unten ziehen** · #118
+- **Steigerungsplaner-Reiter und Planer-Symbol** · #121
+- **NSC zu Händler/Schatz, zurück im Helpers-Bogen** · #122
 
 ## Später
 
@@ -115,7 +111,7 @@ Fehlerkorrekturen von 8.1.2 auf `release/8.1.3` (bei Bedarf aus `v8.1.2`), danac
 <!-- GITHUB-ISSUES:START -->
 ## Überblick (erzeugt)
 
-_Automatisch erzeugt aus GitHub (`vt-tom/dsa5-helpers`, Abruf 2026-12-22T06:28:06.077Z) und den Abschnitten oben. Nur zur Information, keine Beauftragung. Nicht von Hand bearbeiten._
+_Automatisch erzeugt aus GitHub (`vt-tom/dsa5-helpers`, Abruf 2026-12-22T12:43:36.221Z) und den Abschnitten oben. Nur zur Information, keine Beauftragung. Nicht von Hand bearbeiten._
 
 | Abschnitt | Du | KI | Einträge |
 |---|---|---|---|
@@ -124,7 +120,7 @@ _Automatisch erzeugt aus GitHub (`vt-tom/dsa5-helpers`, Abruf 2026-12-22T06:28:0
 | Bereit zur Umsetzung | – | – | 0 |
 | Umgesetzt – testen | 4 | – | 4 |
 | Fertig für Release | – | – | 0 |
-| Bugfixes 8.1.x | 4 | – | 4 |
+| Bugfixes 8.1.x | – | – | 6 |
 | Später – Wartet auf Dritte | – | – | 3 |
 | Später – Ideen | – | – | 3 |
 | Später – Außerhalb der Versionen | 1 | – | 1 |
@@ -148,12 +144,12 @@ _Automatisch erzeugt aus GitHub (`vt-tom/dsa5-helpers`, Abruf 2026-12-22T06:28:0
 | [#113](https://github.com/vt-tom/dsa5-helpers/issues/113) | Feilschen im Laden (DSA5 8.2.7) unterstützen | 8.2.0 | enhancement | Ausdefinieren |
 | [#114](https://github.com/vt-tom/dsa5-helpers/issues/114) | Meisterschips (DSA5 8.2.7) und „Neue Sitzung“ abstimmen | 8.2.0 | enhancement, question | Ausdefinieren |
 | [#115](https://github.com/vt-tom/dsa5-helpers/issues/115) | Handwerk-Reiter und andere von Modulen registrierte Reiter anzeigen (DSA5 8.2.7) | 8.2.0 | enhancement | Ausdefinieren |
-| [#116](https://github.com/vt-tom/dsa5-helpers/issues/116) | Hintergrundgeschichte & Persönliche Daten - Eingeschränkte Rechte | – | – | Bugfixes 8.1.x |
-| [#117](https://github.com/vt-tom/dsa5-helpers/issues/117) | \[UI / Dark Mode\] Text in formatierten Journal-Boxen wegen fehlendem Kontrast kaum lesbar | – | – | Bugfixes 8.1.x |
-| [#118](https://github.com/vt-tom/dsa5-helpers/issues/118) | \[UI / Spieler-Menü\] Option für Minimieren/Schließen fehlt | – | – | Bugfixes 8.1.x |
-| [#120](https://github.com/vt-tom/dsa5-helpers/issues/120) | bug: Gruppenbogen – lange Professionen ragen aus den Mitgliederkacheln | – | bug | Bugfixes 8.1.x |
-| [#121](https://github.com/vt-tom/dsa5-helpers/issues/121) | fix: Steigerungsplaner-Reiter fehlt im Helpers-Bogen (Planer 14.1.0) | 8.2.0 | bug | Achtung: fehlt in der Liste |
-| [#122](https://github.com/vt-tom/dsa5-helpers/issues/122) | fix: NSC lässt sich im Helpers-Bogen nicht in Händler/Schatz umwandeln | 8.2.0 | bug | Achtung: fehlt in der Liste |
+| [#116](https://github.com/vt-tom/dsa5-helpers/issues/116) | Hintergrundgeschichte & Persönliche Daten - Eingeschränkte Rechte | 8.1.3 | – | Bugfixes 8.1.x |
+| [#117](https://github.com/vt-tom/dsa5-helpers/issues/117) | \[UI / Dark Mode\] Text in formatierten Journal-Boxen wegen fehlendem Kontrast kaum lesbar | 8.1.3 | – | Bugfixes 8.1.x |
+| [#118](https://github.com/vt-tom/dsa5-helpers/issues/118) | \[UI / Spieler-Menü\] Option für Minimieren/Schließen fehlt | 8.1.3 | – | Bugfixes 8.1.x |
+| [#120](https://github.com/vt-tom/dsa5-helpers/issues/120) | bug: Gruppenbogen – lange Professionen ragen aus den Mitgliederkacheln | 8.1.3 | bug | Bugfixes 8.1.x |
+| [#121](https://github.com/vt-tom/dsa5-helpers/issues/121) | fix: Steigerungsplaner-Reiter fehlt im Helpers-Bogen (Planer 14.1.0) | 8.1.3 | bug | Bugfixes 8.1.x |
+| [#122](https://github.com/vt-tom/dsa5-helpers/issues/122) | fix: NSC lässt sich im Helpers-Bogen nicht in Händler/Schatz umwandeln | 8.1.3 | bug | Bugfixes 8.1.x |
 
 **Geschlossen, aber noch in der Liste**
 
