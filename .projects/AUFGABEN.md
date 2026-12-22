@@ -71,10 +71,6 @@ Arbeit für 8.2.0 auf `release/8.2.0` (aus `release/8.1.0`, 03.12.2026), nur Fou
   Menge ändern, Entfernen mit Rückfrage. Live nur als SL geprüft; Spieler und Smartphone ungeprüft.
 - [ ] Du: **Händler: Präsentationsmodus** · #77 #78 · 8.1.1 · Desktop — Laden › Bestand › „Präsentationsmodus“ an, Angebote markieren → Spieler sieht nur die markierten Angebote groß und kann nur kaufen.
   Wer die Kundenansicht sieht, entscheidet die Regel des Systems (eingeschränkter Zugriff oder „Spieleransicht“) – wie im Systembogen.
-- [ ] Du: **Steigerungsplaner-Reiter** · #121 · Desktop — mit Planer 14.1.0 Helpers-Heldenbogen öffnen → Reiter „Steigerungsplaner“ da, planen und anwenden klappt.
-  Live geprüft: Reiter, Inhalt, „Wert planen“ öffnet die Auswahl (SL); Anwenden und Spieler ungeprüft.
-- [ ] Du: **NSC zu Händler/Schatz** · #122 · Desktop, SL — Helpers-NSC › Bogen konfigurieren › Händlerbogen → Ausrüstung › Zugang › „Händler“/„Schatz“ → Reiter heißt „Laden“/„Schatz“; „Normale Person“ → normaler Bogen.
-  Live für NSC als SL geprüft; Held, Kreatur und Spielersicht ungeprüft. Click-Dummy hat keinen Zustand „Händlerbogen ohne Typ“.
 
 ## 4. Fertig für Release
 
@@ -91,6 +87,10 @@ Fehlerkorrekturen von 8.1.2 auf `release/8.1.3` (bei Bedarf aus `v8.1.2`), danac
   → Text im hellen Kasten dunkel und lesbar, übriger Text hell. Live nur mit nachgebauten Kästen geprüft, nicht mit dieser Buchseite.
 - [ ] Du: **Blätter nach unten ziehen** · #118 · 8.1.3 · Smartphone, Tablet — Konto-Knopf oben rechts, Blatt am Anfasser ziehen → schließt; kurz ziehen → springt
   zurück; ✕ schließt. Ebenso Bogen-Menü ⋮, Wurfergebnis, Kraftspeicher. Mit echtem Gerät noch nicht geprüft.
+- [ ] Du: **Steigerungsplaner-Reiter** · #121 · 8.1.3 · Desktop — mit Planer 14.1.0 Helpers-Heldenbogen öffnen → Reiter „Steigerungsplaner“ da, planen und anwenden klappt.
+  Live geprüft: Reiter, Inhalt, „Wert planen“ öffnet die Auswahl (SL); Anwenden und Spieler ungeprüft.
+- [ ] Du: **NSC zu Händler/Schatz** · #122 · 8.1.3 · Desktop, SL — Helpers-NSC › Bogen konfigurieren › Händlerbogen → Ausrüstung › Zugang › „Händler“/„Schatz“ → Reiter heißt „Laden“/„Schatz“; „Normale Person“ → normaler Bogen.
+  Live für NSC als SL geprüft; Held, Kreatur und Spielersicht ungeprüft. Click-Dummy hat keinen Zustand „Händlerbogen ohne Typ“.
 
 ## Später
 
