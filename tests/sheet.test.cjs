@@ -544,6 +544,9 @@ test('Steigerungsplaner (#17): advanceWrapper is inherited, planner tab only wit
  assert(!Object.hasOwn(Sheet.DEFAULT_OPTIONS.ownerActions,'advanceWrapper'));
  const {sheet,context}=await prepare();assert(!context.dsa5h.tabs.some(t=>t.id==='steigerungsplaner'));assert(!render(context).includes('steigerungsplaner-tab'));
  const plannerTemplate=path.join(dataRoot,'modules/dsa5-steigerungsplaner/templates/planner-tab.hbs');if(!fs.existsSync(plannerTemplate))return;
+ // #121: Der Planer verschiebt seine Reiter-Datei zwischen Versionen (v14.1.0: scripts/sheet/tab.js); einer unserer Pfade muss passen.
+ const plannerFiles=JSON.parse(read('scripts/compat/steigerungsplaner.js').match(/PLANNER_TAB_FILES = (\[[^\]]*\])/)[1].replace(/'/g,'"'));
+ assert(plannerFiles.some(f=>fs.existsSync(path.join(dataRoot,'modules/dsa5-steigerungsplaner',f))),'installed planner has its tab file at one of PLANNER_TAB_FILES');
  const calls=[];const PlannerTab={async prepareContext(s,c){calls.push(s);c.plannerSections=[{label:'Körpertalente',cssClass:'body',groups:[{type:'item',key:'skill',label:'Test skill',icon:'x.webp',steps:[{id:'a',from:7,to:8,cost:2}]}]}];c.plannerTotalCost=2;c.plannerAvailableXP=100;return c;},attachListeners(){}};
  global.game.modules=new Map([['dsa5-steigerungsplaner',{active:true,api:{PlannerTab}}],['lib-wrapper',{active:true}]]);global.foundry={utils:{getRoute:p=>'/'+p},applications:{handlebars:{loadTemplates:async()=>{}}}};
  H.registerPartial('modules/dsa5-steigerungsplaner/templates/planner-tab.hbs',fs.readFileSync(plannerTemplate,'utf8'));
@@ -2023,6 +2026,9 @@ test('Händler- und Schatzbogen (#77/#78): Ladenansicht, Aktionen des Systems, R
  const main=read('templates/actors/dsa5-helpers-character-sheet.hbs');
  assert(main.indexOf('dsa5h.shop')>-1&&main.indexOf('dsa5h.shop')<main.indexOf('dsa5h.limited'),'Ladenansicht vor „eingeschränkt“');
  assert(read('templates/actors/parts/inventory.hbs').includes('dsa5h.merchantAdmin'));
+ // #122: Ohne Händlertyp (Bogen von Hand gewählt) trotzdem die Besitzeransicht — nur deren Zugang bietet die Typwahl
+ assert(/merchantAdmin = !activated \? \{ kind: kind \?\? 'none'/.test(read('scripts/sheets/dsa5-helpers-merchant-sheet.js')),'Typwahl ohne Händlertyp');
+ if(fs.existsSync(path.join(dataRoot,'systems/dsa5/templates/actors/merchant/merchant-access.hbs')))assert(fs.readFileSync(path.join(dataRoot,'systems/dsa5/templates/actors/merchant/merchant-access.hbs'),'utf8').includes('action="setMerchantType"'),'Typwahl des Systems im Zugang');
  // Klasse: Mixin des Systems über dem Helfer-Bogen, ein Wurzelteil, Registrierung im ready-Hook mit Vorlagen des Systems
  const js=read('scripts/sheets/dsa5-helpers-merchant-sheet.js');
  assert(js.includes('MerchantSheetMixin')&&js.includes('static PARTS = helper ?')&&js.includes('loadTemplates')&&js.includes("types: [type]"),'Mixin, ein Wurzelteil, Vorlagen laden, Registrierung');
@@ -2031,7 +2037,7 @@ test('Händler- und Schatzbogen (#77/#78): Ladenansicht, Aktionen des Systems, R
  assert(entry.includes('await registerMerchantSheets();')&&entry.includes('merchant/shop.hbs')&&entry.includes('merchant/merchant-admin.hbs'));
  for(const l of ['de','en']){const j=JSON.parse(read(`lang/${l}.json`)).DSA5HELPERS.Merchant;for(const k of ['SheetLabel','TabShop','TabLoot','Goods','InLoot','Bag','OwnBag','Take','PutIn','NothingToSell','ViewGoods','ChangeBuyer','OwnHero','Locked','Open'])assert(j[k],l+' '+k);}
  // Rückweg-Hook: Typwechsel ohne Bogenwechsel des Systems (Helfer-Bogen bleibt stehen) → unser Händlerbogen und zurück
- const savedFoundry=global.foundry;
+ const savedFoundry=global.foundry;let savedCONFIG=global.CONFIG;
  const get=(o,k)=>k.split('.').reduce((a,p)=>a?.[p],o);
  const set=(o,k,v)=>{const ps=k.split('.');let a=o;for(const p of ps.slice(0,-1))a=a[p]??={};a[ps.at(-1)]=v;};
  class ForcedDeletion {}
@@ -2049,7 +2055,11 @@ test('Händler- und Schatzbogen (#77/#78): Ladenansicht, Aktionen des Systems, R
   ch={system:{merchant:{merchantType:'loot'}}};assert.equal(applyMerchantReturn(actor('npc','dsa5.ActorSheetdsa5NPC'),ch),undefined);assert.equal(ch.flags,undefined);
   // System schreibt bei unserem Standard seinen Händlerbogen → unserer
   ch={flags:{core:{sheetClass:'dsa5.MerchantSheetDSA5'}}};assert.equal(applyMerchantReturn(actor('npc',undefined),ch,{},true),'remember');assert.equal(ch.flags.core.sheetClass,'dsa5-helpers.Dsa5HelpersNpcMerchantSheet');
- } finally { global.foundry=savedFoundry; }
+  // #122: Unser Händlerbogen nicht registriert → Händlerbogen des Systems statt eines ungültigen Flags, und zurück
+  savedCONFIG=global.CONFIG;global.CONFIG={Actor:{sheetClasses:{npc:{'dsa5-helpers.Dsa5HelpersNpcSheet':{},'dsa5.MerchantSheetDSA5':{}}}}};
+  ch={system:{merchant:{merchantType:'merchant'}}};assert.equal(applyMerchantReturn(actor('npc','dsa5-helpers.Dsa5HelpersNpcSheet'),ch),'remember');assert.equal(ch.flags.core.sheetClass,'dsa5.MerchantSheetDSA5');
+  ch={system:{merchant:{merchantType:'none'}}};assert.equal(applyMerchantReturn(actor('npc','dsa5.MerchantSheetDSA5','dsa5-helpers.Dsa5HelpersNpcSheet','merchant'),ch),'restore');assert.equal(ch.flags.core.sheetClass,'dsa5-helpers.Dsa5HelpersNpcSheet');
+ } finally { global.foundry=savedFoundry; global.CONFIG=savedCONFIG; }
 });
 
 test('8.1.1: dunkles Foundry-Design, Fahrzeug-Umschalter, Journal-Ordner mobil, Sprachen umbrechen',()=>{

@@ -20,22 +20,24 @@ export function applyMerchantReturn(actor, changes, options = {}, ourDefault = f
   const { getProperty, hasProperty, setProperty } = foundry.utils;
   const merchant = MERCHANT_SHEETS[actor?.type];
   if (!merchant) return;
-  const ours = HELPER_MERCHANT_SHEETS[actor.type] ? `dsa5-helpers.${HELPER_MERCHANT_SHEETS[actor.type]}` : null;
+  const ours = registeredHelperMerchant(actor.type);
   const current = actor.getFlag('core', 'sheetClass') ?? '';
   // Typwechsel ohne Bogenwechsel durch das System: es stellt nur leere und eigene Systembögen um (MerchantModeHelper.
   // applySheetClassToChange), ein Helfer-Bogen bliebe also stehen. Wir wechseln dann selbst auf unseren Händlerbogen
   // und zurück (#77/#78).
   const newType = getProperty(changes, 'system.merchant.merchantType');
-  if (ours && typeof newType === 'string' && !hasProperty(changes, 'flags.core.sheetClass')) {
+  // Ist unser Händlerbogen nicht registriert (#122), geht es auf den des Systems — sonst bliebe der normale Bogen stehen.
+  if (typeof newType === 'string' && !hasProperty(changes, 'flags.core.sheetClass')) {
     const wasMerchant = MERCHANT_KINDS.has(actor.system?.merchant?.merchantType);
     const willBe = MERCHANT_KINDS.has(newType);
     if (willBe && !wasMerchant && current.startsWith('dsa5-helpers.') && current !== ours) {
       setProperty(changes, `flags.dsa5-helpers.${FLAG}`, current);
-      setProperty(changes, 'flags.core.sheetClass', ours);
+      setProperty(changes, 'flags.core.sheetClass', ours ?? merchant);
       return 'remember';
     }
-    if (!willBe && wasMerchant && current === ours) {
-      const stored = actor.getFlag('dsa5-helpers', FLAG);
+    const stored = actor.getFlag('dsa5-helpers', FLAG);
+    // Auch vom Händlerbogen des Systems zurück, wenn wir ihn statt unseres gesetzt haben (Merkzettel vorhanden).
+    if (!willBe && wasMerchant && (current === ours || (current === merchant && stored !== undefined))) {
       if (stored !== undefined) clearModuleFlag(changes, FLAG);
       setProperty(changes, 'flags.core.sheetClass', stored ?? '');
       return 'restore';
@@ -64,6 +66,16 @@ export function applyMerchantReturn(actor, changes, options = {}, ourDefault = f
   if (restore === undefined) return;
   setProperty(changes, 'flags.core.sheetClass', restore);
   return 'restore';
+}
+
+// Kennung unseres Händlerbogens für den Typ, nur wenn er registriert ist (registerMerchantSheets kann ihn auslassen,
+// z. B. ohne MerchantSheetMixin des Systems). Ohne Register (Tests) wird er als vorhanden angenommen.
+function registeredHelperMerchant(type) {
+  const name = HELPER_MERCHANT_SHEETS[type];
+  if (!name) return null;
+  const id = `dsa5-helpers.${name}`;
+  const sheets = globalThis.CONFIG?.Actor?.sheetClasses?.[type];
+  return !sheets || sheets[id] ? id : null;
 }
 
 export function initMerchantReturn() {
