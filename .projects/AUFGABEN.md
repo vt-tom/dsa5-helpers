@@ -6,7 +6,7 @@ Redaktioneller Kurzstand für die Projektübersicht. Bestehende Aufgaben, Entsch
 
 ## Nächster Einstieg
 
-8.1.2 (v14, stabil) und 7.0.3 (v13) am 16.12.2026 veröffentlicht. Jetzt 8.2.0 als nächste Beta: Geldbörse (#104) und Hausregeln #69/#70 testen, #107 ausdefinieren, Varianten für #97/#60 wählen.
+8.1.3 (v14, stabil) am 22.12.2026 veröffentlicht, 7.0.3 (v13) bleibt aktuell. Jetzt 8.2.0 als nächste Beta: Geldbörse (#104) und Hausregeln #69/#70 testen, #107 ausdefinieren, Varianten für #97/#60 wählen.
 
 ## Bei dir offen
 
@@ -22,7 +22,7 @@ Quellengrundlage: AUFGABEN.md: 1. Ausdefinieren, 3. Umgesetzt – testen, Späte
 
 <!-- PROJECT-COORDINATION:END -->
 
-Arbeit für 8.2.0 auf `release/8.2.0` (aus `release/8.1.0`, 03.12.2026), nur Foundry v14; Fehlerkorrekturen auf eigenen Bugfix-Branches (`release/8.1.3` erst bei Bedarf aus `v8.1.2`), jeweils nach `release/8.2.0` übernommen; `v13` bekommt nur Bugfixes (7.0.x). Ablauf in [RELEASE.md](../docs/RELEASE.md). Zuletzt veröffentlicht: [8.1.2](https://github.com/vt-tom/dsa5-helpers/releases/tag/v8.1.2) (v14, stabil) und [7.0.3](https://github.com/vt-tom/dsa5-helpers/releases/tag/v7.0.3) (v13), beide 16.12.2026. Stand: 16.12.2026
+Arbeit für 8.2.0 auf `release/8.2.0` (aus `release/8.1.0`, 03.12.2026), nur Foundry v14; Fehlerkorrekturen auf eigenen Bugfix-Branches (`release/8.1.4` erst bei Bedarf aus `v8.1.3`), jeweils nach `release/8.2.0` übernommen; `v13` bekommt nur Bugfixes (7.0.x). Ablauf in [RELEASE.md](../docs/RELEASE.md). Zuletzt veröffentlicht: [8.1.3](https://github.com/vt-tom/dsa5-helpers/releases/tag/v8.1.3) (v14, stabil, 22.12.2026) und [7.0.3](https://github.com/vt-tom/dsa5-helpers/releases/tag/v7.0.3) (v13, 16.12.2026). Stand: 22.12.2026
 
 **Vorgehen je Bogentyp** (Desktop, Tablet, Smartphone; Nutzerentscheidung 12.11.2026): Click-Dummy bauen → deine Rückmeldung einarbeiten → erst wenn der Dummy passt, in Foundry umsetzen.
 
@@ -77,16 +77,7 @@ Arbeit für 8.2.0 auf `release/8.2.0` (aus `release/8.1.0`, 03.12.2026), nur Fou
 
 ## Bugfixes 8.1.x
 
-Fehlerkorrekturen von 8.1.2 auf `release/8.1.3` (bei Bedarf aus `v8.1.2`), danach in `release/8.2.0` übernommen.
-
-Fertig für 8.1.3 (Tests bestätigt 22.12.2026), Release wird vorbereitet:
-
-- **Zugriffsrecht „Beschränkt“** · #116
-- **Gruppenbogen: lange Professionen** · #120
-- **Helle Kästen im dunklen Thema** · #117
-- **Blätter nach unten ziehen** · #118
-- **Steigerungsplaner-Reiter und Planer-Symbol** · #121
-- **NSC zu Händler/Schatz, zurück im Helpers-Bogen** · #122
+Fehlerkorrekturen von 8.1.3 auf `release/8.1.4` (bei Bedarf aus `v8.1.3`), danach in `release/8.2.0` übernommen. Derzeit keine offenen.
 
 ## Später
 
@@ -111,7 +102,7 @@ Fertig für 8.1.3 (Tests bestätigt 22.12.2026), Release wird vorbereitet:
 <!-- GITHUB-ISSUES:START -->
 ## Überblick (erzeugt)
 
-_Automatisch erzeugt aus GitHub (`vt-tom/dsa5-helpers`, Abruf 2026-12-22T12:43:36.221Z) und den Abschnitten oben. Nur zur Information, keine Beauftragung. Nicht von Hand bearbeiten._
+_Automatisch erzeugt aus GitHub (`vt-tom/dsa5-helpers`, Abruf 2026-12-22T13:57:36.435Z) und den Abschnitten oben. Nur zur Information, keine Beauftragung. Nicht von Hand bearbeiten._
 
 | Abschnitt | Du | KI | Einträge |
 |---|---|---|---|
@@ -120,12 +111,11 @@ _Automatisch erzeugt aus GitHub (`vt-tom/dsa5-helpers`, Abruf 2026-12-22T12:43:3
 | Bereit zur Umsetzung | – | – | 0 |
 | Umgesetzt – testen | 4 | – | 4 |
 | Fertig für Release | – | – | 0 |
-| Bugfixes 8.1.x | – | – | 6 |
 | Später – Wartet auf Dritte | – | – | 3 |
 | Später – Ideen | – | – | 3 |
 | Später – Außerhalb der Versionen | 1 | – | 1 |
 
-**Offene Issues (21)**
+**Offene Issues (15)**
 
 | # | Titel | Meilenstein | Labels | In der Liste |
 |---|---|---|---|---|
@@ -144,12 +134,6 @@ _Automatisch erzeugt aus GitHub (`vt-tom/dsa5-helpers`, Abruf 2026-12-22T12:43:3
 | [#113](https://github.com/vt-tom/dsa5-helpers/issues/113) | Feilschen im Laden (DSA5 8.2.7) unterstützen | 8.2.0 | enhancement | Ausdefinieren |
 | [#114](https://github.com/vt-tom/dsa5-helpers/issues/114) | Meisterschips (DSA5 8.2.7) und „Neue Sitzung“ abstimmen | 8.2.0 | enhancement, question | Ausdefinieren |
 | [#115](https://github.com/vt-tom/dsa5-helpers/issues/115) | Handwerk-Reiter und andere von Modulen registrierte Reiter anzeigen (DSA5 8.2.7) | 8.2.0 | enhancement | Ausdefinieren |
-| [#116](https://github.com/vt-tom/dsa5-helpers/issues/116) | Hintergrundgeschichte & Persönliche Daten - Eingeschränkte Rechte | 8.1.3 | – | Bugfixes 8.1.x |
-| [#117](https://github.com/vt-tom/dsa5-helpers/issues/117) | \[UI / Dark Mode\] Text in formatierten Journal-Boxen wegen fehlendem Kontrast kaum lesbar | 8.1.3 | – | Bugfixes 8.1.x |
-| [#118](https://github.com/vt-tom/dsa5-helpers/issues/118) | \[UI / Spieler-Menü\] Option für Minimieren/Schließen fehlt | 8.1.3 | – | Bugfixes 8.1.x |
-| [#120](https://github.com/vt-tom/dsa5-helpers/issues/120) | bug: Gruppenbogen – lange Professionen ragen aus den Mitgliederkacheln | 8.1.3 | bug | Bugfixes 8.1.x |
-| [#121](https://github.com/vt-tom/dsa5-helpers/issues/121) | fix: Steigerungsplaner-Reiter fehlt im Helpers-Bogen (Planer 14.1.0) | 8.1.3 | bug | Bugfixes 8.1.x |
-| [#122](https://github.com/vt-tom/dsa5-helpers/issues/122) | fix: NSC lässt sich im Helpers-Bogen nicht in Händler/Schatz umwandeln | 8.1.3 | bug | Bugfixes 8.1.x |
 
 **Geschlossen, aber noch in der Liste**
 
@@ -160,7 +144,7 @@ _Automatisch erzeugt aus GitHub (`vt-tom/dsa5-helpers`, Abruf 2026-12-22T12:43:3
 | [#78](https://github.com/vt-tom/dsa5-helpers/issues/78) | feat: Schatzbogen im DSA Helpers Design | 8.1.0 | enhancement | Umgesetzt – testen · Achtung: geschlossen, steht noch hier |
 | [#108](https://github.com/vt-tom/dsa5-helpers/issues/108) | bug: Fenster „Heldenbogen einrichten“ schneidet Einstellungen ab, kein Scrollen und keine Größenänderung | 8.1.2 | bug | Bei dir offen · Achtung: geschlossen, steht noch hier |
 
-**Kürzlich geschlossen (14 Tage: 4)**
+**Kürzlich geschlossen (14 Tage: 10)**
 
-[#112](https://github.com/vt-tom/dsa5-helpers/issues/112) bug: X in der Knopfleiste des Bogenkopfs abgeschnitten (Firefox) (erledigt, 16.12.) · [#109](https://github.com/vt-tom/dsa5-helpers/issues/109) Gruppenschips (erledigt, 16.12.) · [#111](https://github.com/vt-tom/dsa5-helpers/issues/111) bug: Herausgelöster Bogen – Reiterleiste erst nach Größerziehen sichtbar (Brave) (erledigt, 16.12.) · [#108](https://github.com/vt-tom/dsa5-helpers/issues/108) bug: Fenster „Heldenbogen einrichten“ schneidet Einstellungen ab, kein Scrollen und keine Größenänderung (erledigt, 16.12.)
+[#122](https://github.com/vt-tom/dsa5-helpers/issues/122) fix: NSC lässt sich im Helpers-Bogen nicht in Händler/Schatz umwandeln (erledigt, 22.12.) · [#121](https://github.com/vt-tom/dsa5-helpers/issues/121) fix: Steigerungsplaner-Reiter fehlt im Helpers-Bogen (Planer 14.1.0) (erledigt, 22.12.) · [#120](https://github.com/vt-tom/dsa5-helpers/issues/120) bug: Gruppenbogen – lange Professionen ragen aus den Mitgliederkacheln (erledigt, 22.12.) · [#118](https://github.com/vt-tom/dsa5-helpers/issues/118) \[UI / Spieler-Menü\] Option für Minimieren/Schließen fehlt (erledigt, 22.12.) · [#117](https://github.com/vt-tom/dsa5-helpers/issues/117) \[UI / Dark Mode\] Text in formatierten Journal-Boxen wegen fehlendem Kontrast kaum lesbar (erledigt, 22.12.) · [#116](https://github.com/vt-tom/dsa5-helpers/issues/116) Hintergrundgeschichte & Persönliche Daten - Eingeschränkte Rechte (erledigt, 22.12.) · [#112](https://github.com/vt-tom/dsa5-helpers/issues/112) bug: X in der Knopfleiste des Bogenkopfs abgeschnitten (Firefox) (erledigt, 16.12.) · [#109](https://github.com/vt-tom/dsa5-helpers/issues/109) Gruppenschips (erledigt, 16.12.) · … und 2 weitere
 <!-- GITHUB-ISSUES:END -->
