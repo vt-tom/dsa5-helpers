@@ -18,6 +18,14 @@
         {
           "type": "module",
           "id": "dsa5-godsofaventuria2"
+        },
+        {
+          "type": "module",
+          "id": "dsa5-steigerungsplaner"
+        },
+        {
+          "type": "module",
+          "id": "lib-wrapper"
         }
       ]
     },

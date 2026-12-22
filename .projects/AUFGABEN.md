@@ -71,6 +71,10 @@ Arbeit für 8.2.0 auf `release/8.2.0` (aus `release/8.1.0`, 03.12.2026), nur Fou
   Menge ändern, Entfernen mit Rückfrage. Live nur als SL geprüft; Spieler und Smartphone ungeprüft.
 - [ ] Du: **Händler: Präsentationsmodus** · #77 #78 · 8.1.1 · Desktop — Laden › Bestand › „Präsentationsmodus“ an, Angebote markieren → Spieler sieht nur die markierten Angebote groß und kann nur kaufen.
   Wer die Kundenansicht sieht, entscheidet die Regel des Systems (eingeschränkter Zugriff oder „Spieleransicht“) – wie im Systembogen.
+- [ ] Du: **Steigerungsplaner-Reiter** · #121 · Desktop — mit Planer 14.1.0 Helpers-Heldenbogen öffnen → Reiter „Steigerungsplaner“ da, planen und anwenden klappt.
+  Live geprüft: Reiter, Inhalt, „Wert planen“ öffnet die Auswahl (SL); Anwenden und Spieler ungeprüft.
+- [ ] Du: **NSC zu Händler/Schatz** · #122 · Desktop, SL — Helpers-NSC › Bogen konfigurieren › Händlerbogen → Ausrüstung › Zugang › „Händler“/„Schatz“ → Reiter heißt „Laden“/„Schatz“; „Normale Person“ → normaler Bogen.
+  Live für NSC als SL geprüft; Held, Kreatur und Spielersicht ungeprüft. Click-Dummy hat keinen Zustand „Händlerbogen ohne Typ“.
 
 ## 4. Fertig für Release
 
@@ -111,7 +115,7 @@ Fehlerkorrekturen von 8.1.2 auf `release/8.1.3` (bei Bedarf aus `v8.1.2`), danac
 <!-- GITHUB-ISSUES:START -->
 ## Überblick (erzeugt)
 
-_Automatisch erzeugt aus GitHub (`vt-tom/dsa5-helpers`, Abruf 2026-12-21T13:03:19.303Z) und den Abschnitten oben. Nur zur Information, keine Beauftragung. Nicht von Hand bearbeiten._
+_Automatisch erzeugt aus GitHub (`vt-tom/dsa5-helpers`, Abruf 2026-12-22T06:28:06.077Z) und den Abschnitten oben. Nur zur Information, keine Beauftragung. Nicht von Hand bearbeiten._
 
 | Abschnitt | Du | KI | Einträge |
 |---|---|---|---|
@@ -120,11 +124,12 @@ _Automatisch erzeugt aus GitHub (`vt-tom/dsa5-helpers`, Abruf 2026-12-21T13:03:1
 | Bereit zur Umsetzung | – | – | 0 |
 | Umgesetzt – testen | 4 | – | 4 |
 | Fertig für Release | – | – | 0 |
+| Bugfixes 8.1.x | 4 | – | 4 |
 | Später – Wartet auf Dritte | – | – | 3 |
 | Später – Ideen | – | – | 3 |
 | Später – Außerhalb der Versionen | 1 | – | 1 |
 
-**Offene Issues (19)**
+**Offene Issues (21)**
 
 | # | Titel | Meilenstein | Labels | In der Liste |
 |---|---|---|---|---|
@@ -143,10 +148,12 @@ _Automatisch erzeugt aus GitHub (`vt-tom/dsa5-helpers`, Abruf 2026-12-21T13:03:1
 | [#113](https://github.com/vt-tom/dsa5-helpers/issues/113) | Feilschen im Laden (DSA5 8.2.7) unterstützen | 8.2.0 | enhancement | Ausdefinieren |
 | [#114](https://github.com/vt-tom/dsa5-helpers/issues/114) | Meisterschips (DSA5 8.2.7) und „Neue Sitzung“ abstimmen | 8.2.0 | enhancement, question | Ausdefinieren |
 | [#115](https://github.com/vt-tom/dsa5-helpers/issues/115) | Handwerk-Reiter und andere von Modulen registrierte Reiter anzeigen (DSA5 8.2.7) | 8.2.0 | enhancement | Ausdefinieren |
-| [#116](https://github.com/vt-tom/dsa5-helpers/issues/116) | Hintergrundgeschichte & Persönliche Daten - Eingeschränkte Rechte | – | – | Achtung: fehlt in der Liste |
-| [#117](https://github.com/vt-tom/dsa5-helpers/issues/117) | \[UI / Dark Mode\] Text in formatierten Journal-Boxen wegen fehlendem Kontrast kaum lesbar | – | – | Achtung: fehlt in der Liste |
-| [#118](https://github.com/vt-tom/dsa5-helpers/issues/118) | \[UI / Spieler-Menü\] Option für Minimieren/Schließen fehlt | – | – | Achtung: fehlt in der Liste |
-| [#120](https://github.com/vt-tom/dsa5-helpers/issues/120) | bug: Gruppenbogen – lange Professionen ragen aus den Mitgliederkacheln | – | bug | Achtung: fehlt in der Liste |
+| [#116](https://github.com/vt-tom/dsa5-helpers/issues/116) | Hintergrundgeschichte & Persönliche Daten - Eingeschränkte Rechte | – | – | Bugfixes 8.1.x |
+| [#117](https://github.com/vt-tom/dsa5-helpers/issues/117) | \[UI / Dark Mode\] Text in formatierten Journal-Boxen wegen fehlendem Kontrast kaum lesbar | – | – | Bugfixes 8.1.x |
+| [#118](https://github.com/vt-tom/dsa5-helpers/issues/118) | \[UI / Spieler-Menü\] Option für Minimieren/Schließen fehlt | – | – | Bugfixes 8.1.x |
+| [#120](https://github.com/vt-tom/dsa5-helpers/issues/120) | bug: Gruppenbogen – lange Professionen ragen aus den Mitgliederkacheln | – | bug | Bugfixes 8.1.x |
+| [#121](https://github.com/vt-tom/dsa5-helpers/issues/121) | fix: Steigerungsplaner-Reiter fehlt im Helpers-Bogen (Planer 14.1.0) | 8.2.0 | bug | Achtung: fehlt in der Liste |
+| [#122](https://github.com/vt-tom/dsa5-helpers/issues/122) | fix: NSC lässt sich im Helpers-Bogen nicht in Händler/Schatz umwandeln | 8.2.0 | bug | Achtung: fehlt in der Liste |
 
 **Geschlossen, aber noch in der Liste**
 
