@@ -39,7 +39,7 @@ export function applyMerchantReturn(actor, changes, options = {}, ourDefault = f
     // Auch vom Händlerbogen des Systems zurück, wenn wir ihn statt unseres gesetzt haben (Merkzettel vorhanden).
     if (!willBe && wasMerchant && (current === ours || (current === merchant && stored !== undefined))) {
       if (stored !== undefined) clearModuleFlag(changes, FLAG);
-      setProperty(changes, 'flags.core.sheetClass', stored ?? '');
+      setProperty(changes, 'flags.core.sheetClass', stored ?? fromOurs(actor.type, ourDefault) ?? '');
       return 'restore';
     }
   }
@@ -61,11 +61,20 @@ export function applyMerchantReturn(actor, changes, options = {}, ourDefault = f
   const stored = actor.getFlag('dsa5-helpers', FLAG);
   if (stored !== undefined) clearModuleFlag(changes, FLAG);
   if (next !== SYSTEM_SHEETS[actor.type] || options.dsa5hSheetChoice) return;
-  // Ohne Merkzettel (vor diesem Modulstand umgewandelt): zurück auf den Standard-Bogen, falls unserer Standard ist.
-  const restore = stored ?? (ourDefault ? '' : undefined);
+  // Ohne Merkzettel (vor diesem Modulstand umgewandelt oder Händlerbogen von Hand gewählt): zurück auf den Standard-
+  // Bogen, falls unserer Standard ist; aus unserem Händlerbogen sonst auf unseren Bogen (Nutzerwunsch 2026-12-22).
+  const restore = stored ?? (ourDefault ? '' : current === ours ? fromOurs(actor.type, false) : undefined);
   if (restore === undefined) return;
   setProperty(changes, 'flags.core.sheetClass', restore);
   return 'restore';
+}
+
+// Ziel ohne Merkzettel, wenn man unseren Händlerbogen verlässt: Wer dort war, bleibt in unserem Design (Nutzerwunsch
+// 2026-12-22) — der Standard-Bogen, falls unserer Standard ist, sonst unser Bogen des Typs; null, wenn keiner registriert.
+function fromOurs(type, ourDefault) {
+  if (ourDefault) return '';
+  const sheets = globalThis.CONFIG?.Actor?.sheetClasses?.[type] ?? {};
+  return Object.keys(sheets).find(id => id.startsWith('dsa5-helpers.') && !id.includes('Merchant')) ?? null;
 }
 
 // Kennung unseres Händlerbogens für den Typ, nur wenn er registriert ist (registerMerchantSheets kann ihn auslassen,

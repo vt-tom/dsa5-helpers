@@ -337,7 +337,7 @@ function renderRail() {
     const active = t.id === currentTab;
     // Jeder Reiter trägt sein Label; CSS zeigt es beim aktiven Reiter dauerhaft, bei den übrigen zuverlässig bei
     // Hover UND Tastaturfokus (UI/UX-Review 2026-09-25 Punkt 7, Variante b) — kein title mehr, sonst doppelter Tooltip.
-    const children = [el("img", { src: t.icon, alt: "" }), el("span", { class: "rail-label", "aria-hidden": "true" }, t.label)];
+    const children = [t.glyph ? el("span", { class: "rail-glyph", "aria-hidden": "true" }, t.glyph) : el("img", { src: t.icon, alt: "" }), el("span", { class: "rail-label", "aria-hidden": "true" }, t.label)];
     const btn = el(
       "button",
       { type: "button", "aria-label": t.label, "aria-current": active ? "page" : "false", class: active ? "active" : "" },
@@ -3770,7 +3770,8 @@ function renderCover() {
 // ist (Inhalt = dessen Template, Optik auf unsere Panels umgestellt). Im Click-Dummy per ?planner in der URL zu sehen,
 // mit festen Demo-Schritten. Geplant wird im Modul per Shift-Klick auf „+“/„−“ im Bearbeiten-Modus (der Planer).
 const SHOW_PLANNER = new URLSearchParams(location.search).has("planner");
-if (SHOW_PLANNER) TABS.push({ id: "steigerungsplaner", label: "Steigerungsplaner", icon: A.tabPlanner, title: "Steigerungsplaner", hint: "" });
+// Im Modul das Font-Awesome-Symbol des Planers (fas fa-list-check); der Dummy hat kein Font Awesome, daher ein Zeichen als Stellvertreter.
+if (SHOW_PLANNER) TABS.push({ id: "steigerungsplaner", label: "Steigerungsplaner", glyph: "\u2611", title: "Steigerungsplaner", hint: "" });
 const step = (from, to, cost) => ({ from, to, cost });
 const PLANNER_DEMO = [
   { label: "Eigenschaften", groups: [{ label: "Mut", icon: ICONS + "/dice/d20mu.svg", steps: [step(13, 14, 15)] }] },

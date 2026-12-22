@@ -554,7 +554,7 @@ test('Steigerungsplaner (#17): advanceWrapper is inherited, planner tab only wit
   await (await import(dataUrl(read('scripts/compat/steigerungsplaner.js')))).initSteigerungsplaner();
   const ctx=await sheet._prepareContext({});assert(ctx.dsa5h.tabs.some(t=>t.id==='steigerungsplaner'));assert.equal(calls[0],sheet);
   const html=render(ctx);const panel=elements(html,el=>el.attribs?.['data-tab-panel']==='steigerungsplaner')[0];assert(panel);
-  assert(elements(html,el=>/\bsteigerungsplaner-tab\b/.test(el.attribs?.class??'')&&/\bactive\b/.test(el.attribs.class))[0],'planner template gets the active class');assert(html.includes('data-plan-apply'));
+  assert(elements(html,el=>/\bsteigerungsplaner-tab\b/.test(el.attribs?.class??'')&&/\bactive\b/.test(el.attribs.class))[0],'planner template gets the active class');assert(html.includes('data-plan-apply'));assert(/<button[^>]*data-tab="steigerungsplaner"[^>]*><i class="fas fa-list-check"/.test(html),'planner tab shows the planner icon');
   sheet.actor.isOwner=false;assert(!(await sheet._prepareContext({})).dsa5h.tabs.some(t=>t.id==='steigerungsplaner'),'owners only');
  }finally{delete global.game.modules;delete global.foundry;}
 });
@@ -2047,6 +2047,12 @@ test('Händler- und Schatzbogen (#77/#78): Ladenansicht, Aktionen des Systems, R
   savedCONFIG=global.CONFIG;global.CONFIG={Actor:{sheetClasses:{npc:{'dsa5-helpers.Dsa5HelpersNpcSheet':{},'dsa5.MerchantSheetDSA5':{}}}}};
   ch={system:{merchant:{merchantType:'merchant'}}};assert.equal(applyMerchantReturn(actor('npc','dsa5-helpers.Dsa5HelpersNpcSheet'),ch),'remember');assert.equal(ch.flags.core.sheetClass,'dsa5.MerchantSheetDSA5');
   ch={system:{merchant:{merchantType:'none'}}};assert.equal(applyMerchantReturn(actor('npc','dsa5.MerchantSheetDSA5','dsa5-helpers.Dsa5HelpersNpcSheet','merchant'),ch),'restore');assert.equal(ch.flags.core.sheetClass,'dsa5-helpers.Dsa5HelpersNpcSheet');
+  // Händlerbogen von Hand gewählt (kein Merkzettel), „Normale Person“ → in unserem NSC-Bogen bleiben, nicht im System
+  global.CONFIG={Actor:{sheetClasses:{npc:{'dsa5.ActorSheetdsa5NPC':{},'dsa5-helpers.Dsa5HelpersNpcSheet':{},'dsa5-helpers.Dsa5HelpersNpcMerchantSheet':{}}}}};
+  ch={system:{merchant:{merchantType:'none'}}};assert.equal(applyMerchantReturn(actor('npc','dsa5-helpers.Dsa5HelpersNpcMerchantSheet',undefined,'merchant'),ch),'restore');assert.equal(ch.flags.core.sheetClass,'dsa5-helpers.Dsa5HelpersNpcSheet');
+  ch={system:{merchant:{merchantType:'none'}},flags:{core:{sheetClass:'dsa5.ActorSheetdsa5NPC'}}};assert.equal(applyMerchantReturn(actor('npc','dsa5-helpers.Dsa5HelpersNpcMerchantSheet',undefined,'merchant'),ch),'restore');assert.equal(ch.flags.core.sheetClass,'dsa5-helpers.Dsa5HelpersNpcSheet');
+  // Ist unserer Standard, bleibt es beim Standard-Bogen
+  ch={system:{merchant:{merchantType:'none'}}};applyMerchantReturn(actor('npc','dsa5-helpers.Dsa5HelpersNpcMerchantSheet',undefined,'merchant'),ch,{},true);assert.equal(ch.flags.core.sheetClass,'');
  } finally { global.foundry=savedFoundry; global.CONFIG=savedCONFIG; }
 });
 
