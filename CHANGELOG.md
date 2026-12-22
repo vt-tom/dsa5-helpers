@@ -15,7 +15,7 @@ nur die Abschnitte seiner eigenen Linie und die gemeinsamen 0.x-Versionen.
 - **[nur v14]** Hausregel „Gebundene AP“ ([#69](https://github.com/vt-tom/dsa5-helpers/issues/69), Idee: TWolli): Stirbt ein Begleiter oder geht ein magischer Gegenstand endgültig verloren, kehren die AP nicht aufs freie Konto zurück, sondern bleiben als gebundene AP für neue Begleiter bzw. Gegenstände erhalten. Frühestens einen Monat (Spielzeit, aventurischer Kalender) nach dem Verlust lassen sie sich einsetzen, auf mehrere verteilbar; eingesetzte AP gehen zurück aufs freie Konto. Spieler stellen einen Antrag, den die Spielleitung im Chat freigibt. Zu finden im Reiter „Eigenschaften“ unter „Erfahrung“, im Kopfmenü des Systembogens und im HUD-Reiter; von der Spielleitung im Hausregelbuch zuschaltbar.
 - **[nur v14]** Hausregel „Sitzungs-Schips“ ([#70](https://github.com/vt-tom/dsa5-helpers/issues/70), Idee: TWolli): Beim Einloggen fragt das Modul die Spielleitung „Neue Sitzung beginnen?“. Jeder ausgewählte Held ohne Schip bekommt einen, wer noch Schips hat, behält sie; eine Chatnachricht fasst zusammen. Dazu kann die Spielleitung Bonus-Schips (bis zur Obergrenze) und Gruppen-Schips vergeben – im Kopfmenü der Heldenbögen, im HUD-Reiter und auf der Buchseite. Gruppen-Schips füllen sich nie von selbst auf.
 
-## [8.1.3] — unveröffentlicht
+## [8.1.3] — 2026-12-22
 
 ### Behoben
 
@@ -23,8 +23,8 @@ nur die Abschnitte seiner eigenen Linie und die gemeinsamen 0.x-Versionen.
 - **[nur v14]** Gruppenbogen ([#120](https://github.com/vt-tom/dsa5-helpers/issues/120)): Lange Professionen ragten aus den Mitgliederkacheln und überdeckten Porträt und Nachbarkachel. Die Zeile wird jetzt mit „…“ gekürzt; der vollständige Text steht im Tooltip.
 - **[nur v14]** Journale und Journal-Browser im dunklen Thema auf Smartphone und Tablet ([#117](https://github.com/vt-tom/dsa5-helpers/issues/117), Lösungsansatz: Scaby79): In den hellen Pergamentkästen des Systems war auch die Schrift hell und kaum lesbar. Sie ist dort jetzt dunkel.
 - **[nur v14]** Blätter von unten auf Smartphone und Tablet ([#118](https://github.com/vt-tom/dsa5-helpers/issues/118)): Der Anfasser oben hatte keine Funktion. Alle Blätter (Spielermenü, Bogen-Menü, Kraftspeicher, Wurfergebnis, Seitenliste …) lassen sich jetzt daran nach unten ziehen und so schließen. Das Spielermenü hat zusätzlich ein ✕ und scrollt, wenn es nicht auf den Bildschirm passt.
-- **[nur v14]** Steigerungsplaner ([#121](https://github.com/vt-tom/dsa5-helpers/issues/121)): Mit der Planer-Version 14.1.0 fehlte im Heldenbogen der Reiter „Steigerungsplaner“, weil der Planer seine Dateien umgezogen hat. Der Reiter erscheint wieder; ältere Planer-Versionen werden weiter unterstützt.
-- **[nur v14]** Händler und Schatz ([#122](https://github.com/vt-tom/dsa5-helpers/issues/122)): Wurde unter „Bogen konfigurieren“ der Händlerbogen gewählt, blieb der Helpers-Bogen ein normaler Akteurbogen, weil die Wahl zwischen Normale Person, Händler, Schatz und Garadan fehlte. Sie steht jetzt wie im Systembogen im Reiter „Ausrüstung“ unter „Zugang“; danach wird der Reiter zu „Laden“ bzw. „Schatz“. Ist der Händlerbogen des Moduls nicht verfügbar, wird der des Systems verwendet statt des normalen Bogens.
+- **[nur v14]** Steigerungsplaner ([#121](https://github.com/vt-tom/dsa5-helpers/issues/121)): Mit der Planer-Version 14.1.0 fehlte im Heldenbogen der Reiter „Steigerungsplaner“, weil der Planer seine Dateien umgezogen hat. Der Reiter erscheint wieder; ältere Planer-Versionen werden weiter unterstützt. Er trägt jetzt dasselbe Symbol wie im Systembogen.
+- **[nur v14]** Händler und Schatz ([#122](https://github.com/vt-tom/dsa5-helpers/issues/122)): Wurde unter „Bogen konfigurieren“ der Händlerbogen gewählt, blieb der Helpers-Bogen ein normaler Akteurbogen, weil die Wahl zwischen Normale Person, Händler, Schatz und Garadan fehlte. Sie steht jetzt wie im Systembogen im Reiter „Ausrüstung“ unter „Zugang“; danach wird der Reiter zu „Laden“ bzw. „Schatz“. Ist der Händlerbogen des Moduls nicht verfügbar, wird der des Systems verwendet statt des normalen Bogens. Wer im Händlerbogen des Moduls „Normale Person“ wählt, bleibt im Bogen des Moduls, statt im Systembogen zu landen.
 
 ## [8.1.2] — 2026-12-16
 
@@ -426,7 +426,8 @@ Erste Version, installierbar über die Manifest-URL.
 - **[v13/v14]** Magie/Religion nur bei passender Fähigkeit sichtbar.
 - **[v13/v14]** Deutsch und Englisch.
 
-[8.2.0]: https://github.com/vt-tom/dsa5-helpers/compare/v8.1.2...main
+[8.2.0]: https://github.com/vt-tom/dsa5-helpers/compare/v8.1.3...main
+[8.1.3]: https://github.com/vt-tom/dsa5-helpers/compare/v8.1.2...v8.1.3
 [8.1.2]: https://github.com/vt-tom/dsa5-helpers/compare/v8.1.1...v8.1.2
 [8.1.1]: https://github.com/vt-tom/dsa5-helpers/compare/v8.1.0...v8.1.1
 [8.0.3]: https://github.com/vt-tom/dsa5-helpers/compare/v8.0.2...v8.0.3

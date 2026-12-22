@@ -731,6 +731,15 @@ body.theme-dark .dsa5-helpers-sheet:not([data-theme="dark"]) {
   margin: 0;
 }
 
+/* Font-Awesome-Symbol statt Bild (Steigerungsplaner, Symbol des Planers): gleiche Fläche wie die Bilder. */
+.dsa5-helpers-sheet .window-content nav.dsa5h-rail button.dsa5h-rail-btn > i {
+  width: 20px;
+  font-size: 17px;
+  line-height: 20px;
+  text-align: center;
+  color: var(--ink);
+}
+
 .dsa5-helpers-sheet .dsa5h-rail-label {
   display: none;
   position: absolute;
