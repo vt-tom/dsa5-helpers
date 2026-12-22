@@ -337,7 +337,7 @@ function renderRail() {
     const active = t.id === currentTab;
     // Jeder Reiter trägt sein Label; CSS zeigt es beim aktiven Reiter dauerhaft, bei den übrigen zuverlässig bei
     // Hover UND Tastaturfokus (UI/UX-Review 2026-09-25 Punkt 7, Variante b) — kein title mehr, sonst doppelter Tooltip.
-    const children = [el("img", { src: t.icon, alt: "" }), el("span", { class: "rail-label", "aria-hidden": "true" }, t.label)];
+    const children = [t.glyph ? el("span", { class: "rail-glyph", "aria-hidden": "true" }, t.glyph) : el("img", { src: t.icon, alt: "" }), el("span", { class: "rail-label", "aria-hidden": "true" }, t.label)];
     const btn = el(
       "button",
       { type: "button", "aria-label": t.label, "aria-current": active ? "page" : "false", class: active ? "active" : "" },
@@ -2856,6 +2856,20 @@ function coverSideTabs() {
   return el("div", { class: "panel side-tabs-panel" }, [bar, el("div", { class: "side-tabs-body", role: "tabpanel" }, body)]);
 }
 
+// Freigabe je Bereich für das Zugriffsrecht „Beschränkt“ (#116), im System system.limitedShare: Besitzer schalten in der
+// Hinweiszeile, die eingeschränkte Ansicht (renderLimited) zeigt nur Freigegebenes.
+const SHARE_KEYS = { details: true, biography: true, description: true, notes: true };
+const LIMITED_SHARE = { details: true, biography: true, description: true, notes: true };
+function shareNote(id) {
+  const shown = LIMITED_SHARE[id];
+  const text = shown ? "Auch für Benutzer mit Zugriffsrecht „Beschränkt“ sichtbar." : "Vor Benutzern mit Zugriffsrecht „Beschränkt“ verborgen.";
+  const icon = el("span", { class: "share-eye" + (shown ? "" : " off"), "aria-hidden": "true" }, "👁");
+  if (PERM !== "owner") return el("div", { class: "notes-visibility" }, [icon, " ", text]);
+  const button = el("button", { type: "button", class: "notes-visibility share-toggle", "aria-pressed": String(shown), title: shown ? "Vor „Beschränkt“ verbergen" : "Für „Beschränkt“ anzeigen" }, [icon, text]);
+  button.addEventListener("click", () => { LIMITED_SHARE[id] = !shown; renderContent(); });
+  return button;
+}
+
 function renderNotesSection(section) {
   const mode = document.querySelector(".sheet").getAttribute("data-mode");
 
@@ -2865,6 +2879,7 @@ function renderNotesSection(section) {
   if (section.id === "details") {
     return el("div", { class: "panel" }, [
       el("div", { class: "panel-title" }, section.label),
+      shareNote("details"),
       el("div", { class: "details-grid" }, APPEARANCE.map((a) => {
         const valSpan = el("span", { class: "val-editable" }, a.v);
         if (mode === "edit") makeEditable(valSpan, a.v, (v) => { a.v = v; renderContent(); }, { type: "text" });
@@ -2887,14 +2902,12 @@ function renderNotesSection(section) {
   // Wer sieht den Text? (UI/UX-Review 2026-09-25) — Hinweiszeile je Unterreiter; im Modul entspricht das den
   // Bedingungen owner/isGM in notes.hbs.
   const VISIBILITY = {
-    biography: "Sichtbar für alle, die den Bogen sehen dürfen.",
-    notes: "Sichtbar für alle, die den Bogen sehen dürfen.",
     ownernotes: "Privat: nur für Besitzer des Helden und die Spielleitung sichtbar.",
     gmnotes: "Nur für die Spielleitung sichtbar.",
   };
   return el("div", { class: "panel notes-text" }, [
     el("div", { class: "panel-title" }, section.label),
-    el("div", { class: "notes-visibility" }, ["👁 ", section.visibility || VISIBILITY[section.id] || ""]),
+    SHARE_KEYS[section.id] ? shareNote(section.id) : el("div", { class: "notes-visibility" }, ["👁 ", section.visibility || VISIBILITY[section.id] || ""]),
     el("div", { class: "notes-text-wrap" }, [textEl, editBtn]),
   ]);
 }
@@ -3757,7 +3770,8 @@ function renderCover() {
 // ist (Inhalt = dessen Template, Optik auf unsere Panels umgestellt). Im Click-Dummy per ?planner in der URL zu sehen,
 // mit festen Demo-Schritten. Geplant wird im Modul per Shift-Klick auf „+“/„−“ im Bearbeiten-Modus (der Planer).
 const SHOW_PLANNER = new URLSearchParams(location.search).has("planner");
-if (SHOW_PLANNER) TABS.push({ id: "steigerungsplaner", label: "Steigerungsplaner", icon: A.tabPlanner, title: "Steigerungsplaner", hint: "" });
+// Im Modul das Font-Awesome-Symbol des Planers (fas fa-list-check); der Dummy hat kein Font Awesome, daher ein Zeichen als Stellvertreter.
+if (SHOW_PLANNER) TABS.push({ id: "steigerungsplaner", label: "Steigerungsplaner", glyph: "\u2611", title: "Steigerungsplaner", hint: "" });
 const step = (from, to, cost) => ({ from, to, cost });
 const PLANNER_DEMO = [
   { label: "Eigenschaften", groups: [{ label: "Mut", icon: ICONS + "/dice/d20mu.svg", steps: [step(13, 14, 15)] }] },
@@ -3959,11 +3973,25 @@ const RENDERERS = {
   steigerungsplaner: renderPlanner,
 };
 
-// #107: Eingeschränkte Ansicht (Foundry LIMITED): nur Bild, Name und das eine Notizfeld, schreibgeschützt.
+// #107/#116: Eingeschränkte Ansicht (Foundry LIMITED) wie im Systembogen: Bild, Name, Spezies und die freigegebenen Bereiche
+// Persönliche Daten, Hintergrundgeschichte bzw. Beschreibung und Notizen (LIMITED_SHARE, Schalter unter Notizen).
 function renderLimited() {
-  const notes = NOTES_SECTIONS.find((n) => n.id === "notes");
-  const text = el("div", { class: "notes-text" }, []);
-  (notes ? notes.get() : "").split(/\n\n+/).forEach((para) => text.appendChild(el("p", {}, para)));
+  const panels = NOTES_SECTIONS.filter((n) => SHARE_KEYS[n.id] && LIMITED_SHARE[n.id]).map((n) => {
+    if (n.id === "details") {
+      return el("div", { class: "panel" }, [el("div", { class: "panel-title" }, n.label),
+        el("div", { class: "details-grid" }, APPEARANCE.filter((a) => a.v).map((a) => el("div", { class: "details-field" }, [el("span", { class: "k" }, a.k), el("span", {}, a.v)])))]);
+    }
+    const text = el("div", { class: "notes-text" }, []);
+    n.get().split(/\n\n+/).forEach((para) => text.appendChild(el("p", {}, para)));
+    const title = el("div", { class: "panel-title" + (n.id === "notes" ? " flex" : "") }, [el("span", {}, n.label)]);
+    // Notizen dürfen im System auch ohne Besitzrecht bearbeitet werden (editKeepField, gespeichert über die SL).
+    if (n.id === "notes") {
+      const edit = el("button", { type: "button", class: "foreign-notes" }, "✎ Bearbeiten");
+      edit.addEventListener("click", () => flashNotice("Foundry: Editor des Systems, gespeichert über die Spielleitung"));
+      title.appendChild(edit);
+    }
+    return el("div", { class: "panel notes-text" }, [title, text]);
+  });
   const img = el("div", { class: "limited-img", role: "img", "aria-label": CHARACTER_NAME });
   img.style.backgroundImage = `url('${PORTRAIT_IMG.img}')`;
   img.style.backgroundSize = PORTRAIT_IMG.size;
@@ -3971,7 +3999,8 @@ function renderLimited() {
   return el("div", { class: "limited-view" }, [
     img,
     el("h1", {}, CHARACTER_NAME),
-    el("div", { class: "panel notes-text" }, [el("div", { class: "panel-title" }, "Notizen"), text]),
+    ...(IDENTITY.species?.name ? [el("p", { class: "muted" }, IDENTITY.species.name)] : []),
+    ...panels,
   ]);
 }
 
@@ -4103,7 +4132,8 @@ let PLAYERS_MAY_EDIT = true;
 let AS_PLAYER = false;
 // #107: Berechtigungsstufe des Betrachters (Foundry: OWNER / OBSERVER / LIMITED) und Option „Hinweisleiste Beobachter“.
 // Entscheidungen 2026-11-24: Beobachter sieht den vollen Bogen schreibgeschützt und darf würfeln, Hintergrundgeschichte,
-// Private und SL-Notizen sind verborgen; Eingeschränkt zeigt nur Bild, Name und das eine Notizfeld.
+// Private und SL-Notizen sind verborgen; Eingeschränkt zeigt seit #116 Bild, Name, Spezies und die
+// freigegebenen Bereiche wie im Systembogen.
 let PERM = "owner";
 let PERM_NOTICE = true;
 const PERM_HIDDEN_NOTES = { owner: [], observer: ["biography", "ownernotes", "gmnotes"], limited: ["biography", "ownernotes", "gmnotes"] };

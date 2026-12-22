@@ -5,8 +5,8 @@
       Seekampf, Besatzung, Ladung, Status und Beschreibung sind dessen Vorlagen. Jeder Reiter beginnt mit einem Satz,
       was er am Tisch tut. --}}
 {{#if dsa5h.limited}}
-{{!-- Eingeschränkter Zugriff: wie beim Heldenbogen nur Bild, Name und Beschreibung. --}}
-<div class="dsa5h-limited"><img src="{{document.img}}" alt="{{document.name}}"><h1>{{document.name}}</h1><div>{{{enrichedDescription}}}</div></div>
+{{!-- Eingeschränkter Zugriff: wie beim Heldenbogen nur Bild, Name und die freigegebenen Bereiche (#116). --}}
+<div class="dsa5h-limited dsa5h-content">{{> "modules/dsa5-helpers/templates/actors/parts/limited-view.hbs" shares=dsa5h.shares textTitle='Description' text=enrichedDescription foreignNotes=dsa5h.foreignNotes}}</div>
 {{else}}
 <nav class="dsa5h-rail" aria-label="{{localize 'DSA5HELPERS.Navigation'}}">
 {{#each dsa5h.tabs}}<button type="button" class="dsa5h-rail-btn" data-action="dsa5hSetTab" data-tab="{{id}}" data-tab-rail-target="{{id}}" aria-label="{{label}}"><img src="{{icon}}" alt=""><span class="dsa5h-rail-label" aria-hidden="true">{{label}}</span></button>{{/each}}

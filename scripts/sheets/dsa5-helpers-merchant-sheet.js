@@ -91,7 +91,9 @@ function create(type, Base, helper) {
         // Der Hinweis „Händlerbogen des Systems“ gilt für die Helfer-Bögen ohne Laden, hier ist der Laden der Bogen.
         context.dsa5h.merchantNotice = null;
         context.dsa5h.shop = activated ? { kind, loot: kind === 'loot', epic: kind === 'epic', gm: game.user.isGM } : null;
-        context.dsa5h.merchantAdmin = kind && !activated ? { kind, loot: kind === 'loot', epic: kind === 'epic' } : null;
+        // Auch ohne Händlertyp (Bogen von Hand auf „Händler“ gestellt, #122): Bestand und Zugang wie beim Händlerbogen des
+        // Systems, denn nur im Zugang steht die Wahl Händler/Schatz/Episch (merchant-access.hbs, Aktion setMerchantType).
+        context.dsa5h.merchantAdmin = !activated ? { kind: kind ?? 'none', loot: kind === 'loot', epic: kind === 'epic' } : null;
       }
       return context;
     }

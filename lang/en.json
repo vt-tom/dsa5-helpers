@@ -98,6 +98,8 @@
     "WeightUnit": "stone",
     "Worn": "Worn",
     "VisibleAll": "Visible to everyone who may view this sheet.",
+    "VisibleLimited": "Also visible to users with “Limited” permission.",
+    "HiddenLimited": "Hidden from users with “Limited” permission.",
     "VisibleOwner": "Private: visible only to the hero's owners and the GM.",
     "VisibleGM": "Visible to the GM only.",
     "CompanionShort": {

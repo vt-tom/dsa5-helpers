@@ -7,6 +7,7 @@
  *  Beschreibung zeigen die Vorlagen des Systems in unserem Rahmen (wie Inventar und Reise im Gruppenbogen), Titelblatt
  *  und Reise sind eigene Zusammenfassungen aus denselben Daten. Kein Bearbeiten-Modus: die Felder des Systems sind für
  *  Besitzer immer bearbeitbar. */
+import { sharedAreas } from '../compat/runtime.js';
 import { bindItemTooltips } from './item-tooltips.js';
 
 const MODULE_ID = 'dsa5-helpers';
@@ -110,6 +111,8 @@ export function createVehicleSheet(BaseVehicleSheet) {
       context.dsa5h = {
         vehicle: true,
         limited: !!this.showLimited?.(),
+        shares: sharedAreas(context),
+        foreignNotes: !actor.isOwner && !!this.options?.actions?.editKeepField,
         isGM: game.user.isGM,
         tabs,
         currentTab: this._currentTab,

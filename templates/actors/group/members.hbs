@@ -42,13 +42,13 @@
       {{else if (eq @root.dsa5h.size 'l')}}
       <span class="dsa5h-group-portrait large" style="background-image:url('{{member.img}}')"></span>
       <div class="dsa5h-group-tile-main">
-        <div class="dsa5h-group-tile-head"><div class="dsa5h-group-name"><b>{{member.name}}</b><small>{{member.ident}}{{#if member.ownerName}} · {{localize 'DSA5HELPERS.Group.Player' name=member.ownerName}}{{/if}}</small></div><button type="button" class="dsa5h-group-btn" data-action="heroLink">{{localize 'DSA5HELPERS.Group.OpenSheet'}}</button></div>
+        <div class="dsa5h-group-tile-head"><div class="dsa5h-group-name"><b>{{member.name}}</b><small{{#if member.ident}} data-tooltip="{{member.ident}}"{{/if}}>{{member.ident}}{{#if member.ownerName}} · {{localize 'DSA5HELPERS.Group.Player' name=member.ownerName}}{{/if}}</small></div><button type="button" class="dsa5h-group-btn" data-action="heroLink">{{localize 'DSA5HELPERS.Group.OpenSheet'}}</button></div>
         <div class="dsa5h-group-tile-pools">{{#if member.anyValues}}{{#each member.pools as |pool|}}<div><small>{{pool.abbr}}</small>{{> dsa5hPool pool=pool uuid=member.uuid name=member.name}}</div>{{/each}}{{else}}<small class="dsa5h-muted">{{localize 'DSA5HELPERS.Group.ValuesHidden'}}</small>{{/if}}</div>
         <div class="dsa5h-group-tile-foot">{{> dsa5hSchips member=member}}</div>
         {{#if member.conditionsVisible}}<div class="dsa5h-group-conds">{{#each member.conditions}}<span class="dsa5h-group-chip" data-dsa5h-tt="effect" data-id="{{id}}" data-actor-id="{{actorId}}"><img src="{{img}}" alt="">{{name}}{{#if level}} {{level}}{{/if}}</span>{{else}}<span class="dsa5h-muted">{{localize 'DSA5HELPERS.Group.NoConditions'}}</span>{{/each}}</div>{{/if}}
       </div>
       {{else}}
-      <div class="dsa5h-group-member"><span class="dsa5h-group-portrait" style="background-image:url('{{member.img}}')" data-tooltip="{{member.name}}{{#if member.ownerName}} · {{localize 'DSA5HELPERS.Group.Player' name=member.ownerName}}{{/if}}"></span><button type="button" class="dsa5h-group-name" data-action="heroLink" data-tooltip="DSA5HELPERS.Group.OpenSheet"><b>{{member.name}}</b><small>{{member.ident}}</small></button></div>
+      <div class="dsa5h-group-member"><span class="dsa5h-group-portrait" style="background-image:url('{{member.img}}')" data-tooltip="{{member.name}}{{#if member.ownerName}} · {{localize 'DSA5HELPERS.Group.Player' name=member.ownerName}}{{/if}}"></span><button type="button" class="dsa5h-group-name" data-action="heroLink" data-tooltip="{{member.name}}{{#if member.ident}} · {{member.ident}}{{/if}}"><b>{{member.name}}</b><small>{{member.ident}}</small></button></div>
       {{#if member.anyValues}}<div class="dsa5h-group-tile-pools">{{#each member.pools as |pool|}}<div><small>{{pool.abbr}}</small>{{> dsa5hPool pool=pool uuid=member.uuid name=member.name}}</div>{{/each}}</div>
       {{else}}<div class="dsa5h-group-tile-pools hidden-values"><small>{{localize 'DSA5HELPERS.Group.ValuesHidden'}}</small></div>{{/if}}
       <div class="dsa5h-group-tile-foot">{{> dsa5hSchips member=member}}{{> dsa5hCondCount member=member}}</div>

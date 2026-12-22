@@ -401,6 +401,15 @@ button {
   height: 22px;
 }
 
+/* Stellvertreter für ein Font-Awesome-Symbol im Modul (Steigerungsplaner). */
+.rail .rail-glyph {
+  width: 22px;
+  font-size: 19px;
+  line-height: 22px;
+  text-align: center;
+  color: var(--ink);
+}
+
 /* UI-UX-REVIEW.md Priorität 1 Punkt 3: sichtbares Label neben dem aktiven Rail-Icon (renderRail() in script.js).
    Ausgeblendet unter der 860px-Umbruchgrenze, wo die Rail zu einer umbrechenden Icon-Reihe wird und rechts davon
    kein verlässlicher Platz mehr für ein ausklappendes Label bleibt. */
@@ -7426,6 +7435,44 @@ button.fav-chip-roll {
   border-bottom: 1px solid var(--line);
 }
 
+/* Hinweiszeile als Schalter: Bereich für das Zugriffsrecht „Beschränkt“ zeigen oder verbergen (#116). */
+button.share-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: var(--hit-md);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.share-eye.off {
+  opacity: .4;
+  text-decoration: line-through;
+}
+
+.foreign-notes {
+  min-height: var(--hit-sm);
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--panel);
+  color: var(--accent);
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  button.share-toggle:hover {
+    color: var(--ink);
+    background: var(--title);
+  }
+}
+
 /* Notizen stehen seit Issue #32 untereinander — Mindesthöhe 200 statt 360 px, sonst wird die Liste sehr lang. */
 .notes-text .notes-text-wrap {
   min-height: 200px;
@@ -10054,9 +10101,11 @@ button.fav-chip-roll {
   border-radius: 4px;
 }
 
+/* stretch: Foundry-Knöpfe zentrieren sonst, dann wird die Zeile so breit wie ihr Text und nie gekürzt (#120) */
 .group-name {
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   min-width: 0;
   padding: 0;
   border: 0;
@@ -10073,6 +10122,7 @@ button.fav-chip-roll {
 }
 
 .group-name b {
+  max-width: 100%;
   overflow: hidden;
   font-weight: 400;
   text-overflow: ellipsis;

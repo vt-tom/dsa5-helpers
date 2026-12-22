@@ -7,6 +7,17 @@ Kennzeichnung: **[v13/v14]** gilt für Foundry v13 und v14, **[nur v14]** bzw. *
 Ab 7.0.0/8.0.0 gibt es getrennte Linien: **8.x für Foundry v14**, **7.x für Foundry v13**. Das installierte Modul zeigt
 nur die Abschnitte seiner eigenen Linie und die gemeinsamen 0.x-Versionen.
 
+## [8.1.3] — 2026-12-22
+
+### Behoben
+
+- **[nur v14]** Zugriffsrecht „Beschränkt“ ([#116](https://github.com/vt-tom/dsa5-helpers/issues/116)): Die eingeschränkte Ansicht zeigte immer die Hintergrundgeschichte, auch wenn sie im Systembogen verborgen war. Sie zeigt jetzt wie der Systembogen Name, Bild und Spezies sowie Persönliche Daten, Hintergrundgeschichte und Notizen – jeweils nur, wenn der Bereich freigegeben ist. Freigeben oder verbergen lässt sich jeder Bereich im Reiter „Notizen“ über die Zeile mit dem Auge, die Einstellung gilt für beide Bögen. Bei Kreaturen und Fahrzeugen gilt das für Beschreibung und Notizen, bei Gruppen für Hintergrundgeschichte und Notizen. Die Notizen lassen sich wie im Systembogen auch ohne Besitzrecht über „Bearbeiten“ ändern.
+- **[nur v14]** Gruppenbogen ([#120](https://github.com/vt-tom/dsa5-helpers/issues/120)): Lange Professionen ragten aus den Mitgliederkacheln und überdeckten Porträt und Nachbarkachel. Die Zeile wird jetzt mit „…“ gekürzt; der vollständige Text steht im Tooltip.
+- **[nur v14]** Journale und Journal-Browser im dunklen Thema auf Smartphone und Tablet ([#117](https://github.com/vt-tom/dsa5-helpers/issues/117), Lösungsansatz: Scaby79): In den hellen Pergamentkästen des Systems war auch die Schrift hell und kaum lesbar. Sie ist dort jetzt dunkel.
+- **[nur v14]** Blätter von unten auf Smartphone und Tablet ([#118](https://github.com/vt-tom/dsa5-helpers/issues/118)): Der Anfasser oben hatte keine Funktion. Alle Blätter (Spielermenü, Bogen-Menü, Kraftspeicher, Wurfergebnis, Seitenliste …) lassen sich jetzt daran nach unten ziehen und so schließen. Das Spielermenü hat zusätzlich ein ✕ und scrollt, wenn es nicht auf den Bildschirm passt.
+- **[nur v14]** Steigerungsplaner ([#121](https://github.com/vt-tom/dsa5-helpers/issues/121)): Mit der Planer-Version 14.1.0 fehlte im Heldenbogen der Reiter „Steigerungsplaner“, weil der Planer seine Dateien umgezogen hat. Der Reiter erscheint wieder; ältere Planer-Versionen werden weiter unterstützt. Er trägt jetzt dasselbe Symbol wie im Systembogen.
+- **[nur v14]** Händler und Schatz ([#122](https://github.com/vt-tom/dsa5-helpers/issues/122)): Wurde unter „Bogen konfigurieren“ der Händlerbogen gewählt, blieb der Helpers-Bogen ein normaler Akteurbogen, weil die Wahl zwischen Normale Person, Händler, Schatz und Garadan fehlte. Sie steht jetzt wie im Systembogen im Reiter „Ausrüstung“ unter „Zugang“; danach wird der Reiter zu „Laden“ bzw. „Schatz“. Ist der Händlerbogen des Moduls nicht verfügbar, wird der des Systems verwendet statt des normalen Bogens. Wer im Händlerbogen des Moduls „Normale Person“ wählt, bleibt im Bogen des Moduls, statt im Systembogen zu landen.
+
 ## [8.1.2] — 2026-12-16
 
 Erste stabile Version der Linie 8.1 für **Foundry v14**. Sie enthält alles aus den Betas 8.1.0 und 8.1.1; wer von 8.0.3
@@ -407,6 +418,7 @@ Erste Version, installierbar über die Manifest-URL.
 - **[v13/v14]** Magie/Religion nur bei passender Fähigkeit sichtbar.
 - **[v13/v14]** Deutsch und Englisch.
 
+[8.1.3]: https://github.com/vt-tom/dsa5-helpers/compare/v8.1.2...v8.1.3
 [8.1.2]: https://github.com/vt-tom/dsa5-helpers/compare/v8.1.1...v8.1.2
 [8.1.1]: https://github.com/vt-tom/dsa5-helpers/compare/v8.1.0...v8.1.1
 [8.0.3]: https://github.com/vt-tom/dsa5-helpers/compare/v8.0.2...v8.0.3

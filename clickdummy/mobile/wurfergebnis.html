@@ -78,7 +78,8 @@ body { margin: 0; padding: 16px; background: #1b1714; color: #f4e8d6; font-famil
 .scrim { position: absolute; inset: 0; z-index: 5; display: flex; align-items: flex-end; justify-content: center; background: rgba(0, 0, 0, .45); }
 .sheet { width: 100%; padding: 6px 14px 18px; border-radius: 14px 14px 0 0; background: var(--paper); box-shadow: 0 -8px 30px rgba(0, 0, 0, .5); }
 .tablet .sheet { width: 470px; margin-right: auto; }
-.grip { width: 40px; height: 4px; margin: 0 auto 6px; border-radius: 2px; background: var(--line2); }
+.grip::after { content: ""; position: absolute; inset: -10px -140px -14px; }
+.grip { position: relative; touch-action: none; cursor: grab; width: 40px; height: 4px; margin: 0 auto 6px; border-radius: 2px; background: var(--line2); }
 .sbar { display: flex; align-items: center; gap: 6px; min-height: 44px; }
 .sbar b { flex: 1; font: 19px 'Andalus', serif; font-weight: 400; }
 .icon { width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font-size: 20px; cursor: pointer; }
@@ -152,6 +153,7 @@ app.addEventListener('click', ev => {
 });
 render();
 </script>
+<script src="./blatt-ziehen.js"></script>
 <script src="../pages.js?v=26"></script>
 </body>
 </html>

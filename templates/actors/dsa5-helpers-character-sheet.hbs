@@ -3,10 +3,10 @@
 {{#if dsa5h.shop}}
 <div class="dsa5h-shop-window">{{> "modules/dsa5-helpers/templates/actors/merchant/shop.hbs" epic=dsa5h.shop.epic}}</div>
 {{else if dsa5h.limited}}
-<div class="dsa5h-limited">{{#if dsa5h.merchantNotice}}<p class="dsa5h-notice" role="note">{{dsa5h.merchantNotice}}</p>{{/if}}<img src="{{document.img}}" alt="{{document.name}}"><h1>{{document.name}}</h1><div>{{#if dsa5h.creature}}{{{enrichedDescription}}}{{else}}{{{enrichedBiography}}}{{/if}}</div></div>
+<div class="dsa5h-limited dsa5h-content">{{#if dsa5h.merchantNotice}}<p class="dsa5h-notice" role="note">{{dsa5h.merchantNotice}}</p>{{/if}}{{#if dsa5h.creature}}{{> "modules/dsa5-helpers/templates/actors/parts/limited-view.hbs" shares=dsa5h.shares kind=document.system.creatureClass.value textTitle='Description' text=enrichedDescription foreignNotes=dsa5h.foreignNotes}}{{else}}{{> "modules/dsa5-helpers/templates/actors/parts/limited-view.hbs" shares=dsa5h.shares kind=document.system.details.species.value personal=true details=dsa5h.limitedDetails textTitle='biography' text=enrichedBiography foreignNotes=dsa5h.foreignNotes}}{{/if}}</div>
 {{else}}
 <nav class="dsa5h-rail" aria-label="{{localize 'DSA5HELPERS.Navigation'}}">
-{{#each dsa5h.tabs}}<button type="button" class="dsa5h-rail-btn" data-action="dsa5hSetTab" data-tab="{{id}}" data-tab-rail-target="{{id}}" aria-label="{{label}}"><img src="{{icon}}" alt=""><span class="dsa5h-rail-label" aria-hidden="true">{{label}}</span></button>{{/each}}
+{{#each dsa5h.tabs}}<button type="button" class="dsa5h-rail-btn" data-action="dsa5hSetTab" data-tab="{{id}}" data-tab-rail-target="{{id}}" aria-label="{{label}}">{{#if iconClass}}<i class="{{iconClass}}" inert></i>{{else}}<img src="{{icon}}" alt="">{{/if}}<span class="dsa5h-rail-label" aria-hidden="true">{{label}}</span></button>{{/each}}
 </nav>
 <div class="dsa5h-main">
   {{> "modules/dsa5-helpers/templates/actors/parts/cover-sidebar.hbs"}}

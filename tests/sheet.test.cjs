@@ -544,6 +544,9 @@ test('Steigerungsplaner (#17): advanceWrapper is inherited, planner tab only wit
  assert(!Object.hasOwn(Sheet.DEFAULT_OPTIONS.ownerActions,'advanceWrapper'));
  const {sheet,context}=await prepare();assert(!context.dsa5h.tabs.some(t=>t.id==='steigerungsplaner'));assert(!render(context).includes('steigerungsplaner-tab'));
  const plannerTemplate=path.join(dataRoot,'modules/dsa5-steigerungsplaner/templates/planner-tab.hbs');if(!fs.existsSync(plannerTemplate))return;
+ // #121: Der Planer verschiebt seine Reiter-Datei zwischen Versionen (v14.1.0: scripts/sheet/tab.js); einer unserer Pfade muss passen.
+ const plannerFiles=JSON.parse(read('scripts/compat/steigerungsplaner.js').match(/PLANNER_TAB_FILES = (\[[^\]]*\])/)[1].replace(/'/g,'"'));
+ assert(plannerFiles.some(f=>fs.existsSync(path.join(dataRoot,'modules/dsa5-steigerungsplaner',f))),'installed planner has its tab file at one of PLANNER_TAB_FILES');
  const calls=[];const PlannerTab={async prepareContext(s,c){calls.push(s);c.plannerSections=[{label:'Körpertalente',cssClass:'body',groups:[{type:'item',key:'skill',label:'Test skill',icon:'x.webp',steps:[{id:'a',from:7,to:8,cost:2}]}]}];c.plannerTotalCost=2;c.plannerAvailableXP=100;return c;},attachListeners(){}};
  global.game.modules=new Map([['dsa5-steigerungsplaner',{active:true,api:{PlannerTab}}],['lib-wrapper',{active:true}]]);global.foundry={utils:{getRoute:p=>'/'+p},applications:{handlebars:{loadTemplates:async()=>{}}}};
  H.registerPartial('modules/dsa5-steigerungsplaner/templates/planner-tab.hbs',fs.readFileSync(plannerTemplate,'utf8'));
@@ -551,7 +554,7 @@ test('Steigerungsplaner (#17): advanceWrapper is inherited, planner tab only wit
   await (await import(dataUrl(read('scripts/compat/steigerungsplaner.js')))).initSteigerungsplaner();
   const ctx=await sheet._prepareContext({});assert(ctx.dsa5h.tabs.some(t=>t.id==='steigerungsplaner'));assert.equal(calls[0],sheet);
   const html=render(ctx);const panel=elements(html,el=>el.attribs?.['data-tab-panel']==='steigerungsplaner')[0];assert(panel);
-  assert(elements(html,el=>/\bsteigerungsplaner-tab\b/.test(el.attribs?.class??'')&&/\bactive\b/.test(el.attribs.class))[0],'planner template gets the active class');assert(html.includes('data-plan-apply'));
+  assert(elements(html,el=>/\bsteigerungsplaner-tab\b/.test(el.attribs?.class??'')&&/\bactive\b/.test(el.attribs.class))[0],'planner template gets the active class');assert(html.includes('data-plan-apply'));assert(/<button[^>]*data-tab="steigerungsplaner"[^>]*><i class="fas fa-list-check"/.test(html),'planner tab shows the planner icon');
   sheet.actor.isOwner=false;assert(!(await sheet._prepareContext({})).dsa5h.tabs.some(t=>t.id==='steigerungsplaner'),'owners only');
  }finally{delete global.game.modules;delete global.foundry;}
 });
@@ -1719,6 +1722,31 @@ test('Talent-Vorschläge (#75): Einstellung unter „Heldenbogen einrichten“, 
  assert(!DISPLAY_SETTINGS.some(s=>s.key==='skillSuggestions'),'nicht mehr unter Darstellung und Geräte');
  assert(/registerMenu\('dsa5-helpers', 'sheetSettings'.*restricted: false/.test(read('scripts/dsa5-helpers.js')),'Spieler erreichen ihre Benutzer-Einstellung');
 });
+test('Helle Kästen des Systems im dunklen Mobil-Thema (#117): dunkle Tinte nur in Kästen mit heller Fläche',()=>{
+ const css=read('styles/dsa5-helpers-mobile.css');
+ const rule=css.match(/body\.dsa5h-mobile\.dsa5h-m-dark \.dsa5h-m-window:not\(\.dsa5-helpers-sheet\) :is\((\.chatpaperfield[^)]*)\) \{([^}]*)\}/);
+ assert(rule,'Regel vorhanden');
+ assert(/--dsa5h-m-ink: #2b2721;/.test(rule[2])&&/--color-text-primary: var\(--dsa5h-m-ink\);/.test(rule[2]));
+ const system=path.join(dataRoot,'systems/dsa5/styles/css/dsa5.css');
+ if(fs.existsSync(system))for(const m of fs.readFileSync(system,'utf8').matchAll(/(?:^|\})\s*\.(\w+)\s*\{[^}]*border-image(?:-source)?:\s*url/g)){
+  const frameOnly=['citefield','maskfield'].includes(m[1]); // durchsichtige Mitte: helle Schrift bleibt
+  assert.equal(rule[1].split(', ').includes('.'+m[1]),!frameOnly,`Kasten des Systems: ${m[1]}`);
+ }
+});
+
+test('Blätter von unten (#118): Anfasser schließt, jedes Blatt hat einen, Spielermenü mit ✕',async()=>{
+ const js=read('scripts/mobile/sheet-drag.js');
+ const {shouldClose}=await import(dataUrl(js));
+ assert(shouldClose(120,0,700)&&shouldClose(60,0,200)&&shouldClose(30,.8,700),'weit, niedriges Blatt, schnell');
+ assert(!shouldClose(60,.1,700)&&!shouldClose(10,2,700)&&!shouldClose(0,0,700),'kurz, Zittern, Tipp');
+ assert(read('scripts/mobile/mobile.js').includes('initSheetDrag();'),'eingebunden');
+ for(const f of ['shell','journal','journal-browser','mobile','roll-result']){
+  const src=read(`scripts/mobile/${f}.js`);
+  assert.equal(src.split('role="dialog"').length,src.split('class="dsa5h-m-grip"').length,`${f}: jedes Blatt mit Anfasser`);
+ }
+ assert(/dsa5h-m-me">[\s\S]*?data-do="close" aria-label=/.test(read('scripts/mobile/shell.js')),'✕ im Spielermenü');
+});
+
 test('Journal-Browser mobil (MOBILE.md 16): eingebunden, Texte vorhanden, nur Klassen und Systemknöpfe',()=>{
  assert(read('scripts/mobile/mobile.js').includes("import { initJournalBrowser } from './journal-browser.js';"),'Import');
  assert(/initJournal\(\);\s*initJournalBrowser\(\);/.test(read('scripts/mobile/mobile.js')),'Aufruf in initMobile');
@@ -1874,6 +1902,41 @@ test('Tooltips im Bogen (#52): Karte des Systems an Namen und Zuständen, Einste
  assert(/#tooltip\.dsa5h-tt > :first-child,\n\.locked-tooltip\.dsa5h-tt > :first-child \{\n  max-height: 60vh;/.test(css),'Höhe begrenzt');
 });
 
+test('Zugriffsrecht „Beschränkt“ (#116): Freigabe je Bereich wie im System, Schalter für Besitzer, nichts Verborgenes im HTML', async () => {
+ const {sharedAreas}=await import(runtimeUrl);
+ const share=(personalData,biography,notes,limited,can)=>({limitedShare:{personalData,biography,notes},canToggleLimitedShare:can,showLimitedPersonalData:!limited||personalData,showLimitedBiography:!limited||biography,showLimitedNotes:!limited||notes});
+ const view=async(flags,{limited,owner})=>{const {sheet}=await prepare();sheet.limited=limited;sheet.actor.isOwner=owner;sheet.options={actions:{editKeepField(){}}};sheet.actor.system.details.gender={value:'GENDER_VALUE'};
+  Object.assign(sheet.context,share(...flags,limited,owner),{owner,isGM:false,enrichedNotes:'NOTES_TEXT',enrichedBiography:'BIO_TEXT'});return render(await sheet._prepareContext({}));};
+ let html=await view([true,true,true],{limited:true,owner:false});
+ for(const text of ['GENDER_VALUE','BIO_TEXT','NOTES_TEXT','data-action="editKeepField"','data-attr="system.details.notes.value"'])assert(html.includes(text),text);
+ assert(!html.includes('toggleLimitedShare'),'Schalter nur für Besitzer');assert(!html.includes('OWNER_SECRET')&&!html.includes('GM_SECRET'));
+ html=await view([false,false,false],{limited:true,owner:false});
+ for(const text of ['GENDER_VALUE','BIO_TEXT','NOTES_TEXT','Public biography','data-limited-area','editKeepField'])assert(!html.includes(text),'verborgen: '+text);
+ for(const [i,text] of ['GENDER_VALUE','BIO_TEXT','NOTES_TEXT'].entries()){html=await view([0,1,2].map(n=>n!==i),{limited:true,owner:false});assert(!html.includes(text),'einzeln verborgen: '+text);assert.equal(html.split('data-limited-area').length-1,2);}
+ // Besitzer: voller Bogen mit drei Schaltern, Stand am Knopf; Vorschau „Ansicht mit Beschränkt-Rechten“ mit Schaltern ohne Inhalt
+ html=await view([true,false,true],{limited:false,owner:true});
+ assert.deepEqual(elements(html,el=>el.attribs?.['data-action']==='toggleLimitedShare').map(el=>[el.attribs['data-share'],el.attribs['aria-pressed']]),[['personalData','true'],['biography','false'],['notes','true']]);
+ assert(html.includes('Public biography'),'Besitzer sehen den Text weiter');assert(!html.includes('editKeepField'));
+ html=await view([false,false,false],{limited:true,owner:true});assert.equal(html.split('toggleLimitedShare').length-1,3);assert(!html.includes('BIO_TEXT'));
+ // Ältere Systeme ohne Freigabe: sichtbar, kein Schalter
+ const old=sharedAreas({});for(const key of ['personalData','biography','notes'])assert(old[key].visible&&old[key].shown&&!old[key].can);
+ // Alle Bögen, Aktionen und Texte des Systems
+ for(const name of ['character','group','vehicle'])assert(read(`scripts/sheets/dsa5-helpers-${name}-sheet.js`).includes('shares: sharedAreas(context)'),name);
+ assert(read('templates/actors/parts/creature-notes.hbs').includes('area=dsa5h.shares.biography')&&read('templates/actors/group/notes.hbs').includes('{{#if dsa5h.shares.notes.visible}}{{formInput')&&read('templates/actors/dsa5-helpers-vehicle-sheet.hbs').includes('parts/limited-view.hbs'));
+ for(const p of ['share-note','foreign-notes','limited-view'])assert(read('scripts/dsa5-helpers.js').includes(`parts/${p}.hbs`),'vorgeladen: '+p);
+ if(targetGeneration>=14&&fs.existsSync(systemBundle)){const b=fs.readFileSync(systemBundle,'utf8');for(const k of ['toggleLimitedShare:','editKeepField:','showLimitedPersonalData:','limitedShare:','canToggleLimitedShare:'])assert(b.includes(k),'System: '+k);}
+ for(const l of ['de','en']){const j=JSON.parse(read(`lang/${l}.json`)).DSA5HELPERS;assert(j.VisibleLimited&&j.HiddenLimited,l);}
+});
+
+test('Gruppenbogen (#120): lange Spezies/Kultur/Profession gekürzt, voller Text im Tooltip', () => {
+ const css=read('styles/dsa5-helpers-character-sheet.css');
+ assert(/\.dsa5h-group \.dsa5h-group-name \{[^}]*align-items: stretch;/.test(css),'Knopf-Zentrierung von Foundry aufgehoben');
+ assert(/\.dsa5h-group \.dsa5h-group-name small \{[^}]*text-overflow: ellipsis;/.test(css));
+ const tpl=read('templates/actors/group/members.hbs');
+ assert.strictEqual(tpl.split('data-tooltip="{{member.name}}{{#if member.ident}} · {{member.ident}}{{/if}}"').length-1,2,'Klein und Mittel');
+ assert(tpl.includes('data-tooltip="{{member.ident}}"'),'Groß');
+});
+
 test('Sprachen (#95): Beherrschungsgrad I–III als Plakette hinter dem Namen, keine MS, Tooltip ausgeschrieben', () => {
  const main=read('templates/actors/parts/main.hbs');
  const languages=main.slice(main.indexOf('(lookup prepare.specAbs "language") as |item|'));
@@ -1951,6 +2014,9 @@ test('Händler- und Schatzbogen (#77/#78): Ladenansicht, Aktionen des Systems, R
  const main=read('templates/actors/dsa5-helpers-character-sheet.hbs');
  assert(main.indexOf('dsa5h.shop')>-1&&main.indexOf('dsa5h.shop')<main.indexOf('dsa5h.limited'),'Ladenansicht vor „eingeschränkt“');
  assert(read('templates/actors/parts/inventory.hbs').includes('dsa5h.merchantAdmin'));
+ // #122: Ohne Händlertyp (Bogen von Hand gewählt) trotzdem die Besitzeransicht — nur deren Zugang bietet die Typwahl
+ assert(/merchantAdmin = !activated \? \{ kind: kind \?\? 'none'/.test(read('scripts/sheets/dsa5-helpers-merchant-sheet.js')),'Typwahl ohne Händlertyp');
+ if(fs.existsSync(path.join(dataRoot,'systems/dsa5/templates/actors/merchant/merchant-access.hbs')))assert(fs.readFileSync(path.join(dataRoot,'systems/dsa5/templates/actors/merchant/merchant-access.hbs'),'utf8').includes('action="setMerchantType"'),'Typwahl des Systems im Zugang');
  // Klasse: Mixin des Systems über dem Helfer-Bogen, ein Wurzelteil, Registrierung im ready-Hook mit Vorlagen des Systems
  const js=read('scripts/sheets/dsa5-helpers-merchant-sheet.js');
  assert(js.includes('MerchantSheetMixin')&&js.includes('static PARTS = helper ?')&&js.includes('loadTemplates')&&js.includes("types: [type]"),'Mixin, ein Wurzelteil, Vorlagen laden, Registrierung');
@@ -1959,7 +2025,7 @@ test('Händler- und Schatzbogen (#77/#78): Ladenansicht, Aktionen des Systems, R
  assert(entry.includes('await registerMerchantSheets();')&&entry.includes('merchant/shop.hbs')&&entry.includes('merchant/merchant-admin.hbs'));
  for(const l of ['de','en']){const j=JSON.parse(read(`lang/${l}.json`)).DSA5HELPERS.Merchant;for(const k of ['SheetLabel','TabShop','TabLoot','Goods','InLoot','Bag','OwnBag','Take','PutIn','NothingToSell','ViewGoods','ChangeBuyer','OwnHero','Locked','Open'])assert(j[k],l+' '+k);}
  // Rückweg-Hook: Typwechsel ohne Bogenwechsel des Systems (Helfer-Bogen bleibt stehen) → unser Händlerbogen und zurück
- const savedFoundry=global.foundry;
+ const savedFoundry=global.foundry;let savedCONFIG=global.CONFIG;
  const get=(o,k)=>k.split('.').reduce((a,p)=>a?.[p],o);
  const set=(o,k,v)=>{const ps=k.split('.');let a=o;for(const p of ps.slice(0,-1))a=a[p]??={};a[ps.at(-1)]=v;};
  class ForcedDeletion {}
@@ -1977,7 +2043,17 @@ test('Händler- und Schatzbogen (#77/#78): Ladenansicht, Aktionen des Systems, R
   ch={system:{merchant:{merchantType:'loot'}}};assert.equal(applyMerchantReturn(actor('npc','dsa5.ActorSheetdsa5NPC'),ch),undefined);assert.equal(ch.flags,undefined);
   // System schreibt bei unserem Standard seinen Händlerbogen → unserer
   ch={flags:{core:{sheetClass:'dsa5.MerchantSheetDSA5'}}};assert.equal(applyMerchantReturn(actor('npc',undefined),ch,{},true),'remember');assert.equal(ch.flags.core.sheetClass,'dsa5-helpers.Dsa5HelpersNpcMerchantSheet');
- } finally { global.foundry=savedFoundry; }
+  // #122: Unser Händlerbogen nicht registriert → Händlerbogen des Systems statt eines ungültigen Flags, und zurück
+  savedCONFIG=global.CONFIG;global.CONFIG={Actor:{sheetClasses:{npc:{'dsa5-helpers.Dsa5HelpersNpcSheet':{},'dsa5.MerchantSheetDSA5':{}}}}};
+  ch={system:{merchant:{merchantType:'merchant'}}};assert.equal(applyMerchantReturn(actor('npc','dsa5-helpers.Dsa5HelpersNpcSheet'),ch),'remember');assert.equal(ch.flags.core.sheetClass,'dsa5.MerchantSheetDSA5');
+  ch={system:{merchant:{merchantType:'none'}}};assert.equal(applyMerchantReturn(actor('npc','dsa5.MerchantSheetDSA5','dsa5-helpers.Dsa5HelpersNpcSheet','merchant'),ch),'restore');assert.equal(ch.flags.core.sheetClass,'dsa5-helpers.Dsa5HelpersNpcSheet');
+  // Händlerbogen von Hand gewählt (kein Merkzettel), „Normale Person“ → in unserem NSC-Bogen bleiben, nicht im System
+  global.CONFIG={Actor:{sheetClasses:{npc:{'dsa5.ActorSheetdsa5NPC':{},'dsa5-helpers.Dsa5HelpersNpcSheet':{},'dsa5-helpers.Dsa5HelpersNpcMerchantSheet':{}}}}};
+  ch={system:{merchant:{merchantType:'none'}}};assert.equal(applyMerchantReturn(actor('npc','dsa5-helpers.Dsa5HelpersNpcMerchantSheet',undefined,'merchant'),ch),'restore');assert.equal(ch.flags.core.sheetClass,'dsa5-helpers.Dsa5HelpersNpcSheet');
+  ch={system:{merchant:{merchantType:'none'}},flags:{core:{sheetClass:'dsa5.ActorSheetdsa5NPC'}}};assert.equal(applyMerchantReturn(actor('npc','dsa5-helpers.Dsa5HelpersNpcMerchantSheet',undefined,'merchant'),ch),'restore');assert.equal(ch.flags.core.sheetClass,'dsa5-helpers.Dsa5HelpersNpcSheet');
+  // Ist unserer Standard, bleibt es beim Standard-Bogen
+  ch={system:{merchant:{merchantType:'none'}}};applyMerchantReturn(actor('npc','dsa5-helpers.Dsa5HelpersNpcMerchantSheet',undefined,'merchant'),ch,{},true);assert.equal(ch.flags.core.sheetClass,'');
+ } finally { global.foundry=savedFoundry; global.CONFIG=savedCONFIG; }
 });
 
 test('8.1.1: dunkles Foundry-Design, Fahrzeug-Umschalter, Journal-Ordner mobil, Sprachen umbrechen',()=>{

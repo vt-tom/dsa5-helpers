@@ -730,6 +730,15 @@ body.theme-dark .dsa5-helpers-sheet:not([data-theme="dark"]) {
   margin: 0;
 }
 
+/* Font-Awesome-Symbol statt Bild (Steigerungsplaner, Symbol des Planers): gleiche Fläche wie die Bilder. */
+.dsa5-helpers-sheet .window-content nav.dsa5h-rail button.dsa5h-rail-btn > i {
+  width: 20px;
+  font-size: 17px;
+  line-height: 20px;
+  text-align: center;
+  color: var(--ink);
+}
+
 .dsa5-helpers-sheet .dsa5h-rail-label {
   display: none;
   position: absolute;
@@ -2173,6 +2182,60 @@ body.theme-dark .dsa5-helpers-sheet:not([data-theme="dark"]) {
   font-size: var(--fs-meta);
   color: var(--muted);
   border-bottom: 1px solid var(--line);
+}
+
+/* Dieselbe Zeile als Schalter: Bereich für das Zugriffsrecht „Beschränkt“ zeigen oder verbergen (#116). */
+.dsa5-helpers-sheet button.dsa5h-share-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  width: 100%;
+  height: auto;
+  min-height: var(--hit-md);
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-family: inherit;
+  text-align: left;
+  white-space: normal;
+}
+
+.dsa5-helpers-sheet button.dsa5h-share-toggle i {
+  flex: none;
+  width: 18px;
+  text-align: center;
+  color: var(--accent);
+}
+
+/* Notizen ohne Besitzrecht bearbeiten (öffnet den Editor des Systems, #116). */
+.dsa5-helpers-sheet .panel-title .dsa5h-foreign-notes {
+  flex: none;
+  width: auto;
+  height: auto;
+  min-height: var(--hit-sm);
+  margin: 0;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--panel);
+  color: var(--accent);
+  font-family: 'GentiumBasic', serif;
+  font-size: var(--fs-small);
+}
+
+@media (hover: hover) {
+  .dsa5-helpers-sheet button.dsa5h-share-toggle:hover {
+    color: var(--ink);
+    background: var(--title);
+  }
+
+  .dsa5-helpers-sheet .panel-title .dsa5h-foreign-notes:hover {
+    border-color: var(--accent);
+  }
 }
 
 /* --- Tabellenzeilen --- */
@@ -3842,9 +3905,11 @@ body.theme-dark .dsa5-helpers-sheet:not([data-theme="dark"]) {
   border-radius: 4px;
 }
 
+/* stretch: Foundry-Knöpfe zentrieren sonst, dann wird die Zeile so breit wie ihr Text und nie gekürzt (#120) */
 .dsa5h-group .dsa5h-group-name {
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   min-width: 0;
   padding: 0;
   border: 0;
@@ -3862,6 +3927,7 @@ body.theme-dark .dsa5-helpers-sheet:not([data-theme="dark"]) {
 }
 
 .dsa5h-group .dsa5h-group-name b {
+  max-width: 100%;
   overflow: hidden;
   font-weight: 400;
   text-overflow: ellipsis;
@@ -8762,14 +8828,58 @@ body.theme-dark .dsa5-helpers-sheet:not([data-theme="dark"]) {
    ========================================================================== */
 
 .dsa5-helpers-sheet .dsa5h-limited {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
   padding: 20px;
   overflow: auto;
+}
+
+.dsa5-helpers-sheet .dsa5h-limited > * {
+  flex: none;
+  margin: 0;
 }
 
 .dsa5-helpers-sheet .dsa5h-limited > img {
   max-width: 220px;
   max-height: 300px;
   object-fit: contain;
+}
+
+.dsa5-helpers-sheet .dsa5h-limited > .dsa5h-limited-kind {
+  margin-top: -8px;
+  color: var(--muted);
+}
+
+.dsa5-helpers-sheet .dsa5h-limited > :is(.panel, .dsa5h-notice) {
+  align-self: stretch;
+}
+
+.dsa5-helpers-sheet .dsa5h-limited-text {
+  padding: 8px 12px;
+  min-height: 32px;
+}
+
+.dsa5-helpers-sheet .dsa5h-limited-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px 12px;
+  margin: 0;
+  padding: 8px 12px;
+}
+
+.dsa5-helpers-sheet .dsa5h-limited dl.dsa5h-limited-details dt {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-small);
+  font-weight: normal;
+  text-shadow: none;
+}
+
+.dsa5-helpers-sheet .dsa5h-limited-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 
 /* ==========================================================================

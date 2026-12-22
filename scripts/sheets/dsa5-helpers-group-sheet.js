@@ -7,6 +7,7 @@
  *  Spieler an die SL (group-requests.js). */
 import { openDiceStats } from '../apps/dice-stats.js';
 import { openHouseRules } from '../apps/house-rules.js';
+import { sharedAreas } from '../compat/runtime.js';
 import { bindItemTooltips } from './item-tooltips.js';
 import { groupGodSchips, fitGodSchips } from './god-schips.js';
 import { openRequests, pendingRequest, sendRequestDialog, executeRequest, declineRequest } from './group-requests.js';
@@ -207,6 +208,7 @@ export function createGroupSheet(BaseGroupSheet) {
         fate,
         group: true,
         isGM,
+        shares: sharedAreas(context),
         tabs,
         currentTab: this._currentTab,
         currentTabLabel: this._tabLabel(this._currentTab),

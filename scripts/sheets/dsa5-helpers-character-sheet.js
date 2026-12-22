@@ -1,5 +1,5 @@
 /** Alternative presentation; all rule actions and actor updates are inherited from DSA5. */
-import { systemApi, isFoundry13, contextMenuEntries, MERCHANT_SHEETS } from '../compat/runtime.js';
+import { systemApi, isFoundry13, contextMenuEntries, MERCHANT_SHEETS, sharedAreas } from '../compat/runtime.js';
 import { openPowerSourceDialog, stackedPowerSources } from '../compat/powersource-dialog.js';
 import { getPlannerTab, PLANNER_TAB_ID } from '../compat/steigerungsplaner.js';
 import { bannerPath, canBrowseFiles, cssUrlPath, uploadBannerFromComputer } from '../banner-upload.js';
@@ -167,7 +167,8 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
       { id: QUESTS_TAB, label: "Aufträge", icon: "systems/dsa5/icons/categories/Career.webp", hint: "" },
       { id: PERSONAE_TAB, label: "Personen", icon: "systems/dsa5/icons/categories/Weltliche.webp", hint: "" },
       // Nur mit aktivem „Lyynix: DSA5 - Steigerungsplaner“ und nur für Owner, wie dessen eigener Reiter (Issue #17).
-      { id: PLANNER_TAB_ID, label: "Steigerungsplaner", icon: "systems/dsa5/icons/categories/ability_general.webp", hint: "" },
+      // Symbol des Planers selbst (dessen TABS-Eintrag ab 14.1.0) statt eines Systembilds, Nutzerentscheidung 2026-12-22.
+      { id: PLANNER_TAB_ID, label: "Steigerungsplaner", iconClass: "fas fa-list-check", hint: "" },
     ];
   _currentTab = 'cover';
   // Reiter im Kasten der Titelblatt-Leiste: 'conditions' | 'details' (Variante G, Issues #27/#31).
@@ -529,7 +530,13 @@ const Sheet = BaseCharacterSheet ? class extends BaseCharacterSheet {
       body,
       happyTalentsCount: String(tradition.clerical.happyTalents ?? this.actor.system.happyTalents?.value ?? '').split(',').map(s => s.trim()).filter(Boolean).length,
       merchantNotice: this._merchantNotice(),
+      // Freigabe für das Recht „Beschränkt“ (#116); Notizen darf jeder über die Systemaktion editKeepField bearbeiten.
+      shares: sharedAreas(context),
+      foreignNotes: !this.actor.isOwner && !!this.options?.actions?.editKeepField,
     };
+    // Eingeschränkte Ansicht: nur die Felder des Systems, ohne die ergänzten Sprachen (#99) – die zeigt es dort nicht.
+    const languageCount = languageDetails(languages).length;
+    context.dsa5h.limitedDetails = context.dsa5h.personalDetails.slice(0, context.dsa5h.personalDetails.length - languageCount);
     // The original sheet prepares this only for its separate companion part.
     if (!limited && typeof this.prepareCompanionTab === 'function') await this.prepareCompanionTab(context);
     // Aufträge/Personen (#39): Listen aus den Almanach-Journalen, nur wenn der Reiter da ist.
